@@ -187,46 +187,23 @@ def stage_g0_hae(raw_by_id: Dict[str, Any], p2_doc: Dict[str, Any], smoke: bool 
         if smoke:
             eval_recs = eval_recs[:8]
 
+        # Use official HAE Detector runtime verbatim (from cloned sashapiscivca-svg/hae)
+        hae_src = HAE_EXT_DIR / "hae/src"
+        if hae_src.exists() and str(hae_src) not in sys.path:
+            sys.path.insert(0, str(hae_src))
+        from hae.detector import Detector as HaeDetector
+
+        det = HaeDetector(onnx_path, preset="sensitive", scale=1.5, threads=6)
         preds: List[FramePrediction] = []
         by_fl = defaultdict(list)
         t0 = time.time()
         for rec in eval_recs:
-            g = cv2.imread(str(wisard_root / rec.file_path), cv2.IMREAD_GRAYSCALE)
-            if g is None:
+            img_p = wisard_root / rec.file_path
+            if not img_p.exists():
                 continue
-            oh, ow = g.shape[:2]
-            # Adapt to dynamic or fixed HAE ONNX input shape [1, C, H, W]
-            c_in = in_shape[1] if isinstance(in_shape[1], int) else 1
-            th = in_shape[2] if isinstance(in_shape[2], int) else oh
-            tw = in_shape[3] if isinstance(in_shape[3], int) else ow
-            img_r = cv2.resize(g, (tw, th), interpolation=cv2.INTER_LINEAR).astype(np.float32) / 255.0
-            x = np.repeat(img_r[None, None, :, :], c_in, axis=1) if c_in > 1 else img_r[None, None, :, :]
-            outs = sess.run(out_names, {in_name: x})
-            # Parse heatmap or box output robustly
-            raw_out = outs[0]
-            pb, ps = [], []
-            if raw_out.ndim == 4:
-                # Centroid/heatmap head [1, C, H_o, W_o]
-                hm = raw_out[0, 0]
-                if hm.min() < 0 or hm.max() > 1.0:
-                    hm = 1.0 / (1.0 + np.exp(-np.clip(hm, -20, 20)))
-                ys, xs = np.where(hm >= 0.15)
-                if len(xs):
-                    scores = hm[ys, xs]
-                    order = np.argsort(-scores)[:30]
-                    sx, sy = ow / max(1, hm.shape[1]), oh / max(1, hm.shape[0])
-                    for i in order:
-                        cx, cy = float(xs[i] * sx), float(ys[i] * sy)
-                        pb.append([max(0.0, cx - 12), max(0.0, cy - 12), min(float(ow), cx + 12), min(float(oh), cy + 12)])
-                        ps.append(float(scores[i]))
-            elif raw_out.ndim in (2, 3):
-                arr = raw_out[0] if raw_out.ndim == 3 else raw_out
-                if arr.shape[-1] >= 5:
-                    for row in arr:
-                        sc = float(row[4])
-                        if sc >= 0.15:
-                            pb.append([float(row[0] * ow / tw), float(row[1] * oh / th), float(row[2] * ow / tw), float(row[3] * oh / th)])
-                            ps.append(sc)
+            r_out = det.predict(str(img_p))
+            pb = [list(map(float, b)) for b in r_out.boxes] if len(r_out.boxes) else []
+            ps = [float(s) for s in r_out.conf] if len(r_out.conf) else []
             preds.append(FramePrediction(rec.sample_id, rec.flight_id, rec.location_id, rec.boxes_xyxy, pb, ps))
             by_fl[rec.flight_id].append({"sample_id": rec.sample_id, "file_path": rec.file_path, "gt_boxes": rec.boxes_xyxy, "pred_boxes": pb, "pred_scores": ps})
 
