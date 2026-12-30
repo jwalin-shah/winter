@@ -1,0 +1,81 @@
+# WINTER Campaign 01 — Experiment Family Configurations (E00-E08)
+# Every family declares hypothesis, independent variable, controlled variables, metrics, compute budget, and stopping criteria.
+
+project_id: "48324c8a-13a0-4b64-b477-5d4d2591ecd9"
+campaign: "winter_cv_campaign_01"
+primary_dataset: "wisard"
+external_frozen_datasets: ["hit_uav", "airesq", "forestpersons_ir", "birdsai", "heridal"]
+default_protocols: ["published_repro", "flight_grouped", "held_out_loc"]
+
+experiments:
+  E00_reference_detectors:
+    hypothesis: "Pretrained YOLO nano/small + MicroSlicer tiling achieves high positive-only recall (~66% on Protocol 1) but incurs elevated FP/frame on negative-only wilderness frames."
+    independent_variable: "architecture (yolo11n, yolo11s, rtdetr-l) x inference_mode (full_frame vs micro_slicer_tiled)"
+    controlled_variables: ["split_manifest_sha256", "input_normalization", "nms_iou=0.45", "seed=42"]
+    metrics: ["mAP50", "mAP50_95", "recall_at_0.05_fppf", "neg_frame_fp_rate", "recall_by_pixel_size", "p95_latency_ms"]
+    expected_gpu_hours: 2.0
+    stopping_criteria: "Early stop after 10 epochs with <0.002 val mAP50 gain; abort if data-loader stall >15%."
+
+  E01_classical_vision:
+    hypothesis: "Zero-parameter local thermal contrast + connected components can achieve >=85% candidate recall on thermal frames at <20 candidates/frame."
+    independent_variable: "z_thresh in {1.5, 2.0, 2.5, 3.0} x min_area in {4, 8, 16}"
+    controlled_variables: ["split_manifest_sha256", "train_only_stats"]
+    metrics: ["candidate_recall", "candidates_per_frame", "neg_frame_fp_rate", "cpu_p95_latency_ms"]
+    expected_gpu_hours: 0.0  # Runs in parallel on 24 host vCPUs
+    stopping_criteria: "Grid sweep completes on CPU in <10 min."
+
+  E02_tiny_standard_cnns:
+    hypothesis: "Randomly initialized standard CNNs (5K->500K params) exhibit a sharp capacity knee around 25K-100K params on thermal crops and degrade sharply on RGB-only."
+    independent_variable: "tier in {5k, 25k, 100k, 500k} x modality in {rgb, thermal, rgbt}"
+    controlled_variables: ["random_init", "crop_size=32", "optimizer=AdamW", "cosine_lr", "3_seeds"]
+    metrics: ["crop_f1", "crop_recall", "crop_fpr", "params", "serialized_kb", "macs_millions"]
+    expected_gpu_hours: 1.0
+    stopping_criteria: "Stop tier early if val F1 does not exceed random baseline +0.05 after 10 epochs."
+
+  E03_efficient_cnns:
+    hypothesis: "Depthwise-separable MobileNet blocks match or outperform standard E02 CNNs at matched parameter and MAC budgets."
+    independent_variable: "tier in {5k, 25k, 100k, 500k} (depthwise vs standard control)"
+    controlled_variables: ["matched_param_budget", "same_splits", "same_training_schedule"]
+    metrics: ["crop_f1", "recall_at_fixed_fpr", "macs_millions", "cpu_p95_latency_ms"]
+    expected_gpu_hours: 1.0
+    stopping_criteria: "3-seed evaluation on matched Protocol 2 val split."
+
+  E04_spatial_detection:
+    hypothesis: "FOMO stride-4 centroid heatmaps and tiny anchor-free detectors preserve <16px human recall at <1% of YOLO's parameter footprint."
+    independent_variable: "head_type in {fomo_s4, fomo_s8, tiny_anchor_free} x base_c in {16, 24, 32}"
+    controlled_variables: ["full_frame_640x512", "Protocol_2_flight_grouped", "random_init"]
+    metrics: ["mAP50", "recall_at_0.05_fppf", "recall_lt_16px", "neg_frame_fp_rate", "peak_ram_mb"]
+    expected_gpu_hours: 1.5
+    stopping_criteria: "Early stop at 10-epoch val plateau; reject any model with neg_frame_fp_rate > 0.50."
+
+  E05_sensor_fusion:
+    hypothesis: "Intermediate and late RGB-thermal fusion outperform early pixel-stacking under real gimbal misalignment and preserve thermal-only recall under missing-RGB dropout."
+    independent_variable: "fusion_mode in {early, intermediate, late} x missing_modality_eval in {none, drop_rgb, drop_thermal}"
+    controlled_variables: ["paired_wisard_cohort_only", "matched_param_budget", "registration_audit_logged"]
+    metrics: ["mAP50_or_f1", "drop_rgb_delta", "drop_thermal_delta"]
+    expected_gpu_hours: 1.0
+    stopping_criteria: "Abort early-fusion advantage claim if registration_audit flags median offset >2% diagonal."
+
+  E06_hybrid_perception:
+    hypothesis: "Classical thermal candidate generation + tiny 25K neural verifier + temporal tracking achieves superior recall-per-FLOP and lower negative-frame FP than single-stage detectors."
+    independent_variable: "verifier_tier in {5k, 25k, 100k} x temporal_tracking in {off, on} x fallback in {off, on}"
+    controlled_variables: ["full_frame_protocol_2", "end_to_end_latency_measured"]
+    metrics: ["mAP50", "recall_at_0.05_fppf", "neg_frame_fp_rate", "end_to_end_p95_ms"]
+    expected_gpu_hours: 1.5
+    stopping_criteria: "Stop if E01 candidate recall <0.75 (switch directly to E04 full-frame fallback)."
+
+  E07_learning_efficiency:
+    hypothesis: "Scratch tiny models approach pretrained nano detectors at >=50% data fraction and high input resolution matters more than parameter count for <16px targets."
+    independent_variable: "init in {scratch, coco_pretrained} x data_fraction in {0.10, 0.25, 0.50, 1.00} x resolution in {320, 640, 1024}"
+    controlled_variables: ["nested_splits", "matched_gpu_budget"]
+    metrics: ["learning_curve_mAP50", "recall_lt_16px", "gpu_hours_to_threshold"]
+    expected_gpu_hours: 1.0
+    stopping_criteria: "Nested fraction runs capped at 15 epochs each."
+
+  E08_compression:
+    hypothesis: "INT8 quantization + 30% structured pruning + distillation retains >=95% of FP32 recall while cutting serialized footprint by >=4x."
+    independent_variable: "compression in {fp32, int8_dynamic, prune_30pct, distilled_25k}"
+    controlled_variables: ["same_eval_harness", "real_serialized_bytes_and_cpu_latency"]
+    metrics: ["recall_retention_pct", "serialized_kb", "cpu_p95_latency_ms", "peak_ram_mb"]
+    expected_gpu_hours: 1.0
+    stopping_criteria: "Reject compressed variant if Recall@0.05 FP/f drops >5 pp."
