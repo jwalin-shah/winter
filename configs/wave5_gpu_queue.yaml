@@ -1,0 +1,44 @@
+# WINTER Wave 5 — Proposed GPU Queue Configuration (Awaiting Owner Approval)
+campaign: "winter_wave5_generalization"
+project_id: "48324c8a-13a0-4b64-b477-5d4d2591ecd9"
+status: "AWAITING_EXPLICIT_APPROVAL"
+max_gpu_hours: 6.5
+estimated_incremental_usd: 29.06
+eval_policy:
+  use_complete_test_set: true
+  tune_thresholds_on_val_only: true
+  preserve_per_example_predictions: true
+  preserve_learning_curves: true
+  multi_seed_replications: [42, 43, 44]
+
+blocks:
+  W5_1_p2_p3_ablation:
+    est_gpu_hours: 1.25
+    models: ["yolo11s_std_640", "yolo11s_p2_640", "yolo11s_p2_1280", "yolo11n_p2_scratch_640"]
+    seeds: [42, 43, 44]
+    dataset: "wisard_p2_flight_grouped_v2"
+  W5_2_scale_balanced_hnm:
+    est_gpu_hours: 1.00
+    strategies: ["scale_balanced_lt16_2x", "hard_negative_mining_confirmed_negs"]
+    seeds: [42, 43]
+    dataset: "wisard_p2_flight_grouped_v2"
+  W5_3_rgbt_fusion_e05:
+    est_gpu_hours: 1.25
+    modalities: ["rgb_only", "thermal_only", "early_4ch", "intermediate_fusion", "late_fusion"]
+    dropout_tests: ["none", "drop_rgb", "drop_thermal"]
+    seeds: [42, 43, 44]
+    dataset: "wisard_paired_rgbt_cohort"
+  W5_4_lodo_generalization:
+    est_gpu_hours: 1.50
+    folds:
+      - {train: ["wisard", "forestpersons_ir"], frozen_test: ["hit_uav", "birdsai"]}
+      - {train: ["wisard", "hit_uav"], frozen_test: ["forestpersons_ir", "birdsai"]}
+      - {train: ["forestpersons_ir", "hit_uav"], frozen_test: ["wisard_p2_test", "birdsai"]}
+    normalization: ["raw_8bit", "per_frame_clahe_dog_3ch"]
+  W5_5_sub100k_distill_hybrid:
+    est_gpu_hours: 1.00
+    models: ["p2_p3_student_80k_distilled", "cascade_yolo11n_p2_plus_25k_cnn", "cascade_yolo11n_p2_plus_lgbm"]
+    seeds: [42, 43]
+  W5_6_complete_eval_export:
+    est_gpu_hours: 0.50
+    tasks: ["complete_test_set_eval", "per_flight_bootstrap_ci", "onnx_int8_export", "github_and_lifeops_sync"]
