@@ -1,0 +1,121 @@
+{
+  "memmap_cache_path": "/mnt/scratch/winter_cache/wisard_p2_train_math_features_v1.memmap",
+  "memmap_shape": [
+    1500,
+    7
+  ],
+  "counts": {
+    "humans": 500,
+    "random_bg": 500,
+    "hard_neg_clutter": 500
+  },
+  "mathematical_separability": {
+    "mean": {
+      "human_mean": 100.18,
+      "bg_mean": 108.45,
+      "hard_neg_mean": 115.89,
+      "auc_human_vs_bg": 0.534,
+      "auc_human_vs_hard_neg": 0.5958
+    },
+    "std": {
+      "human_mean": 37.02,
+      "bg_mean": 11.48,
+      "hard_neg_mean": 36.7,
+      "auc_human_vs_bg": 0.9147,
+      "auc_human_vs_hard_neg": 0.5227
+    },
+    "p95_minus_p50": {
+      "human_mean": 78.01,
+      "bg_mean": 19.56,
+      "hard_neg_mean": 83.62,
+      "auc_human_vs_bg": 0.9294,
+      "auc_human_vs_hard_neg": 0.5422
+    },
+    "center_border_snr": {
+      "human_mean": 2.51,
+      "bg_mean": 0.01,
+      "hard_neg_mean": 0.29,
+      "auc_human_vs_bg": 0.9289,
+      "auc_human_vs_hard_neg": 0.8711
+    },
+    "laplacian_var": {
+      "human_mean": 1059.11,
+      "bg_mean": 192.33,
+      "hard_neg_mean": 1886.96,
+      "auc_human_vs_bg": 0.8243,
+      "auc_human_vs_hard_neg": 0.5898
+    },
+    "grad_mean": {
+      "human_mean": 75.58,
+      "bg_mean": 27.89,
+      "hard_neg_mean": 91.03,
+      "auc_human_vs_bg": 0.8509,
+      "auc_human_vs_hard_neg": 0.5983
+    },
+    "entropy_16bin": {
+      "human_mean": 0.4,
+      "bg_mean": 0.33,
+      "hard_neg_mean": 0.39,
+      "auc_human_vs_bg": 0.8048,
+      "auc_human_vs_hard_neg": 0.5009
+    }
+  },
+  "joint_linear_auc_human_vs_hard_neg": 0.9167,
+  "hard_negative_clusters_k4": {
+    "cluster_0": {
+      "count": 106,
+      "mean_intensity": 126.8,
+      "center_border_snr": 0.7,
+      "laplacian_var": 824.7,
+      "entropy": 0.39
+    },
+    "cluster_1": {
+      "count": 84,
+      "mean_intensity": 138.8,
+      "center_border_snr": 0.59,
+      "laplacian_var": 7148.4,
+      "entropy": 0.39
+    },
+    "cluster_2": {
+      "count": 92,
+      "mean_intensity": 117.2,
+      "center_border_snr": 0.09,
+      "laplacian_var": 49.1,
+      "entropy": 0.3
+    },
+    "cluster_3": {
+      "count": 218,
+      "mean_intensity": 101.2,
+      "center_border_snr": 0.05,
+      "laplacian_var": 1151.7,
+      "entropy": 0.44
+    }
+  },
+  "val_candidate_recall_vs_burden": {
+    "val_frames": 400,
+    "total_gt_humans": 810,
+    "curve": {
+      "5": {
+        "recall_iou30": 0.2506,
+        "recall_iou50": 0.0556
+      },
+      "10": {
+        "recall_iou30": 0.3321,
+        "recall_iou50": 0.0716
+      },
+      "20": {
+        "recall_iou30": 0.4,
+        "recall_iou50": 0.0889
+      },
+      "40": {
+        "recall_iou30": 0.4235,
+        "recall_iou50": 0.0963
+      },
+      "80": {
+        "recall_iou30": 0.4321,
+        "recall_iou50": 0.0988
+      }
+    }
+  },
+  "gallery_png": "/mnt/scratch/winter_integrated_cpu_out/winter_cpu_diagnostic_gallery.png"
+}
