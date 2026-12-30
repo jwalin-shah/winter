@@ -218,16 +218,16 @@ def main():
     hit_recs = [FrameRecord(**json.loads(l)) for l in (DATA_ROOT / "manifests/hit_uav_canonical_v1.jsonl").read_text().splitlines() if l.strip()]
     hit_splits = {
         "train": [r for r in hit_recs if "/train/" in f"/{r.file_path}/" or r.flight_id == "train"],
-        "val": [r for r in hit_recs if "/val/" in f"/{r.file_path}/" or r.flight_id == "val"],
+        "val": [r for r in hit_recs if "/val/" in f"/{r.file_path}/" or "/valid/" in f"/{r.file_path}/" or r.flight_id in ("val", "valid")],
         "test": [r for r in hit_recs if "/test/" in f"/{r.file_path}/" or r.flight_id == "test"],
     }
     hit_yaml = export_yolo_split_dir(hit_root, hit_splits, OUT_ROOT / "yolo_hit_uav")
     hit_eval_sub = hit_splits["test"][:400]
 
-    for yname, weights in [("yolo11n", "yolo11n.pt"), ("yolo11s", "yolo11s.pt")]:
-        print(f"\n>>> [E00 HIT-UAV] Training {yname} (30 epochs, imgsz=640, bs=64)...", flush=True)
+    for yname, weights in [("yolo11n_pretrained", "yolo11n.pt"), ("yolo11n_scratch", "yolo11n.yaml"), ("yolo11s_pretrained", "yolo11s.pt")]:
+        print(f"\n>>> [E00 HIT-UAV] Training {yname} ({weights}, 30 epochs, imgsz=640, bs=64)...", flush=True)
         ym = YOLO(weights)
-        ym.train(data=str(hit_yaml), epochs=30, imgsz=640, batch=64, device=0, project=str(OUT_ROOT / "yolo_runs"), name=f"hit_{yname}", exist_ok=True, verbose=False, workers=8)
+        ym.train(data=str(hit_yaml), epochs=30, imgsz=640, batch=64, device=0, pretrained=(not weights.endswith(".yaml")), project=str(OUT_ROOT / "yolo_runs"), name=f"hit_{yname}", exist_ok=True, verbose=False, workers=8)
         best_pt = str(OUT_ROOT / f"yolo_runs/hit_{yname}/weights/best.pt")
         res = eval_yolo_full_and_tiled(best_pt, hit_root, hit_eval_sub)
         state["hit_uav_e00"][yname] = res
@@ -264,10 +264,10 @@ def main():
         # E00 on ForestPersonsIR + Frozen External Zero-Shot on HIT-UAV!
         state["fpir_campaign"]["e00_yolo"] = {}
         state["fpir_campaign"]["zeroshot_hit_uav"] = {}
-        for yname, weights in [("yolo11n", "yolo11n.pt"), ("yolo11s", "yolo11s.pt")]:
-            print(f"\n>>> [E00 FPIR] Training {yname} (25 epochs, imgsz=640, bs=64)...", flush=True)
+        for yname, weights in [("yolo11n_pretrained", "yolo11n.pt"), ("yolo11n_scratch", "yolo11n.yaml"), ("yolo11s_pretrained", "yolo11s.pt")]:
+            print(f"\n>>> [E00 FPIR] Training {yname} ({weights}, 25 epochs, imgsz=640, bs=64)...", flush=True)
             ym = YOLO(weights)
-            ym.train(data=str(fpir_yaml), epochs=25, imgsz=640, batch=64, device=0, project=str(OUT_ROOT / "yolo_runs"), name=f"fpir_{yname}", exist_ok=True, verbose=False, workers=8)
+            ym.train(data=str(fpir_yaml), epochs=25, imgsz=640, batch=64, device=0, pretrained=(not weights.endswith(".yaml")), project=str(OUT_ROOT / "yolo_runs"), name=f"fpir_{yname}", exist_ok=True, verbose=False, workers=8)
             best_pt = str(OUT_ROOT / f"yolo_runs/fpir_{yname}/weights/best.pt")
             res = eval_yolo_full_and_tiled(best_pt, fpir_root, fpir_eval_sub)
             state["fpir_campaign"]["e00_yolo"][yname] = res
