@@ -1,0 +1,711 @@
+{
+  "completed_utc": "2026-12-30T08:15:13Z",
+  "elapsed_seconds": 1206.95,
+  "max_cpu_workers": 14,
+  "split_and_location_audit": {
+    "wisard_7_locations_reconciliation": {
+      "Airfield": {
+        "total_frames": 8494,
+        "thermal_frames": 6874,
+        "thermal_pos": 1387,
+        "thermal_confirmed_neg": 5487,
+        "thermal_missing_lbl": 0,
+        "rgb_frames": 1620,
+        "rgb_pos": 823,
+        "flights": [
+          "210327_Airfield_FLIR_IR_1",
+          "210327_Airfield_FLIR_IR_2",
+          "210327_Airfield_FLIR_IR_3",
+          "210327_Airfield_FLIR_IR_4",
+          "210327_Airfield_FLIR_IR_5",
+          "210327_Airfield_FLIR_IR_6",
+          "210327_Airfield_FLIR_IR_7",
+          "210327_Airfield_FLIR_IR_8",
+          "210327_Airfield_FLIR_VIS_1",
+          "210327_Airfield_FLIR_VIS_2",
+          "210327_Airfield_FLIR_VIS_3",
+          "210327_Airfield_FLIR_VIS_4"
+        ]
+      },
+      "Baker": {
+        "total_frames": 7479,
+        "thermal_frames": 4782,
+        "thermal_pos": 3885,
+        "thermal_confirmed_neg": 897,
+        "thermal_missing_lbl": 0,
+        "rgb_frames": 2697,
+        "rgb_pos": 2597,
+        "flights": [
+          "200321_Baker_Phantom_VIS",
+          "200704_Baker_FLIR_IR_1",
+          "200704_Baker_FLIR_IR_2",
+          "220109_Baker_Enterprise_IR_1",
+          "220109_Baker_Enterprise_IR_2",
+          "220109_Baker_Enterprise_VIS_1"
+        ]
+      },
+      "Bellingham": {
+        "total_frames": 757,
+        "thermal_frames": 0,
+        "thermal_pos": 0,
+        "thermal_confirmed_neg": 0,
+        "thermal_missing_lbl": 0,
+        "rgb_frames": 757,
+        "rgb_pos": 721,
+        "flights": [
+          "200505_Bellingham_Mavic_Mini_VIS_0015",
+          "200505_Bellingham_Mavic_Mini_VIS_0016"
+        ]
+      },
+      "Carnation": {
+        "total_frames": 7502,
+        "thermal_frames": 4904,
+        "thermal_pos": 1950,
+        "thermal_confirmed_neg": 1639,
+        "thermal_missing_lbl": 1315,
+        "rgb_frames": 2598,
+        "rgb_pos": 2459,
+        "flights": [
+          "200402_Carnation_Inspire_VIS",
+          "200910_Carnation_FLIR_IR_1",
+          "200910_Carnation_FLIR_IR_2",
+          "200910_Carnation_FLIR_IR_3",
+          "200910_Carnation_FLIR_IR_4",
+          "200910_Carnation_FLIR_IR_5",
+          "200910_Carnation_FLIR_IR_6",
+          "200910_Carnation_FLIR_IR_7",
+          "210529_Carnation_Enterprise_IR_0024",
+          "210529_Carnation_Enterprise_IR_0026",
+          "210529_Carnation_Enterprise_VIS_0023",
+          "210529_Carnation_Enterprise_VIS_0025"
+        ]
+      },
+      "Everson": {
+        "total_frames": 1473,
+        "thermal_frames": 0,
+        "thermal_pos": 0,
+        "thermal_confirmed_neg": 0,
+        "thermal_missing_lbl": 0,
+        "rgb_frames": 1473,
+        "rgb_pos": 1335,
+        "flights": [
+          "200528_Everson_Mavic_Mini_VIS_0021",
+          "200528_Everson_Mavic_Mini_VIS_0028",
+          "200528_Everson_Mavic_Mini_VIS_0029",
+          "200528_Everson_Mavic_Mini_VIS_0031"
+        ]
+      },
+      "FHL": {
+        "total_frames": 17527,
+        "thermal_frames": 8762,
+        "thermal_pos": 3344,
+        "thermal_confirmed_neg": 2076,
+        "thermal_missing_lbl": 3342,
+        "rgb_frames": 8765,
+        "rgb_pos": 3094,
+        "flights": [
+          "210924_FHL_Enterprise_IR_0127",
+          "210924_FHL_Enterprise_IR_0135",
+          "210924_FHL_Enterprise_IR_0402",
+          "210924_FHL_Enterprise_IR_0404",
+          "210924_FHL_Enterprise_IR_0406",
+          "210924_FHL_Enterprise_IR_0408",
+          "210924_FHL_Enterprise_IR_0410",
+          "210924_FHL_Enterprise_IR_0565",
+          "210924_FHL_Enterprise_IR_0567",
+          "210924_FHL_Enterprise_VIS_0126",
+          "210924_FHL_Enterprise_VIS_0134",
+          "210924_FHL_Enterprise_VIS_0401",
+          "210924_FHL_Enterprise_VIS_0403",
+          "210924_FHL_Enterprise_VIS_0405",
+          "210924_FHL_Enterprise_VIS_0407",
+          "210924_FHL_Enterprise_VIS_0409",
+          "210924_FHL_Enterprise_VIS_0564",
+          "210924_FHL_Enterprise_VIS_0566"
+        ]
+      },
+      "Hannegan": {
+        "total_frames": 2274,
+        "thermal_frames": 1137,
+        "thermal_pos": 0,
+        "thermal_confirmed_neg": 0,
+        "thermal_missing_lbl": 1137,
+        "rgb_frames": 1137,
+        "rgb_pos": 0,
+        "flights": [
+          "210812_Hannegan_Enterprise_IR_0054",
+          "210812_Hannegan_Enterprise_IR_0056",
+          "210812_Hannegan_Enterprise_VIS_0053",
+          "210812_Hannegan_Enterprise_VIS_0055"
+        ]
+      },
+      "Karen": {
+        "total_frames": 4937,
+        "thermal_frames": 2711,
+        "thermal_pos": 2527,
+        "thermal_confirmed_neg": 184,
+        "thermal_missing_lbl": 0,
+        "rgb_frames": 2226,
+        "rgb_pos": 1633,
+        "flights": [
+          "200402_Karen_Inspire_VIS",
+          "200929_Karen_FLIR_IR_1",
+          "200929_Karen_FLIR_IR_2",
+          "200929_Karen_FLIR_IR_3",
+          "200929_Karen_FLIR_IR_4",
+          "200929_Karen_FLIR_IR_5",
+          "200929_Karen_FLIR_IR_6"
+        ]
+      },
+      "Mission": {
+        "total_frames": 363,
+        "thermal_frames": 0,
+        "thermal_pos": 0,
+        "thermal_confirmed_neg": 0,
+        "thermal_missing_lbl": 0,
+        "rgb_frames": 363,
+        "rgb_pos": 325,
+        "flights": [
+          "200717_Mission_FLIR_VIS"
+        ]
+      },
+      "MtErie": {
+        "total_frames": 1416,
+        "thermal_frames": 708,
+        "thermal_pos": 705,
+        "thermal_confirmed_neg": 3,
+        "thermal_missing_lbl": 0,
+        "rgb_frames": 708,
+        "rgb_pos": 689,
+        "flights": [
+          "210417_MtErie_Enterprise_IR_0004",
+          "210417_MtErie_Enterprise_IR_0006",
+          "210417_MtErie_Enterprise_IR_0008",
+          "210417_MtErie_Enterprise_VIS_0003",
+          "210417_MtErie_Enterprise_VIS_0005",
+          "210417_MtErie_Enterprise_VIS_0007"
+        ]
+      },
+      "SkookumCreek": {
+        "total_frames": 2803,
+        "thermal_frames": 0,
+        "thermal_pos": 0,
+        "thermal_confirmed_neg": 0,
+        "thermal_missing_lbl": 0,
+        "rgb_frames": 2803,
+        "rgb_pos": 2690,
+        "flights": [
+          "200426_SkookumCreek_Mavic_Mini_VIS_0006",
+          "200426_SkookumCreek_Mavic_Mini_VIS_0007",
+          "200426_SkookumCreek_Mavic_Mini_VIS_0008"
+        ]
+      },
+      "SuddenValley": {
+        "total_frames": 1105,
+        "thermal_frames": 0,
+        "thermal_pos": 0,
+        "thermal_confirmed_neg": 0,
+        "thermal_missing_lbl": 0,
+        "rgb_frames": 1105,
+        "rgb_pos": 1017,
+        "flights": [
+          "200614_SuddenValley_Phantom_VIS_0005",
+          "200614_SuddenValley_Phantom_VIS_0006",
+          "200614_SuddenValley_Phantom_VIS_0012",
+          "200614_SuddenValley_Phantom_VIS_0013",
+          "200614_SuddenValley_Phantom_VIS_0014"
+        ]
+      }
+    },
+    "split_manifest_audits": {
+      "forestpersons_ir_flight_grouped_v1.json": {
+        "protocol": "flight_grouped",
+        "manifest_sha256": "d466ca283487faaa",
+        "integrity_passed": true,
+        "overlaps": {
+          "tr_va": 0,
+          "tr_te": 0,
+          "va_te": 0
+        },
+        "counts": {
+          "train": 11253,
+          "val": 2503,
+          "test": 2499
+        },
+        "flights": {
+          "train": 27,
+          "val": 3,
+          "test": 6
+        },
+        "locations": {
+          "train": 1,
+          "val": 1,
+          "test": 1
+        }
+      },
+      "wisard_flight_grouped_v1.json": {
+        "protocol": "flight_grouped",
+        "manifest_sha256": "1679e655f1b4fe43",
+        "integrity_passed": true,
+        "overlaps": {
+          "tr_va": 0,
+          "tr_te": 0,
+          "va_te": 0
+        },
+        "counts": {
+          "train": 18028,
+          "val": 4074,
+          "test": 3965
+        },
+        "flights": {
+          "train": 31,
+          "val": 3,
+          "test": 6
+        },
+        "locations": {
+          "train": 1,
+          "val": 1,
+          "test": 1
+        }
+      },
+      "wisard_held_out_loc_v1.json": {
+        "protocol": "held_out_loc",
+        "manifest_sha256": "714c478dc263eda8",
+        "integrity_passed": true,
+        "overlaps": {
+          "tr_va": 0,
+          "tr_te": 0,
+          "va_te": 0
+        },
+        "counts": {
+          "train": 26067,
+          "val": 0,
+          "test": 0
+        },
+        "flights": {
+          "train": 40,
+          "val": 0,
+          "test": 0
+        },
+        "locations": {
+          "train": 1,
+          "val": 0,
+          "test": 0
+        }
+      },
+      "wisard_published_repro_v1.json": {
+        "protocol": "published_repro",
+        "manifest_sha256": "21e54726fc2262e9",
+        "integrity_passed": true,
+        "overlaps": {
+          "tr_va": 0,
+          "tr_te": 0,
+          "va_te": 0
+        },
+        "counts": {
+          "train": 9314,
+          "val": 2411,
+          "test": 3221
+        },
+        "flights": {
+          "train": 30,
+          "val": 3,
+          "test": 6
+        },
+        "locations": {
+          "train": 1,
+          "val": 1,
+          "test": 1
+        }
+      },
+      "wisard_p2_flight_grouped_v2.json": {
+        "protocol": "flight_grouped",
+        "manifest_sha256": "1ae8f1db908542a2",
+        "integrity_passed": true,
+        "overlaps": {
+          "tr_va": 0,
+          "tr_te": 0,
+          "va_te": 0
+        },
+        "counts": {
+          "train": 16505,
+          "val": 3902,
+          "test": 3677
+        },
+        "flights": {
+          "train": 26,
+          "val": 3,
+          "test": 6
+        },
+        "locations": {
+          "train": 6,
+          "val": 3,
+          "test": 2
+        }
+      },
+      "wisard_p3_held_out_loc_v2.json": {
+        "protocol": "held_out_loc",
+        "manifest_sha256": "7d75e7baef4fa3a4",
+        "integrity_passed": true,
+        "overlaps": {
+          "tr_va": 0,
+          "tr_te": 0,
+          "va_te": 0
+        },
+        "counts": {
+          "train": 20665,
+          "val": 2711,
+          "test": 708
+        },
+        "flights": {
+          "train": 26,
+          "val": 6,
+          "test": 3
+        },
+        "locations": {
+          "train": 4,
+          "val": 1,
+          "test": 1
+        }
+      }
+    }
+  },
+  "rgbt_spatial_registration": {
+    "paired_sessions_found": 6,
+    "total_paired_frames": 15414,
+    "sessions": {
+      "210327_Airfield_FLIR": {
+        "rgb_total": 1620,
+        "thermal_total": 6874,
+        "matched_by_frame_num": 411
+      },
+      "210417_MtErie_Enterprise": {
+        "rgb_total": 708,
+        "thermal_total": 708,
+        "matched_by_frame_num": 264
+      },
+      "210529_Carnation_Enterprise": {
+        "rgb_total": 2054,
+        "thermal_total": 2055,
+        "matched_by_frame_num": 2053
+      },
+      "210812_Hannegan_Enterprise": {
+        "rgb_total": 1137,
+        "thermal_total": 1137,
+        "matched_by_frame_num": 1137
+      },
+      "210924_FHL_Enterprise": {
+        "rgb_total": 8765,
+        "thermal_total": 8762,
+        "matched_by_frame_num": 8760
+      },
+      "220109_Baker_Enterprise": {
+        "rgb_total": 2180,
+        "thermal_total": 2789,
+        "matched_by_frame_num": 2789
+      }
+    },
+    "spatial_registration_metrics": {
+      "paired_with_boxes": 3149,
+      "median_norm_center_offset": 0.0953,
+      "p90_norm_center_offset": 0.4586,
+      "median_cross_modal_iou": 0.0,
+      "spatially_aligned_for_early_fusion": false
+    }
+  },
+  "transfer_collapse_forensics": {
+    "wisard_ir": {
+      "sampled_positive_frames": 400,
+      "top_resolutions": {
+        "640x512": 400
+      },
+      "dtypes": {
+        "uint8": 400
+      },
+      "img_mean_median": 82.27,
+      "img_std_median": 32.06,
+      "human_box_contrast_z": {
+        "p10": 0.544,
+        "median": 1.397,
+        "p90": 1.617,
+        "frac_white_hot_gt_0": 0.9825
+      },
+      "human_box_side_px": {
+        "p10": 17.44,
+        "median": 19.44,
+        "p90": 21.79,
+        "frac_lt_16px": 0.005
+      },
+      "human_aspect_ratio_w_over_h_median": 0.842
+    },
+    "hit_uav": {
+      "sampled_positive_frames": 369,
+      "top_resolutions": {
+        "640x512": 369
+      },
+      "dtypes": {
+        "uint8": 369
+      },
+      "img_mean_median": 126.48,
+      "img_std_median": 34.94,
+      "human_box_contrast_z": {
+        "p10": -0.306,
+        "median": 1.037,
+        "p90": 2.37,
+        "frac_white_hot_gt_0": 0.8359
+      },
+      "human_box_side_px": {
+        "p10": 10.58,
+        "median": 14.49,
+        "p90": 21.82,
+        "frac_lt_16px": 0.623
+      },
+      "human_aspect_ratio_w_over_h_median": 0.6
+    },
+    "forestpersons_ir": {
+      "sampled_positive_frames": 400,
+      "top_resolutions": {
+        "640x512": 204,
+        "640x480": 196
+      },
+      "dtypes": {
+        "uint8": 400
+      },
+      "img_mean_median": 148.02,
+      "img_std_median": 24.96,
+      "human_box_contrast_z": {
+        "p10": 0.097,
+        "median": 1.012,
+        "p90": 1.664,
+        "frac_white_hot_gt_0": 0.9305
+      },
+      "human_box_side_px": {
+        "p10": 27.38,
+        "median": 57.38,
+        "p90": 117.14,
+        "frac_lt_16px": 0.0099
+      },
+      "human_aspect_ratio_w_over_h_median": 1.296
+    }
+  },
+  "classical_and_tabular_ml": {
+    "candidate_ceiling": {
+      "complete_test_frames": 3677,
+      "total_gt_humans": 3508,
+      "avg_candidates_per_frame": 39.96,
+      "candidate_recall_ceiling_iou30": 0.4456,
+      "candidate_recall_ceiling_iou50": 0.2135,
+      "cpu_p50_ms": 2248.22,
+      "cpu_p95_ms": 2999.01
+    },
+    "raw_classical_full_test": {
+      "task_type": "full_frame_detection",
+      "num_frames": 3677,
+      "total_gt_humans": 3508,
+      "mAP50": 0.0014,
+      "mAP50_95": 0.0004,
+      "mAP50_flight_bootstrap_95ci": [
+        0.0003,
+        0.0027
+      ],
+      "recall_at_fixed_fppf": {
+        "recall_at_0.01_fppf": 0.0,
+        "recall_at_0.05_fppf": 0.0,
+        "recall_at_0.1_fppf": 0.0,
+        "recall_at_0.5_fppf": 0.0
+      },
+      "recall_by_pixel_size": {
+        "lt_16": 0.3625,
+        "16_32": 0.2262,
+        "32_64": 0.2027,
+        "gt_64": 0.0
+      },
+      "negative_only_frames": {
+        "count": 1385,
+        "false_positives_total": 55237,
+        "fp_per_negative_frame": 39.8823,
+        "negative_frames_with_false_alarm_rate": 1.0
+      },
+      "per_flight_mAP50": {
+        "200929_Karen_FLIR_IR_2": 0.0039,
+        "200929_Karen_FLIR_IR_3": 0.0,
+        "200929_Karen_FLIR_IR_4": 0.0001,
+        "200929_Karen_FLIR_IR_5": 0.0046,
+        "210924_FHL_Enterprise_IR_0404": 0.0033,
+        "200929_Karen_FLIR_IR_1": 0.0003
+      },
+      "per_location_mAP50": {
+        "Karen": 0.0011,
+        "FHL": 0.0033
+      }
+    },
+    "verifiers_full_test": {
+      "lightgbm": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3677,
+        "total_gt_humans": 3508,
+        "mAP50": 0.0266,
+        "mAP50_95": 0.0088,
+        "mAP50_flight_bootstrap_95ci": [
+          0.004,
+          0.1243
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0026,
+          "recall_at_0.05_fppf": 0.0091,
+          "recall_at_0.1_fppf": 0.0214,
+          "recall_at_0.5_fppf": 0.0909
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.0,
+          "16_32": 0.1144,
+          "32_64": 0.1573,
+          "gt_64": 0.0
+        },
+        "negative_only_frames": {
+          "count": 1385,
+          "false_positives_total": 2617,
+          "fp_per_negative_frame": 1.8895,
+          "negative_frames_with_false_alarm_rate": 0.665
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.0243,
+          "200929_Karen_FLIR_IR_3": 0.0002,
+          "200929_Karen_FLIR_IR_4": 0.0011,
+          "200929_Karen_FLIR_IR_5": 0.185,
+          "210924_FHL_Enterprise_IR_0404": 0.0302,
+          "200929_Karen_FLIR_IR_1": 0.0081
+        },
+        "per_location_mAP50": {
+          "Karen": 0.0657,
+          "FHL": 0.0302
+        },
+        "fit_seconds": 0.52,
+        "val_tuned_threshold": 0.85,
+        "verifier_ms_per_frame_cpu": 0.534
+      },
+      "logistic_regression": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3677,
+        "total_gt_humans": 3508,
+        "mAP50": 0.0035,
+        "mAP50_95": 0.0011,
+        "mAP50_flight_bootstrap_95ci": [
+          0.0008,
+          0.0269
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0,
+          "recall_at_0.05_fppf": 0.0,
+          "recall_at_0.1_fppf": 0.0011,
+          "recall_at_0.5_fppf": 0.0048
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.0125,
+          "16_32": 0.0319,
+          "32_64": 0.0155,
+          "gt_64": 0.0
+        },
+        "negative_only_frames": {
+          "count": 1385,
+          "false_positives_total": 5368,
+          "fp_per_negative_frame": 3.8758,
+          "negative_frames_with_false_alarm_rate": 0.8982
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.0078,
+          "200929_Karen_FLIR_IR_3": 0.0,
+          "200929_Karen_FLIR_IR_4": 0.012,
+          "200929_Karen_FLIR_IR_5": 0.0817,
+          "210924_FHL_Enterprise_IR_0404": 0.0043,
+          "200929_Karen_FLIR_IR_1": 0.0009
+        },
+        "per_location_mAP50": {
+          "Karen": 0.0068,
+          "FHL": 0.0043
+        },
+        "fit_seconds": 1.38,
+        "val_tuned_threshold": 0.85,
+        "verifier_ms_per_frame_cpu": 0.281
+      },
+      "linear_svm": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3677,
+        "total_gt_humans": 3508,
+        "mAP50": 0.0035,
+        "mAP50_95": 0.0011,
+        "mAP50_flight_bootstrap_95ci": [
+          0.0008,
+          0.0263
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0,
+          "recall_at_0.05_fppf": 0.0,
+          "recall_at_0.1_fppf": 0.0011,
+          "recall_at_0.5_fppf": 0.0046
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.0125,
+          "16_32": 0.0262,
+          "32_64": 0.0111,
+          "gt_64": 0.0
+        },
+        "negative_only_frames": {
+          "count": 1385,
+          "false_positives_total": 4688,
+          "fp_per_negative_frame": 3.3848,
+          "negative_frames_with_false_alarm_rate": 0.8794
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.008,
+          "200929_Karen_FLIR_IR_3": 0.0,
+          "200929_Karen_FLIR_IR_4": 0.012,
+          "200929_Karen_FLIR_IR_5": 0.0802,
+          "210924_FHL_Enterprise_IR_0404": 0.0043,
+          "200929_Karen_FLIR_IR_1": 0.0009
+        },
+        "per_location_mAP50": {
+          "Karen": 0.0067,
+          "FHL": 0.0043
+        },
+        "fit_seconds": 0.22,
+        "val_tuned_threshold": 0.65,
+        "verifier_ms_per_frame_cpu": 0.292
+      }
+    }
+  },
+  "onnx_int8_1core_edge": {
+    "e02_tiny_5k": {
+      "params": 5106,
+      "onnx_fp32_kb": 21.46,
+      "onnx_1core_p50_ms": 0.0136,
+      "onnx_1core_p95_ms": 0.0161,
+      "torch_int8_1core_p50_ms": 0.1651,
+      "torch_int8_1core_p95_ms": 0.1894
+    },
+    "e02_tiny_25k": {
+      "params": 27274,
+      "onnx_fp32_kb": 107.81,
+      "onnx_1core_p50_ms": 0.0173,
+      "onnx_1core_p95_ms": 0.0188,
+      "torch_int8_1core_p50_ms": 0.1969,
+      "torch_int8_1core_p95_ms": 0.2253
+    },
+    "e03_dw_25k": {
+      "params": 28306,
+      "onnx_fp32_kb": 114.02,
+      "onnx_1core_p50_ms": 0.0283,
+      "onnx_1core_p95_ms": 0.0303,
+      "torch_int8_1core_p50_ms": 0.7475,
+      "torch_int8_1core_p95_ms": 0.7878
+    },
+    "e02_tiny_100k": {
+      "params": 104570,
+      "onnx_fp32_kb": 409.3,
+      "onnx_1core_p50_ms": 0.0329,
+      "onnx_1core_p95_ms": 0.0408,
+      "torch_int8_1core_p50_ms": 0.2589,
+      "torch_int8_1core_p95_ms": 0.2966
+    }
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "parent_split": "/mnt/scratch/winter_wave4_out/wisard_p2_flight_grouped_v2.json",
+  "parent_sha256": "1ae8f1db908542a2e7ac849c217b5761bff60548496c871ca8388852dc2e886d",
+  "strategies": {
+    "random_stratified": {
+      "1pct": {
+        "labeled_frames": 165,
+        "positive_frames": 87,
+        "confirmed_negative_frames": 78,
+        "human_instances": 144,
+        "unique_flights": 26,
+        "unique_locations": 6,
+        "size_buckets": {
+          "lt_16": 28,
+          "16_32": 76,
+          "32_64": 38,
+          "gt_64": 2
+        },
+        "sha256": "efb076224fa2"
+      },
+      "5pct": {
+        "labeled_frames": 825,
+        "positive_frames": 431,
+        "confirmed_negative_frames": 394,
+        "human_instances": 726,
+        "unique_flights": 26,
+        "unique_locations": 6,
+        "size_buckets": {
+          "lt_16": 159,
+          "16_32": 406,
+          "32_64": 144,
+          "gt_64": 17
+        },
+        "sha256": "3be797d32a84"
+      },
+      "10pct": {
+        "labeled_frames": 1650,
+        "positive_frames": 868,
+        "confirmed_negative_frames": 782,
+        "human_instances": 1496,
+        "unique_flights": 26,
+        "unique_locations": 6,
+        "size_buckets": {
+          "lt_16": 362,
+          "16_32": 803,
+          "32_64": 295,
+          "gt_64": 36
+        },
+        "sha256": "3b1f29ca8746"
+      },
+      "25pct": {
+        "labeled_frames": 4126,
+        "positive_frames": 2194,
+        "confirmed_negative_frames": 1932,
+        "human_instances": 3827,
+        "unique_flights": 26,
+        "unique_locations": 6,
+        "size_buckets": {
+          "lt_16": 959,
+          "16_32": 1988,
+          "32_64": 787,
+          "gt_64": 93
+        },
+        "sha256": "299853f1efb5"
+      },
+      "50pct": {
+        "labeled_frames": 8252,
+        "positive_frames": 4248,
+        "confirmed_negative_frames": 4004,
+        "human_instances": 7820,
+        "unique_flights": 26,
+        "unique_locations": 6,
+        "size_buckets": {
+          "lt_16": 2091,
+          "16_32": 4054,
+          "32_64": 1495,
+          "gt_64": 180
+        },
+        "sha256": "2be577f2dfff"
+      },
+      "100pct": {
+        "labeled_frames": 16505,
+        "positive_frames": 8106,
+        "confirmed_negative_frames": 8399,
+        "human_instances": 15895,
+        "unique_flights": 26,
+        "unique_locations": 6,
+        "size_buckets": {
+          "lt_16": 4488,
+          "16_32": 8524,
+          "32_64": 2588,
+          "gt_64": 295
+        },
+        "sha256": "bb9329a941eb"
+      }
+    },
+    "diversity_based": {
+      "1pct": {
+        "labeled_frames": 165,
+        "positive_frames": 90,
+        "confirmed_negative_frames": 75,
+        "human_instances": 178,
+        "unique_flights": 26,
+        "unique_locations": 6,
+        "size_buckets": {
+          "lt_16": 44,
+          "16_32": 93,
+          "32_64": 36,
+          "gt_64": 5
+        },
+        "sha256": "dcd55242291f"
+      },
+      "5pct": {
+        "labeled_frames": 825,
+        "positive_frames": 429,
+        "confirmed_negative_frames": 396,
+        "human_instances": 877,
+        "unique_flights": 26,
+        "unique_locations": 6,
+        "size_buckets": {
+          "lt_16": 220,
+          "16_32": 458,
+          "32_64": 175,
+          "gt_64": 24
+        },
+        "sha256": "558a144ddf8a"
+      },
+      "10pct": {
+        "labeled_frames": 1650,
+        "positive_frames": 851,
+        "confirmed_negative_frames": 799,
+        "human_instances": 1758,
+        "unique_flights": 26,
+        "unique_locations": 6,
+        "size_buckets": {
+          "lt_16": 438,
+          "16_32": 909,
+          "32_64": 365,
+          "gt_64": 46
+        },
+        "sha256": "1b2a68b212ad"
+      },
+      "25pct": {
+        "labeled_frames": 4126,
+        "positive_frames": 2188,
+        "confirmed_negative_frames": 1938,
+        "human_instances": 4462,
+        "unique_flights": 26,
+        "unique_locations": 6,
+        "size_buckets": {
+          "lt_16": 1122,
+          "16_32": 2269,
+          "32_64": 937,
+          "gt_64": 134
+        },
+        "sha256": "8d2021ec8153"
+      },
+      "50pct": {
+        "labeled_frames": 8252,
+        "positive_frames": 4271,
+        "confirmed_negative_frames": 3981,
+        "human_instances": 8622,
+        "unique_flights": 26,
+        "unique_locations": 6,
+        "size_buckets": {
+          "lt_16": 2070,
+          "16_32": 4603,
+          "32_64": 1739,
+          "gt_64": 210
+        },
+        "sha256": "34c707616f29"
+      },
+      "100pct": {
+        "labeled_frames": 16505,
+        "positive_frames": 8106,
+        "confirmed_negative_frames": 8399,
+        "human_instances": 15895,
+        "unique_flights": 26,
+        "unique_locations": 6,
+        "size_buckets": {
+          "lt_16": 4488,
+          "16_32": 8524,
+          "32_64": 2588,
+          "gt_64": 295
+        },
+        "sha256": "0f0d2ffa1e3f"
+      }
+    },
+    "difficult_example": {
+      "1pct": {
+        "labeled_frames": 165,
+        "positive_frames": 83,
+        "confirmed_negative_frames": 82,
+        "human_instances": 369,
+        "unique_flights": 23,
+        "unique_locations": 5,
+        "size_buckets": {
+          "lt_16": 364,
+          "16_32": 4,
+          "32_64": 0,
+          "gt_64": 1
+        },
+        "sha256": "75f6707d3fe8"
+      },
+      "5pct": {
+        "labeled_frames": 825,
+        "positive_frames": 413,
+        "confirmed_negative_frames": 412,
+        "human_instances": 1386,
+        "unique_flights": 23,
+        "unique_locations": 5,
+        "size_buckets": {
+          "lt_16": 1297,
+          "16_32": 87,
+          "32_64": 1,
+          "gt_64": 1
+        },
+        "sha256": "b744275b3163"
+      },
+      "10pct": {
+        "labeled_frames": 1650,
+        "positive_frames": 825,
+        "confirmed_negative_frames": 825,
+        "human_instances": 2753,
+        "unique_flights": 25,
+        "unique_locations": 6,
+        "size_buckets": {
+          "lt_16": 2277,
+          "16_32": 474,
+          "32_64": 1,
+          "gt_64": 1
+        },
+        "sha256": "70130c591ea9"
+      },
+      "25pct": {
+        "labeled_frames": 4126,
+        "positive_frames": 2063,
+        "confirmed_negative_frames": 2063,
+        "human_instances": 5180,
+        "unique_flights": 26,
+        "unique_locations": 6,
+        "size_buckets": {
+          "lt_16": 4006,
+          "16_32": 1146,
+          "32_64": 25,
+          "gt_64": 3
+        },
+        "sha256": "bd40e8e409bc"
+      },
+      "50pct": {
+        "labeled_frames": 8252,
+        "positive_frames": 4126,
+        "confirmed_negative_frames": 4126,
+        "human_instances": 8784,
+        "unique_flights": 26,
+        "unique_locations": 6,
+        "size_buckets": {
+          "lt_16": 4488,
+          "16_32": 4157,
+          "32_64": 135,
+          "gt_64": 4
+        },
+        "sha256": "113f8a3084e0"
+      },
+      "100pct": {
+        "labeled_frames": 16505,
+        "positive_frames": 8106,
+        "confirmed_negative_frames": 8399,
+        "human_instances": 15895,
+        "unique_flights": 26,
+        "unique_locations": 6,
+        "size_buckets": {
+          "lt_16": 4488,
+          "16_32": 8524,
+          "32_64": 2588,
+          "gt_64": 295
+        },
+        "sha256": "646344300279"
+      }
+    }
+  }
+}

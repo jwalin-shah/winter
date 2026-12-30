@@ -1,0 +1,50 @@
+# WINTER Wave 5 — Revised Generalization & Sample-Efficiency GPU Queue (Awaiting Approval)
+campaign: "winter_wave5_revised_reset"
+project_id: "48324c8a-13a0-4b64-b477-5d4d2591ecd9"
+status: "AWAITING_EXPLICIT_APPROVAL"
+max_gpu_hours: 8.0
+estimated_incremental_usd: 35.76
+watchdog_limit_usd: 429.12
+
+invariants:
+  complete_test_set_eval: true
+  tune_on_val_only: true
+  preserve_per_example_predictions: true
+  preserve_learning_curves: true
+  birdsai_strictly_frozen: true
+  no_arbitrary_param_cap_before_ceiling: true
+
+blocks:
+  B1_complete_test_ceiling_audit:
+    est_gpu_hours: 0.50
+    est_usd: 2.24
+    eval_sets: ["wisard_p2_complete_test", "wisard_p3_mterie", "hit_uav_test", "fpir_test", "birdsai_real_frozen"]
+  B2_wisard_performance_ceiling:
+    est_gpu_hours: 2.50
+    est_usd: 11.18
+    models:
+      - {name: "yolo11m_pre_640_ep60", weights: "yolo11m.pt", imgsz: 640, epochs: 60}
+      - {name: "yolo11m_pre_1280_ep60", weights: "yolo11m.pt", imgsz: 1280, epochs: 60}
+      - {name: "yolo11l_pre_1280_ep60", weights: "yolo11l.pt", imgsz: 1280, epochs: 60}
+      - {name: "yolo11s_p2_coco_loaded_1280_ep60", cfg: "yolo11s_p2.yaml", load_weights: "yolo11s.pt", imgsz: 1280, epochs: 60}
+      - {name: "rtdetr_l_lowlr_640_ep50", weights: "rtdetr-l.pt", imgsz: 640, lr0: 0.0001, epochs: 50}
+    multi_seed_top2: [42, 43, 44]
+  B3_sample_efficiency_sweep:
+    est_gpu_hours: 2.00
+    est_usd: 8.94
+    fractions: [0.01, 0.05, 0.10, 0.25, 0.50, 1.00]
+    strategies: ["random_stratified", "diversity_based", "difficult_example"]
+    manifest_dir: "/mnt/scratch/winter_wave5_cpu_out/sample_efficiency_manifests"
+    seeds_at_10pct: [42, 43]
+  B4_generalization_and_lodo:
+    est_gpu_hours: 2.00
+    est_usd: 8.94
+    held_out_location_folds: ["MtErie", "Baker", "Airfield"]
+    lodo_folds:
+      - {train: ["wisard", "forestpersons_ir"], frozen_test: ["hit_uav", "birdsai"]}
+      - {train: ["wisard", "hit_uav"], frozen_test: ["forestpersons_ir", "birdsai"]}
+      - {train: ["forestpersons_ir", "hit_uav"], frozen_test: ["wisard_p2_test", "birdsai"]}
+  B5_targeted_interventions:
+    est_gpu_hours: 1.00
+    est_usd: 4.47
+    interventions: ["infmae_thermal_backbone_probe", "controlled_synthetic_copypaste_on_negs", "late_rgbt_box_fusion"]
