@@ -1,0 +1,531 @@
+{
+  "wave5_failed": {
+    "B2_b2_rtdetr_l_lowlr_640_ep30": "Training failed: NaN persisted for 4 epochs"
+  },
+  "per_model_fp_audit": {
+    "w4b_wisard_p2_yolo11s_std_pre_1280_ep25": {
+      "val_3902": {
+        "mAP50": 0.5774,
+        "R_at_0.10": 0.4355,
+        "NegFP_per_frame": 0.5637,
+        "neg_count": 502,
+        "recall_by_pixel_size": {
+          "lt_16": 0.1517,
+          "16_32": 0.7024,
+          "32_64": 0.6048,
+          "gt_64": 0.5844
+        },
+        "per_flight_mAP50": {
+          "220109_Baker_Enterprise_IR_1": 0.7036,
+          "210924_FHL_Enterprise_IR_0565": 0.7611,
+          "210529_Carnation_Enterprise_IR_0024": 0.0872
+        },
+        "neg_FA_rate_by_thresh": {
+          "0.1": 0.448,
+          "0.25": 0.357,
+          "0.4": 0.295,
+          "0.55": 0.215,
+          "0.7": 0.094
+        },
+        "pos_hit_rate_by_thresh": {
+          "0.1": 0.801,
+          "0.25": 0.759,
+          "0.4": 0.728,
+          "0.55": 0.693,
+          "0.7": 0.625
+        },
+        "neg_FA_at_0.25_by_flight": {
+          "210529_Carnation_Enterprise_IR_0024": {
+            "n": 4,
+            "fa_rate_0.25": 0.0,
+            "p90_score": 0.094
+          },
+          "210924_FHL_Enterprise_IR_0565": {
+            "n": 270,
+            "fa_rate_0.25": 0.285,
+            "p90_score": 0.487
+          },
+          "220109_Baker_Enterprise_IR_1": {
+            "n": 228,
+            "fa_rate_0.25": 0.447,
+            "p90_score": 0.736
+          }
+        }
+      },
+      "frozen_test_3677": {
+        "mAP50": 0.3695,
+        "R_at_0.10": 0.0562,
+        "NegFP_per_frame": 1.9639,
+        "neg_count": 1385,
+        "recall_by_pixel_size": {
+          "lt_16": 0.025,
+          "16_32": 0.6211,
+          "32_64": 0.7957,
+          "gt_64": 0.9474
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.2682,
+          "200929_Karen_FLIR_IR_3": 0.959,
+          "200929_Karen_FLIR_IR_4": 0.763,
+          "200929_Karen_FLIR_IR_5": 0.9505,
+          "210924_FHL_Enterprise_IR_0404": 0.2451,
+          "200929_Karen_FLIR_IR_1": 0.1341
+        },
+        "neg_FA_rate_by_thresh": {
+          "0.1": 0.831,
+          "0.25": 0.767,
+          "0.4": 0.718,
+          "0.55": 0.677,
+          "0.7": 0.589
+        },
+        "pos_hit_rate_by_thresh": {
+          "0.1": 0.866,
+          "0.25": 0.798,
+          "0.4": 0.727,
+          "0.55": 0.6,
+          "0.7": 0.15
+        },
+        "neg_FA_at_0.25_by_flight": {
+          "200929_Karen_FLIR_IR_1": {
+            "n": 111,
+            "fa_rate_0.25": 0.189,
+            "p90_score": 0.323
+          },
+          "200929_Karen_FLIR_IR_2": {
+            "n": 53,
+            "fa_rate_0.25": 0.321,
+            "p90_score": 0.443
+          },
+          "200929_Karen_FLIR_IR_3": {
+            "n": 20,
+            "fa_rate_0.25": 0.1,
+            "p90_score": 0.196
+          },
+          "210924_FHL_Enterprise_IR_0404": {
+            "n": 1201,
+            "fa_rate_0.25": 0.851,
+            "p90_score": 0.816
+          }
+        }
+      }
+    },
+    "w4b_wisard_p2_yolo11s_full_p2_coco_1280_ep25": {
+      "val_3902": {
+        "mAP50": 0.6292,
+        "R_at_0.10": 0.4625,
+        "NegFP_per_frame": 0.7649,
+        "neg_count": 502,
+        "recall_by_pixel_size": {
+          "lt_16": 0.1716,
+          "16_32": 0.7448,
+          "32_64": 0.6664,
+          "gt_64": 0.6698
+        },
+        "per_flight_mAP50": {
+          "220109_Baker_Enterprise_IR_1": 0.7259,
+          "210924_FHL_Enterprise_IR_0565": 0.739,
+          "210529_Carnation_Enterprise_IR_0024": 0.1943
+        },
+        "neg_FA_rate_by_thresh": {
+          "0.1": 0.45,
+          "0.25": 0.355,
+          "0.4": 0.307,
+          "0.55": 0.231,
+          "0.7": 0.096
+        },
+        "pos_hit_rate_by_thresh": {
+          "0.1": 0.867,
+          "0.25": 0.827,
+          "0.4": 0.789,
+          "0.55": 0.739,
+          "0.7": 0.635
+        },
+        "neg_FA_at_0.25_by_flight": {
+          "210529_Carnation_Enterprise_IR_0024": {
+            "n": 4,
+            "fa_rate_0.25": 0.0,
+            "p90_score": 0.06
+          },
+          "210924_FHL_Enterprise_IR_0565": {
+            "n": 270,
+            "fa_rate_0.25": 0.267,
+            "p90_score": 0.545
+          },
+          "220109_Baker_Enterprise_IR_1": {
+            "n": 228,
+            "fa_rate_0.25": 0.465,
+            "p90_score": 0.733
+          }
+        }
+      },
+      "frozen_test_3677": {
+        "mAP50": 0.3837,
+        "R_at_0.10": 0.0644,
+        "NegFP_per_frame": 2.5278,
+        "neg_count": 1385,
+        "recall_by_pixel_size": {
+          "lt_16": 0.025,
+          "16_32": 0.6358,
+          "32_64": 0.8239,
+          "gt_64": 0.8596
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.295,
+          "200929_Karen_FLIR_IR_3": 0.8367,
+          "200929_Karen_FLIR_IR_4": 0.7956,
+          "200929_Karen_FLIR_IR_5": 0.9342,
+          "210924_FHL_Enterprise_IR_0404": 0.2729,
+          "200929_Karen_FLIR_IR_1": 0.4933
+        },
+        "neg_FA_rate_by_thresh": {
+          "0.1": 0.826,
+          "0.25": 0.773,
+          "0.4": 0.729,
+          "0.55": 0.669,
+          "0.7": 0.555
+        },
+        "pos_hit_rate_by_thresh": {
+          "0.1": 0.863,
+          "0.25": 0.801,
+          "0.4": 0.725,
+          "0.55": 0.613,
+          "0.7": 0.401
+        },
+        "neg_FA_at_0.25_by_flight": {
+          "200929_Karen_FLIR_IR_1": {
+            "n": 111,
+            "fa_rate_0.25": 0.189,
+            "p90_score": 0.479
+          },
+          "200929_Karen_FLIR_IR_2": {
+            "n": 53,
+            "fa_rate_0.25": 0.321,
+            "p90_score": 0.412
+          },
+          "200929_Karen_FLIR_IR_3": {
+            "n": 20,
+            "fa_rate_0.25": 0.05,
+            "p90_score": 0.13
+          },
+          "210924_FHL_Enterprise_IR_0404": {
+            "n": 1201,
+            "fa_rate_0.25": 0.859,
+            "p90_score": 0.8
+          }
+        }
+      }
+    },
+    "w4b_wisard_p2_3ch_contrast_yolo11s_1280_ep25": {
+      "val_3902": {
+        "mAP50": 0.5081,
+        "R_at_0.10": 0.3651,
+        "NegFP_per_frame": 0.3446,
+        "neg_count": 502,
+        "recall_by_pixel_size": {
+          "lt_16": 0.0813,
+          "16_32": 0.5915,
+          "32_64": 0.6154,
+          "gt_64": 0.2477
+        },
+        "per_flight_mAP50": {
+          "220109_Baker_Enterprise_IR_1": 0.6611,
+          "210924_FHL_Enterprise_IR_0565": 0.5034,
+          "210529_Carnation_Enterprise_IR_0024": 0.0292
+        },
+        "neg_FA_rate_by_thresh": {
+          "0.1": 0.412,
+          "0.25": 0.283,
+          "0.4": 0.191,
+          "0.55": 0.125,
+          "0.7": 0.04
+        },
+        "pos_hit_rate_by_thresh": {
+          "0.1": 0.764,
+          "0.25": 0.709,
+          "0.4": 0.67,
+          "0.55": 0.625,
+          "0.7": 0.516
+        },
+        "neg_FA_at_0.25_by_flight": {
+          "210529_Carnation_Enterprise_IR_0024": {
+            "n": 4,
+            "fa_rate_0.25": 0.25,
+            "p90_score": 0.194
+          },
+          "210924_FHL_Enterprise_IR_0565": {
+            "n": 270,
+            "fa_rate_0.25": 0.148,
+            "p90_score": 0.375
+          },
+          "220109_Baker_Enterprise_IR_1": {
+            "n": 228,
+            "fa_rate_0.25": 0.443,
+            "p90_score": 0.684
+          }
+        }
+      },
+      "frozen_test_3677": {
+        "mAP50": 0.2785,
+        "R_at_0.10": 0.1864,
+        "NegFP_per_frame": 0.67,
+        "neg_count": 1385,
+        "recall_by_pixel_size": {
+          "lt_16": 0.0,
+          "16_32": 0.285,
+          "32_64": 0.443,
+          "gt_64": 0.0
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.1993,
+          "200929_Karen_FLIR_IR_3": 0.4605,
+          "200929_Karen_FLIR_IR_4": 0.287,
+          "200929_Karen_FLIR_IR_5": 0.7659,
+          "210924_FHL_Enterprise_IR_0404": 0.1189,
+          "200929_Karen_FLIR_IR_1": 0.0282
+        },
+        "neg_FA_rate_by_thresh": {
+          "0.1": 0.593,
+          "0.25": 0.406,
+          "0.4": 0.305,
+          "0.55": 0.219,
+          "0.7": 0.139
+        },
+        "pos_hit_rate_by_thresh": {
+          "0.1": 0.573,
+          "0.25": 0.464,
+          "0.4": 0.387,
+          "0.55": 0.314,
+          "0.7": 0.216
+        },
+        "neg_FA_at_0.25_by_flight": {
+          "200929_Karen_FLIR_IR_1": {
+            "n": 111,
+            "fa_rate_0.25": 0.09,
+            "p90_score": 0.234
+          },
+          "200929_Karen_FLIR_IR_2": {
+            "n": 53,
+            "fa_rate_0.25": 0.019,
+            "p90_score": 0.084
+          },
+          "200929_Karen_FLIR_IR_3": {
+            "n": 20,
+            "fa_rate_0.25": 0.0,
+            "p90_score": 0.032
+          },
+          "210924_FHL_Enterprise_IR_0404": {
+            "n": 1201,
+            "fa_rate_0.25": 0.46,
+            "p90_score": 0.758
+          }
+        }
+      }
+    },
+    "w4b_universal3_yolo11s_1280_ep25_nocp": {
+      "wisard_val_3902": {
+        "mAP50": 0.7178,
+        "R_at_0.10": 0.5141,
+        "NegFP_per_frame": 0.4104,
+        "neg_count": 502,
+        "recall_by_pixel_size": {
+          "lt_16": 0.1404,
+          "16_32": 0.6807,
+          "32_64": 0.7668,
+          "gt_64": 0.8462
+        },
+        "per_flight_mAP50": {
+          "220109_Baker_Enterprise_IR_1": 0.8323,
+          "210924_FHL_Enterprise_IR_0565": 0.7118,
+          "210529_Carnation_Enterprise_IR_0024": 0.2433
+        },
+        "neg_FA_rate_by_thresh": {
+          "0.1": 0.325,
+          "0.25": 0.271,
+          "0.4": 0.219,
+          "0.55": 0.171,
+          "0.7": 0.08
+        },
+        "pos_hit_rate_by_thresh": {
+          "0.1": 0.894,
+          "0.25": 0.784,
+          "0.4": 0.736,
+          "0.55": 0.685,
+          "0.7": 0.536
+        },
+        "neg_FA_at_0.25_by_flight": {
+          "210529_Carnation_Enterprise_IR_0024": {
+            "n": 4,
+            "fa_rate_0.25": 0.0,
+            "p90_score": 0.08
+          },
+          "210924_FHL_Enterprise_IR_0565": {
+            "n": 270,
+            "fa_rate_0.25": 0.126,
+            "p90_score": 0.329
+          },
+          "220109_Baker_Enterprise_IR_1": {
+            "n": 228,
+            "fa_rate_0.25": 0.447,
+            "p90_score": 0.73
+          }
+        }
+      },
+      "wisard_frozen_test_3677": {
+        "mAP50": 0.3441,
+        "R_at_0.10": 0.0562,
+        "NegFP_per_frame": 2.5928,
+        "neg_count": 1385,
+        "recall_by_pixel_size": {
+          "lt_16": 0.0125,
+          "16_32": 0.6083,
+          "32_64": 0.7996,
+          "gt_64": 0.4386
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.3641,
+          "200929_Karen_FLIR_IR_3": 0.6753,
+          "200929_Karen_FLIR_IR_4": 0.688,
+          "200929_Karen_FLIR_IR_5": 0.9337,
+          "210924_FHL_Enterprise_IR_0404": 0.2563,
+          "200929_Karen_FLIR_IR_1": 0.565
+        },
+        "neg_FA_rate_by_thresh": {
+          "0.1": 0.801,
+          "0.25": 0.779,
+          "0.4": 0.757,
+          "0.55": 0.683,
+          "0.7": 0.479
+        },
+        "pos_hit_rate_by_thresh": {
+          "0.1": 0.8,
+          "0.25": 0.742,
+          "0.4": 0.689,
+          "0.55": 0.549,
+          "0.7": 0.182
+        },
+        "neg_FA_at_0.25_by_flight": {
+          "200929_Karen_FLIR_IR_1": {
+            "n": 111,
+            "fa_rate_0.25": 0.036,
+            "p90_score": 0.078
+          },
+          "200929_Karen_FLIR_IR_2": {
+            "n": 53,
+            "fa_rate_0.25": 0.0,
+            "p90_score": 0.012
+          },
+          "200929_Karen_FLIR_IR_3": {
+            "n": 20,
+            "fa_rate_0.25": 0.1,
+            "p90_score": 0.241
+          },
+          "210924_FHL_Enterprise_IR_0404": {
+            "n": 1201,
+            "fa_rate_0.25": 0.893,
+            "p90_score": 0.791
+          }
+        }
+      }
+    }
+  },
+  "thermal_distributions": {
+    "train": {
+      "summary": {
+        "mean_intensity": 91.0,
+        "mean_intensity_std_across_frames": 33.3,
+        "within_frame_std": 42.6,
+        "p95_intensity": 164.3,
+        "dog_std": 5.12,
+        "median_box_px": 19.4
+      },
+      "per_flight": {}
+    },
+    "val": {
+      "summary": {
+        "mean_intensity": 61.6,
+        "mean_intensity_std_across_frames": 31.4,
+        "within_frame_std": 31.5,
+        "p95_intensity": 112.1,
+        "dog_std": 4.98,
+        "median_box_px": 25.5
+      },
+      "per_flight": {
+        "210529_Carnation_Enterprise_IR_0024": {
+          "n": 56,
+          "mean": 106.1,
+          "std": 61.0,
+          "dog_std": 13.56,
+          "neg_frac": 0.02
+        },
+        "210924_FHL_Enterprise_IR_0565": {
+          "n": 88,
+          "mean": 72.9,
+          "std": 35.5,
+          "dog_std": 4.54,
+          "neg_frac": 0.28
+        },
+        "220109_Baker_Enterprise_IR_1": {
+          "n": 156,
+          "mean": 39.3,
+          "std": 18.6,
+          "dog_std": 2.15,
+          "neg_frac": 0.09
+        }
+      }
+    },
+    "test": {
+      "summary": {
+        "mean_intensity": 95.4,
+        "mean_intensity_std_across_frames": 30.9,
+        "within_frame_std": 43.2,
+        "p95_intensity": 169.1,
+        "dog_std": 7.14,
+        "median_box_px": 33.3
+      },
+      "per_flight": {
+        "200929_Karen_FLIR_IR_1": {
+          "n": 38,
+          "mean": 120.2,
+          "std": 35.8,
+          "dog_std": 5.68,
+          "neg_frac": 0.16
+        },
+        "200929_Karen_FLIR_IR_2": {
+          "n": 42,
+          "mean": 103.7,
+          "std": 30.7,
+          "dog_std": 5.64,
+          "neg_frac": 0.14
+        },
+        "200929_Karen_FLIR_IR_3": {
+          "n": 27,
+          "mean": 124.4,
+          "std": 38.1,
+          "dog_std": 5.91,
+          "neg_frac": 0.11
+        },
+        "200929_Karen_FLIR_IR_4": {
+          "n": 40,
+          "mean": 113.9,
+          "std": 39.3,
+          "dog_std": 5.65,
+          "neg_frac": 0.0
+        },
+        "200929_Karen_FLIR_IR_5": {
+          "n": 44,
+          "mean": 121.1,
+          "std": 39.6,
+          "dog_std": 5.73,
+          "neg_frac": 0.0
+        },
+        "210924_FHL_Enterprise_IR_0404": {
+          "n": 109,
+          "mean": 59.1,
+          "std": 54.6,
+          "dog_std": 9.65,
+          "neg_frac": 0.86
+        }
+      }
+    }
+  }
+}

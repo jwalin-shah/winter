@@ -1,0 +1,56 @@
+# WINTER Wave 5C — Revised Remaining GPU Queue (FP Suppression, Instance-Matched SE & Held-Out Location)
+campaign: "winter_wave5c_fp_suppression"
+project_id: "48324c8a-13a0-4b64-b477-5d4d2591ecd9"
+status: "AWAITING_EXPLICIT_APPROVAL_WHILE_B3_CORE_RUNS"
+remaining_wave5_cap_hours_after_b3_core: 3.81
+proposed_gpu_hours: 3.70
+proposed_incremental_usd: 16.54
+cumulative_wave5_hours_projected: 7.89   # 2.68h (B1+B2) + 1.51h (B3 Core) + 3.70h (5C) <= 8.00h cap
+do_not_repeat_completed_runs: true
+tune_and_select_on_val_only: true
+frozen_test_isolation: true
+
+reused_completed_baselines:
+  raw_only_1280: "w4b_wisard_p2_yolo11s_std_pre_1280_ep25"
+  raw_clahe_dog_1280: "w4b_wisard_p2_3ch_contrast_yolo11s_1280_ep25"
+
+blocks:
+  C1_thermal_contrast_ablation:
+    priority: 1
+    est_gpu_hours: 1.30
+    est_usd: 5.81
+    description: "Isolate why 3ch_contrast cut NegFP by 3x (FHL_0404 FA 85.9% -> 46.0%) without sacrificing tiny-human recall."
+    matched_schedule: {model: "yolo11s.pt", imgsz: 1280, batch: 32, epochs: 25, seed: 42, copy_paste: 0.0}
+    runs:
+      - {name: "c1_clahe_only_1280_ep25", encoding: "[CLAHE, CLAHE, CLAHE]", est_gpu_hours: 0.43}
+      - {name: "c1_dog_only_1280_ep25", encoding: "[LocalDoG, LocalDoG, LocalDoG]", est_gpu_hours: 0.43}
+      - {name: "c1_raw_robustnorm_dog_1280_ep25", encoding: "[Raw, RobustP5P95Norm, LocalDoG]", est_gpu_hours: 0.44}
+    selection_split: "wisard_p2_val_3902 (specifically tracking Carnation_0024 clutter + Baker_1/FHL_0565 NegFP)"
+
+  C2_training_only_hard_negative_mining:
+    priority: 2
+    est_gpu_hours: 0.85
+    est_usd: 3.80
+    description: "Mine top-2,000 highest-FP-score frames strictly from p2_train's 8,399 confirmed negatives (zero val/test touch) and oversample 2x."
+    runs:
+      - {name: "c2_hnm_raw_yolo11s_1280_ep25", base_encoding: "raw", hnm_oversample: 2, est_gpu_hours: 0.42}
+      - {name: "c2_hnm_c1_winner_1280_ep25", base_encoding: "c1_val_winner", hnm_oversample: 2, est_gpu_hours: 0.43}
+
+  C3_instance_matched_sample_efficiency:
+    priority: 3
+    est_gpu_hours: 0.55
+    est_usd: 2.46
+    description: "Matched-human-instance random_stratified controls for difficult_example (369 humans @ 1% -> ~2.5% frames; 2,753 humans @ 10% -> ~17.3% frames)."
+    parent_model: "b2_yolo11s_full_p2_coco_1280_ep40"
+    runs:
+      - {name: "c3_inst_matched_369humans_random", target_humans: 369, est_gpu_hours: 0.20}
+      - {name: "c3_inst_matched_2753humans_random", target_humans: 2753, est_gpu_hours: 0.35}
+
+  C4_independent_held_out_location_confirmation:
+    priority: 4
+    est_gpu_hours: 1.00
+    est_usd: 4.47
+    description: "Confirm winning FP-suppression intervention on independent held-out location (Protocol 3: train Airfield/Baker/Carnation/FHL, val Karen, frozen test MtErie + frozen BIRDSAI)."
+    runs:
+      - {name: "c4_p3_raw_baseline_1280_ep25", encoding: "raw", split: "wisard_p3_held_out_loc_v2", est_gpu_hours: 0.50}
+      - {name: "c4_p3_winning_fp_pipeline_1280_ep25", encoding: "c1_c2_val_winner", split: "wisard_p3_held_out_loc_v2", est_gpu_hours: 0.50}

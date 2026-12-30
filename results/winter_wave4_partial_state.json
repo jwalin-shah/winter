@@ -1,0 +1,176 @@
+{
+  "started_utc": "2026-12-30T07:41:01Z",
+  "protocol3_held_out_loc_split": {
+    "stats": {
+      "protocol": "held_out_loc",
+      "integrity_passed": true,
+      "total_frames": 24084,
+      "partitions": {
+        "train": {
+          "frames": 20665,
+          "fraction": 0.858,
+          "positive_frames": 10566,
+          "confirmed_negative_frames": 10099,
+          "human_boxes": 21872,
+          "unique_flights": 26,
+          "unique_locations": 4
+        },
+        "val": {
+          "frames": 2711,
+          "fraction": 0.1126,
+          "positive_frames": 2527,
+          "confirmed_negative_frames": 184,
+          "human_boxes": 3848,
+          "unique_flights": 6,
+          "unique_locations": 1
+        },
+        "test": {
+          "frames": 708,
+          "fraction": 0.0294,
+          "positive_frames": 705,
+          "confirmed_negative_frames": 3,
+          "human_boxes": 1824,
+          "unique_flights": 3,
+          "unique_locations": 1
+        }
+      }
+    },
+    "train_locs": [
+      "Airfield",
+      "Baker",
+      "Carnation",
+      "FHL"
+    ],
+    "val_locs": [
+      "Karen"
+    ],
+    "test_locs": [
+      "MtErie"
+    ]
+  },
+  "unlocker1_p2": {
+    "wisard_p2_flight_yolo11s_p2_640": {
+      "full_frame": {
+        "task_type": "full_frame_detection",
+        "num_frames": 500,
+        "total_gt_humans": 448,
+        "mAP50": 0.311,
+        "mAP50_95": 0.0909,
+        "mAP50_flight_bootstrap_95ci": [
+          0.2242,
+          0.9571
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0625,
+          "recall_at_0.05_fppf": 0.2009,
+          "recall_at_0.1_fppf": 0.279,
+          "recall_at_0.5_fppf": 0.3951
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.3125,
+          "16_32": 0.3264,
+          "32_64": null,
+          "gt_64": null
+        },
+        "negative_only_frames": {
+          "count": 53,
+          "false_positives_total": 1,
+          "fp_per_negative_frame": 0.0189,
+          "negative_frames_with_false_alarm_rate": 0.0189
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.2242,
+          "200929_Karen_FLIR_IR_3": 0.9571
+        },
+        "per_location_mAP50": {
+          "Karen": 0.311
+        },
+        "gpu_p95_ms": 5.94
+      },
+      "batched_microslicer_tiled": {
+        "task_type": "full_frame_detection",
+        "num_frames": 500,
+        "total_gt_humans": 448,
+        "mAP50": 0.1617,
+        "mAP50_95": 0.0449,
+        "mAP50_flight_bootstrap_95ci": [
+          0.087,
+          0.8741
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.029,
+          "recall_at_0.05_fppf": 0.1339,
+          "recall_at_0.1_fppf": 0.1451,
+          "recall_at_0.5_fppf": 0.2232
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.3125,
+          "16_32": 0.2755,
+          "32_64": null,
+          "gt_64": null
+        },
+        "negative_only_frames": {
+          "count": 53,
+          "false_positives_total": 27,
+          "fp_per_negative_frame": 0.5094,
+          "negative_frames_with_false_alarm_rate": 0.3208
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.087,
+          "200929_Karen_FLIR_IR_3": 0.8741
+        },
+        "per_location_mAP50": {
+          "Karen": 0.1617
+        },
+        "gpu_p95_ms": 8.96
+      }
+    },
+    "wisard_p2_flight_yolo11s_p2_1280": {
+      "full_frame": {
+        "task_type": "full_frame_detection",
+        "num_frames": 500,
+        "total_gt_humans": 448,
+        "mAP50": 0.2688,
+        "mAP50_95": 0.0903,
+        "mAP50_flight_bootstrap_95ci": [
+          0.1789,
+          1.0
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.1429,
+          "recall_at_0.05_fppf": 0.2679,
+          "recall_at_0.1_fppf": 0.2701,
+          "recall_at_0.5_fppf": 0.2879
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.0,
+          "16_32": 0.294,
+          "32_64": null,
+          "gt_64": null
+        },
+        "negative_only_frames": {
+          "count": 53,
+          "false_positives_total": 25,
+          "fp_per_negative_frame": 0.4717,
+          "negative_frames_with_false_alarm_rate": 0.4717
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.1789,
+          "200929_Karen_FLIR_IR_3": 1.0
+        },
+        "per_location_mAP50": {
+          "Karen": 0.2688
+        },
+        "gpu_p50_ms": 7.19,
+        "gpu_p95_ms": 7.56
+      }
+    }
+  },
+  "unlocker2_3ch_contrast": {},
+  "unlocker3_3frame_temporal": {},
+  "unlocker4_3source_foundation": {},
+  "unlocker5_wisard_tiny_and_cascade": {},
+  "failed": {},
+  "elapsed_minutes": 70.81,
+  "est_gpu_usd": 5.28
+}

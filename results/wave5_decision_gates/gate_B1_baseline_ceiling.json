@@ -1,0 +1,17 @@
+{
+  "evaluated_checkpoints": [
+    "w4b_universal3_yolo11s_1280_ep25_nocp",
+    "w4b_wisard_p2_yolo11s_full_p2_coco_1280_ep25",
+    "w4b_wisard_p2_yolo11s_std_pre_1280_ep25",
+    "w4_wisard_p2_flight_yolo11s_p2_1280",
+    "w4_wisard_p2_flight_yolo11s_p2_640",
+    "w4_wisard_p2_flight_yolo11s_std_640",
+    "w3_wisard_flight_grouped_yolo11n_pre_640",
+    "w3_wisard_flight_grouped_yolo11n_scratch_640",
+    "w3_wisard_flight_grouped_yolo11s_pre_1280",
+    "w3_wisard_flight_grouped_yolo11s_pre_640"
+  ],
+  "elapsed_hours": 0.213,
+  "remaining_hours": 7.787,
+  "recorded_utc": "2026-12-30T12:01:35Z"
+}

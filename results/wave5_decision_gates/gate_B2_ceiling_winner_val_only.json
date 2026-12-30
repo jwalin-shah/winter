@@ -1,0 +1,48 @@
+{
+  "selection_split": "wisard_p2_val_only",
+  "winner": "b2_yolo11s_full_p2_coco_1280_ep40",
+  "ranking": [
+    {
+      "name": "b2_yolo11s_full_p2_coco_1280_ep40",
+      "composite": 0.5391,
+      "val_mAP50": 0.6239,
+      "val_R_at_0.10": 0.4714,
+      "val_NegFP": 0.3227
+    },
+    {
+      "name": "b2_yolo11s_std_pre_1280_ep40",
+      "composite": 0.5277,
+      "val_mAP50": 0.6055,
+      "val_R_at_0.10": 0.4845,
+      "val_NegFP": 0.4661
+    },
+    {
+      "name": "b2_yolo11m_pre_1280_ep40",
+      "composite": 0.5234,
+      "val_mAP50": 0.6103,
+      "val_R_at_0.10": 0.475,
+      "val_NegFP": 0.5199
+    },
+    {
+      "name": "b2_yolo11m_pre_640_ep40",
+      "composite": 0.4937,
+      "val_mAP50": 0.57,
+      "val_R_at_0.10": 0.4498,
+      "val_NegFP": 0.4442
+    }
+  ],
+  "p2_transfer_verification": {
+    "cfg_yaml": "/mnt/nvme/winter/configs/yolo11s_full_p2.yaml",
+    "pretrained_weights": "yolo11s.pt",
+    "params": 9574772,
+    "tensors_transferred": 297,
+    "tensors_total": 593,
+    "backbone_layers_0_10_transferred": "240/240",
+    "backbone_transfer_pct": 100.0,
+    "weight_elements_transferred": 6032288,
+    "weight_elements_total": 9605556,
+    "weight_transfer_pct": 62.8
+  },
+  "remaining_hours": 5.324,
+  "recorded_utc": "2026-12-30T14:29:23Z"
+}
