@@ -1,42 +1,157 @@
-# WINTER Wave 5 — Revised Generalization & Sample-Efficiency GPU Queue (Awaiting Approval)
-campaign: "winter_wave5_revised_reset"
+# WINTER Wave 5 — Revised Generalization & Sample-Efficiency GPU Queue (Adjusted v2 — Awaiting Launch Approval)
+campaign: "winter_wave5_revised_v2"
 project_id: "48324c8a-13a0-4b64-b477-5d4d2591ecd9"
-status: "AWAITING_EXPLICIT_APPROVAL"
+status: "AWAITING_LAUNCH_APPROVAL_AFTER_WAVE4"
 max_gpu_hours: 8.0
+gpu_hourly_rate_usd: 4.47
 estimated_incremental_usd: 35.76
 watchdog_limit_usd: 429.12
 
 invariants:
+  wait_for_wave4_completion: true
   complete_test_set_eval: true
-  tune_on_val_only: true
+  authoritative_eval_manifest: "splits/AUTHORITATIVE_EVAL_MANIFESTS.json"
+  authoritative_wisard_p2_split: "splits/wisard_p2_flight_grouped_v2.json"
+  authoritative_wisard_p2_sha256: "1ae8f1db908542a2e7ac849c217b5761bff60548496c871ca8388852dc2e886d"
+  tune_and_select_on_val_only: true
+  freeze_held_out_test_sets: true
   preserve_per_example_predictions: true
   preserve_learning_curves: true
   birdsai_strictly_frozen: true
-  no_arbitrary_param_cap_before_ceiling: true
+  report_decision_gate_after_each_block: true
+  do_not_force_b4_b5_if_b1_b3_incomplete: true
+  min_remaining_hours_to_start_b4: 1.50
+  min_remaining_hours_to_start_b5: 1.00
+
+measured_h200_throughput_baselines:
+  source: "Measured from Wave 3 & Wave 4 H200 runs on WiSARD P2 (16,505 train frames, cache=ram)"
+  yolo11s_std_640_bs96_s_per_ep: 21.8
+  yolo11s_std_1280_bs32_s_per_ep: 58.7
+  yolo11s_full_p2_1280_bs24_s_per_ep: 140.0
+  yolo11m_pre_640_bs64_s_per_ep: 30.0
+  yolo11m_pre_1280_bs24_s_per_ep: 85.0
+  rtdetr_l_640_bs32_s_per_ep: 100.0
+
+execution_order:
+  - "B1_complete_test_ceiling_audit"
+  - "B2_wisard_performance_ceiling"
+  - "B3_sample_efficiency_core"
+  - "B3_sample_efficiency_expansion"
+  - "B4_generalization_and_lodo_overflow"
+  - "B5_targeted_interventions_overflow"
 
 blocks:
   B1_complete_test_ceiling_audit:
-    est_gpu_hours: 0.50
-    est_usd: 2.24
-    eval_sets: ["wisard_p2_complete_test", "wisard_p3_mterie", "hit_uav_test", "fpir_test", "birdsai_real_frozen"]
+    priority: 1
+    required: true
+    est_gpu_hours: 0.65
+    est_usd: 2.91
+    description: "Re-evaluate all existing Wave 3 & Wave 4 checkpoints on complete frozen authoritative test sets before training any new model."
+    eval_sets:
+      - "wisard_p2_complete_test"              # 3,677 frames (Wave 4/5 v2 checkpoints)
+      - "wisard_p2_v1_v2_leakfree_intersection" # 3,225 frames (zero-leakage Wave 3 vs Wave 4/5 comparison)
+      - "wisard_p3_mterie_test"                # 708 frames (MtErie held-out location)
+      - "hit_uav_external_test"                # 571 frames
+      - "forestpersons_ir_complete_test"       # 2,499 frames
+      - "birdsai_real_frozen"                  # frozen external thermal test
+    decision_gate: "gate_B1_baseline_ceiling"
+
   B2_wisard_performance_ceiling:
-    est_gpu_hours: 2.50
-    est_usd: 11.18
+    priority: 2
+    required: true
+    est_gpu_hours: 4.31
+    est_usd: 19.27
+    matched_schedule:
+      seed: 42
+      epochs_yolo: 40
+      epochs_rtdetr: 30
+      patience: 12
+      cache: "ram"
+      selection_metric: "val_mAP50_and_val_R_at_0.10_fppf"
+    p2_transfer_verification:
+      cfg: "configs/yolo11s_full_p2.yaml"
+      load_weights: "yolo11s.pt"
+      min_backbone_transfer_pct: 100.0
+      verified_backbone_tensors: "240/240"
+      verified_total_weight_pct: 62.8
     models:
-      - {name: "yolo11m_pre_640_ep60", weights: "yolo11m.pt", imgsz: 640, epochs: 60}
-      - {name: "yolo11m_pre_1280_ep60", weights: "yolo11m.pt", imgsz: 1280, epochs: 60}
-      - {name: "yolo11l_pre_1280_ep60", weights: "yolo11l.pt", imgsz: 1280, epochs: 60}
-      - {name: "yolo11s_p2_coco_loaded_1280_ep60", cfg: "yolo11s_p2.yaml", load_weights: "yolo11s.pt", imgsz: 1280, epochs: 60}
-      - {name: "rtdetr_l_lowlr_640_ep50", weights: "rtdetr-l.pt", imgsz: 640, lr0: 0.0001, epochs: 50}
-    multi_seed_top2: [42, 43, 44]
-  B3_sample_efficiency_sweep:
-    est_gpu_hours: 2.00
-    est_usd: 8.94
-    fractions: [0.01, 0.05, 0.10, 0.25, 0.50, 1.00]
+      - name: "b2_yolo11s_std_pre_1280_ep40"
+        weights: "yolo11s.pt"
+        imgsz: 1280
+        batch: 32
+        epochs: 40
+        est_gpu_hours: 0.65
+        role: "Matched-init, matched-schedule P3 control for P2 ablation"
+      - name: "b2_yolo11s_full_p2_coco_1280_ep40"
+        cfg: "configs/yolo11s_full_p2.yaml"
+        load_weights: "yolo11s.pt"
+        imgsz: 1280
+        batch: 24
+        epochs: 40
+        est_gpu_hours: 1.55
+        role: "Matched-capacity (9.57M) + 100% COCO-backbone P2 ablation"
+      - name: "b2_yolo11m_pre_640_ep40"
+        weights: "yolo11m.pt"
+        imgsz: 640
+        batch: 64
+        epochs: 40
+        est_gpu_hours: 0.33
+        role: "Higher-capacity 640px ceiling check"
+      - name: "b2_yolo11m_pre_1280_ep40"
+        weights: "yolo11m.pt"
+        imgsz: 1280
+        batch: 24
+        epochs: 40
+        est_gpu_hours: 0.95
+        role: "Higher-capacity 1280px ceiling check"
+      - name: "b2_rtdetr_l_lowlr_640_ep30"
+        weights: "rtdetr-l.pt"
+        imgsz: 640
+        batch: 32
+        epochs: 30
+        lr0: 0.0001
+        est_gpu_hours: 0.83
+        role: "Transformer detector family ceiling check (stabilized low LR)"
+    decision_gate: "gate_B2_ceiling_winner_val_only"
+
+  B3_sample_efficiency_core:
+    priority: 3
+    required: true
+    est_gpu_hours: 1.51
+    est_usd: 6.75
+    description: "Run 100% (reused from B2), 10%, and 1% labeled-data experiments using ONLY the #1 val-selected B2 winner."
+    parent_model: "b2_val_winner"
+    fractions: [1.00, 0.10, 0.01]
+    reuse_100pct_from_b2: true
     strategies: ["random_stratified", "diversity_based", "difficult_example"]
     manifest_dir: "/mnt/scratch/winter_wave5_cpu_out/sample_efficiency_manifests"
-    seeds_at_10pct: [42, 43]
-  B4_generalization_and_lodo:
+    epochs: 40
+    seed_primary: 42
+    replicate_seed_at_10pct_winner: 43
+    mandatory_budget_accounting:
+      - "labeled_frames"
+      - "labeled_human_instances"
+      - "unique_flights"
+      - "gpu_training_minutes"
+      - "estimated_training_tflops"
+    instance_bias_warning: "difficult_example 1% has 369 humans (2.56x random's 144) and 10% has 2,753 humans (1.84x random's 1,496); never credit frame-count efficiency without normalizing by labeled human instances."
+    decision_gate: "gate_B3_core_sample_efficiency"
+
+  B3_sample_efficiency_expansion:
+    priority: 4
+    required: false
+    conditional_on: "B3_sample_efficiency_core completed AND >= 1.00h remaining in 8.0h budget AND val results justify finer curve"
+    est_gpu_hours: 1.20
+    est_usd: 5.36
+    fractions: [0.05, 0.25, 0.50]
+    strategy: "b3_core_val_winner"
+    decision_gate: "gate_B3_expansion"
+
+  B4_generalization_and_lodo_overflow:
+    priority: 5
+    required: false
+    overflow_to_wave5b_if_insufficient_time: true
+    conditional_on: "B1 + B2 + B3 Core complete AND >= 1.50h remaining in 8.0h budget"
     est_gpu_hours: 2.00
     est_usd: 8.94
     held_out_location_folds: ["MtErie", "Baker", "Airfield"]
@@ -44,7 +159,14 @@ blocks:
       - {train: ["wisard", "forestpersons_ir"], frozen_test: ["hit_uav", "birdsai"]}
       - {train: ["wisard", "hit_uav"], frozen_test: ["forestpersons_ir", "birdsai"]}
       - {train: ["forestpersons_ir", "hit_uav"], frozen_test: ["wisard_p2_test", "birdsai"]}
-  B5_targeted_interventions:
+    decision_gate: "gate_B4_generalization"
+
+  B5_targeted_interventions_overflow:
+    priority: 6
+    required: false
+    overflow_to_wave5b_if_insufficient_time: true
+    conditional_on: "B1-B4 complete AND >= 1.00h remaining in 8.0h budget"
     est_gpu_hours: 1.00
     est_usd: 4.47
     interventions: ["infmae_thermal_backbone_probe", "controlled_synthetic_copypaste_on_negs", "late_rgbt_box_fusion"]
+    decision_gate: "gate_B5_interventions"

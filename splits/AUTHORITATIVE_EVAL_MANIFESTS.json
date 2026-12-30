@@ -1,0 +1,69 @@
+{
+  "version": "2.0-frozen",
+  "frozen_utc": "2026-12-30T08:30:00Z",
+  "policy": "Held-out test splits are strictly frozen. All model selection, hyperparameter tuning, and threshold calibration MUST use validation splits only.",
+  "wisard_p2_reconciliation": {
+    "authoritative_manifest": "splits/wisard_p2_flight_grouped_v2.json",
+    "authoritative_sha256": "1ae8f1db908542a2e7ac849c217b5761bff60548496c871ca8388852dc2e886d",
+    "legacy_wave3_manifest": "splits/wisard_flight_grouped_v1.json",
+    "legacy_wave3_sha256": "1679e655f1b4",
+    "difference_frames": 1983,
+    "root_cause": "wisard_flight_grouped_v1.json (26,067 total, 3,965 test) included 1,983 visible-light RGB frames from 5 FLIR_VIS flights (210327_Airfield_FLIR_VIS_1..4 and 200717_Mission_FLIR_VIS) that were misclassified as thermal before enrich_wisard_locations separated FLIR_VIS (RGB) from FLIR_IR (Thermal). wisard_p2_flight_grouped_v2.json (24,084 total, 3,677 test) contains strictly verified annotated Thermal IR frames across the 6 annotated Washington sites.",
+    "cross_version_leakage_guard": {
+      "v1_test_frames": 3965,
+      "v2_test_frames": 3677,
+      "v1_test_intersect_v2_test_frames": 3225,
+      "v2_test_in_v1_train_frames": 452,
+      "rule": "Wave 3 checkpoints (trained on v1) MUST NOT be scored on full v2_test (which contains 452 v1_train frames). Score Wave 3 checkpoints on v1_test (3,965) and on the strict leak-free intersection v1_test ∩ v2_test (3,225) for fair Wave 3 vs Wave 4/5 comparison."
+    }
+  },
+  "authoritative_eval_sets": {
+    "wisard_p2_complete_test": {
+      "manifest": "splits/wisard_p2_flight_grouped_v2.json",
+      "sha256": "1ae8f1db908542a2e7ac849c217b5761bff60548496c871ca8388852dc2e886d",
+      "train_frames": 16505,
+      "val_frames": 3902,
+      "test_frames": 3677,
+      "test_positive_frames": 2292,
+      "test_confirmed_negative_frames": 1385,
+      "test_human_boxes": 3508,
+      "test_flights": 6
+    },
+    "wisard_p2_v1_v2_leakfree_intersection": {
+      "derived_from": ["splits/wisard_flight_grouped_v1.json", "splits/wisard_p2_flight_grouped_v2.json"],
+      "test_frames": 3225,
+      "purpose": "Strict zero-leakage comparison between Wave 3 (v1-trained) and Wave 4/5 (v2-trained) checkpoints."
+    },
+    "wisard_p3_mterie_test": {
+      "manifest": "splits/wisard_p3_held_out_loc_v2.json",
+      "sha256": "7d75e7baef4f",
+      "train_frames": 20665,
+      "val_frames": 2711,
+      "test_frames": 708,
+      "test_location": "MtErie",
+      "test_human_boxes": 1824,
+      "test_flights": 3
+    },
+    "forestpersons_ir_complete_test": {
+      "manifest": "splits/forestpersons_ir_flight_grouped_v1.json",
+      "sha256": "d466ca283487",
+      "train_frames": 11253,
+      "val_frames": 2503,
+      "test_frames": 2499,
+      "test_human_boxes": 3100,
+      "test_flights": 6
+    },
+    "hit_uav_external_test": {
+      "canonical_manifest": "/mnt/scratch/winter_data/manifests/hit_uav_canonical_v1.jsonl",
+      "partition": "test",
+      "test_frames": 571,
+      "note": "Frozen external thermal benchmark; official train/val/test folders have near-duplicate dHash overlap so HIT-UAV is evaluated as an external test set only."
+    },
+    "birdsai_real_frozen": {
+      "root": "/mnt/scratch/winter_data/birdsai/test_real",
+      "license": "CDLA-Permissive",
+      "strictly_frozen": true,
+      "note": "Zero-shot external thermal benchmark; never used for training, augmentation, threshold tuning, or hyperparameter selection."
+    }
+  }
+}
