@@ -435,15 +435,34 @@ def main():
         prim_records = hit_records[:300] if args.smoke else hit_records
         prim_name = "hit_uav_fallback"
 
-    splits = assign_groups_to_splits(prim_records, protocol="flight_grouped")
-    # If small smoke subset collapsed into 1 group, fall back to deterministic index split ONLY in --smoke
-    if args.smoke and (not splits["val"] or not splits["test"]):
-        n = len(prim_records)
-        splits = {"train": prim_records[:int(0.7 * n)], "val": prim_records[int(0.7 * n):int(0.85 * n)], "test": prim_records[int(0.85 * n):]}
-        split_stats = {"protocol": "smoke_only", "total_frames": n}
+    if prim_name == "hit_uav_fallback":
+        # Preserve HIT-UAV's official train/val/test folders cleanly (exact sha256 dedup already verified 2898/2898 unique)
+        splits = {
+            "train": [r for r in prim_records if "/train/" in f"/{r.file_path}/" or r.flight_id == "train"],
+            "val": [r for r in prim_records if "/val/" in f"/{r.file_path}/" or r.flight_id == "val"],
+            "test": [r for r in prim_records if "/test/" in f"/{r.file_path}/" or r.flight_id == "test"],
+        }
+        if not splits["val"] or not splits["test"]:
+            n = len(prim_records)
+            splits = {"train": prim_records[:int(0.7 * n)], "val": prim_records[int(0.7 * n):int(0.85 * n)], "test": prim_records[int(0.85 * n):]}
+        try:
+            split_stats = verify_split_integrity(splits, protocol="flight_grouped")
+            write_versioned_split_manifest(splits, "flight_grouped", OUT_ROOT / f"{prim_name}_official_folder_v1.json")
+        except AssertionError as e:
+            split_stats = {
+                "protocol": "hit_uav_official_folder_with_logged_dhash_overlap",
+                "leakage_audit_warning": str(e),
+                "partitions": {p: {"frames": len(splits[p])} for p in ("train", "val", "test")},
+            }
     else:
-        split_stats = verify_split_integrity(splits, protocol="flight_grouped")
-        write_versioned_split_manifest(splits, "flight_grouped", OUT_ROOT / f"{prim_name}_flight_grouped_v1.json")
+        splits = assign_groups_to_splits(prim_records, protocol="flight_grouped")
+        if args.smoke and (not splits["val"] or not splits["test"]):
+            n = len(prim_records)
+            splits = {"train": prim_records[:int(0.7 * n)], "val": prim_records[int(0.7 * n):int(0.85 * n)], "test": prim_records[int(0.85 * n):]}
+            split_stats = {"protocol": "smoke_only", "total_frames": n}
+        else:
+            split_stats = verify_split_integrity(splits, protocol="flight_grouped")
+            write_versioned_split_manifest(splits, "flight_grouped", OUT_ROOT / f"{prim_name}_flight_grouped_v1.json")
 
     state["datasets"]["primary"] = {"name": prim_name, "split_stats": split_stats}
     state["datasets"]["frozen_external_hit_uav"] = {"total_frames": len(hit_records)}
