@@ -1,113 +1,123 @@
-# WINTER — Integrated Wilderness Visual Intelligence Campaign Queue (Awaiting Approval)
-campaign: "winter_integrated_wilderness_v1"
+# WINTER — Revised Integrated Wilderness Visual Intelligence Executable Queue (v2 — Awaiting Approval)
+campaign: "winter_integrated_wilderness_v2"
 project_id: "48324c8a-13a0-4b64-b477-5d4d2591ecd9"
 status: "AWAITING_EXPLICIT_BUDGET_AND_QUEUE_APPROVAL"
 max_gpu_hours: 12.0
 gpu_hourly_rate_usd: 4.47
 estimated_incremental_usd: 53.64
 hard_deadline_utc: "2027-01-02T18:00:00Z"
+watchdog_limit_usd: 429.12
 
 resources:
   max_gpus: 1
-  max_cpus: 20
+  total_host_cpus: 24
+  gpu_dataloader_reserved_cpus: 8
+  cpu_lane_max_cpus: 12
   max_ram_gb: 180.0
   nvme_cache_dir: "/mnt/scratch/winter_cache"
 
+invariants:
+  birdsai_strictly_frozen_confirmation_only: true
+  select_models_on_val_only: true
+  audit_training_provenance_before_heldout_claims: true
+  preserve_all_intermediate_checkpoints_and_preds: true
+  profile_each_stage_before_long_runs: true
+
 experiments:
-  - exp_id: "C0_cpu_math_separability_and_gallery"
+  - exp_id: "C0_cpu_flight_disjoint_multiscale_and_clusters"
     lane: "cpu"
     status: "completed"
     cpus: 12
-    ram_gb: 16.0
+    ram_gb: 24.0
     gpus: 0
-    est_hours: 0.05
-    hypothesis: "Compact center-vs-border thermal SNR and local curvature separate humans from wilderness hard-negative clutter better than raw intensity or variance."
-    control: "Raw intensity and patch std baselines."
-    dataset: "WiSARD P2 v2 train/val (zero frozen-test tuning)"
-    expected_learning_outcome: "Verified AUC = 0.9167 (human vs hard-neg clutter), k=4 clutter taxonomy, and NVMe memmap feature cache."
-    evaluation_metrics: ["roc_auc_human_vs_bg", "roc_auc_human_vs_hard_neg", "candidate_recall_vs_burden"]
-    stopping_criteria: "All 1,500 crops cached, gallery PNG saved, and metrics logged."
+    est_hours: 0.08
+    hypothesis: "Flight-disjoint evaluation of 7 math features on oracle vs jittered crops and bright+dark multiscale DoG quantifies true non-neural separability and anomaly ceilings."
+    control: "Single-scale bright-only DoG and exploratory random-split crop AUC."
+    dataset: "WiSARD P2 v2 train (26 flights) -> unseen val (3 flights); zero frozen-test touch."
+    expected_learning_outcome: "Flight-disjoint AUCs (oracle & jittered), center-hit recall & frame coverage vs burden, and visually verified k=4 clutter cluster gallery."
+    evaluation_metrics: ["flight_disjoint_auc_oracle", "flight_disjoint_auc_jittered", "center_hit_recall", "frame_coverage", "recall_iou30", "recall_iou50"]
+    stopping_criteria: "NVMe memmap cache written, cluster gallery PNG saved, JSON report logged."
 
-  - exp_id: "G0_hae_exact_repro_and_audit"
+  - exp_id: "G0_hae_exact_repro_and_recipe_audit"
     lane: "gpu"
-    depends_on: ["C0_cpu_math_separability_and_gallery"]
+    depends_on: ["C0_cpu_flight_disjoint_multiscale_and_clusters"]
     cpus: 8
     ram_gb: 32.0
     gpus: 1
     est_hours: 1.00
-    hypothesis: "Reproducing HAE-S-IR (313K) and HAE-N-IR-EXT-KDF (54K) verbatim establishes exact lightweight thermal-scratch baselines on eligible held-out splits."
-    control: "Existing Wave 4B YOLO11s-std-1280 and YOLO11s-full-P2-1280 checkpoints."
-    dataset: "Eligible held-out splits (Karen, MtErie, Airfield, HIT-UAV, frozen BIRDSAI — respecting HAE-N training provenance)."
-    expected_learning_outcome: "Verified frame-level vs episode-level performance and false-alarm calibration of HAE before any modification."
-    evaluation_metrics: ["mAP50", "R@0.10_fppf", "NegFP_per_frame", "ECE_calibration", "episode_recall_at_2FA_per_min"]
-    stopping_criteria: "Exact weight SHA verified and all eligible holdouts evaluated."
+    hypothesis: "Evaluating released HAE-S-IR (313K) and HAE-N-IR-EXT-KDF (54K) verbatim and auditing their exact training recipes establishes calibrated lightweight thermal baselines."
+    control: "Preserved Wave 4B YOLO11s-std-1280 and YOLO11s-full-P2-1280 checkpoints."
+    dataset: "Provenance-verified eligible holdouts only (Karen/MtErie/Airfield for HAE-N; full WiSARD P2 val/test for HAE-S; HIT-UAV)."
+    expected_learning_outcome: "Exact frame-level & episode-level recall, FA/min, calibration, and architectural lessons from HAE."
+    evaluation_metrics: ["mAP50", "R@0.10_fppf", "NegFP_per_frame", "episode_recall", "fa_per_minute", "ECE"]
+    stopping_criteria: "Both HF SHAs verified and all provenance-eligible splits scored."
 
-  - exp_id: "G1_scratch_vs_ssl_vs_bgrecon_vs_coco"
+  - exp_id: "G1_dino_siglip_vlm_ceilings_early"
     lane: "gpu"
-    depends_on: ["G0_hae_exact_repro_and_audit"]
+    depends_on: ["G0_hae_exact_repro_and_recipe_audit"]
+    cpus: 8
+    ram_gb: 64.0
+    gpus: 1
+    est_hours: 2.00
+    hypothesis: "Benchmarking DINOv2, SigLIP, and Qwen2.5-VL early establishes foundation recognition & localization ceilings on full frames, tiles, oracle crops, and candidate-centered hard negatives."
+    control: "Flight-disjoint 7-feature math verifier and Wave 4B detector confidence."
+    dataset: "WiSARD P2 val (full frames, tiles, oracle crops, jittered candidate crops, mined hard negatives); frozen BIRDSAI untouched during selection."
+    expected_learning_outcome: "Quantified upper bound on human-vs-clutter recognition and selective investigation cost before training new models."
+    evaluation_metrics: ["oracle_crop_auc", "jittered_crop_auc", "tile_mAP50", "hard_neg_rejection_rate", "latency_ms"]
+    stopping_criteria: "All 3 foundation families evaluated across all 4 input modes on val."
+
+  - exp_id: "G2_matched_pretraining_paradigms"
+    lane: "gpu"
+    depends_on: ["G1_dino_siglip_vlm_ceilings_early"]
     cpus: 8
     ram_gb: 64.0
     gpus: 1
     est_hours: 3.50
-    hypothesis: "Wilderness thermal SSL (MAE/InfMAE) and background-reconstruction pretraining learn stronger natural-environment structure than COCO RGB transfer or direct scratch."
-    control: "Matched-architecture direct scratch and COCO-pretrained baselines on identical WiSARD P2 v2 data and compute."
-    dataset: "Unlabeled WiSARD+FPIR training backgrounds for SSL/recon; WiSARD P2 v2 labeled train/val."
-    expected_learning_outcome: "Causal isolation of pretraining paradigm on unseen-flight generalization and false-alarm suppression."
-    evaluation_metrics: ["val_mAP50", "val_R@0.10_fppf", "val_NegFP_per_frame", "Carnation_0024_clutter_mAP50"]
-    stopping_criteria: "All 4 matched pretraining arms evaluated on val_3902; abort any arm with NaN or flat val mAP50 for 12 epochs."
+    hypothesis: "Matched-architecture comparison of direct scratch, wilderness thermal SSL (MAE/InfMAE), background reconstruction, and COCO transfer isolates how representation learning affects unseen-flight generalization."
+    control: "Identical backbone/head, identical WiSARD P2 v2 labeled budget, and matched GPU compute across all 4 arms."
+    dataset: "Unlabeled WiSARD+FPIR training frames for SSL/bg-recon; WiSARD P2 v2 train/val."
+    expected_learning_outcome: "Causal ranking of pretraining paradigms on val_3902 (including Carnation_0024 clutter)."
+    evaluation_metrics: ["val_mAP50", "val_R@0.10_fppf", "val_NegFP_per_frame", "Carnation_0024_mAP50"]
+    stopping_criteria: "All 4 matched arms evaluated on val; abort any arm with NaN or flat val mAP50 for 12 epochs."
 
-  - exp_id: "G2_thermal_norm_and_hnm_curriculum"
+  - exp_id: "G3_thermal_norm_and_hnm_curriculum"
     lane: "gpu"
-    depends_on: ["G1_scratch_vs_ssl_vs_bgrecon_vs_coco"]
+    depends_on: ["G2_matched_pretraining_paradigms"]
     cpus: 8
     ram_gb: 64.0
     gpus: 1
-    est_hours: 2.50
-    hypothesis: "Percentile-clipped robust normalization + Local-DoG + training-only hard-negative mining suppresses high-DoG_std clutter FPs without degrading <16px human recall."
+    est_hours: 2.00
+    hypothesis: "Combining percentile-clipped robust thermal normalization + Local-DoG with training-only hard-negative mining suppresses high-DoG_std clutter FPs without hurting <16px human recall."
     control: "Wave 4B raw-only and [Raw, CLAHE, DoG] checkpoints."
     dataset: "WiSARD P2 v2 train (with 2x oversampled top-2,000 mined training negatives) and val_3902."
-    expected_learning_outcome: "Simultaneous reduction of NegFP/f and preservation of tiny-human recall."
+    expected_learning_outcome: "Simultaneous reduction in NegFP/f and preservation of tiny-human recall."
     evaluation_metrics: ["val_mAP50", "val_R@0.10_fppf", "recall_lt_16px", "val_NegFP_per_frame"]
     stopping_criteria: "Promote only if val R@0.10 improves without NegFP regression."
 
-  - exp_id: "G3_encoders_and_vlms_investigation"
+  - exp_id: "G4_dedicated_rgb_vs_thermal_then_fusion"
     lane: "gpu"
-    depends_on: ["C0_cpu_math_separability_and_gallery"]
+    depends_on: ["G3_thermal_norm_and_hnm_curriculum"]
     cpus: 8
     ram_gb: 64.0
     gpus: 1
     est_hours: 2.00
-    hypothesis: "Foundation visual encoders (DINOv2/SigLIP) and VLMs (Qwen2.5-VL) can verify uncertain low-confidence candidates and distinguish humans from wildlife/clutter."
-    control: "7-feature mathematical linear verifier (AUC=0.9167) and single-stage detector confidence."
-    dataset: "WiSARD P2 val full frames, tiles, oracle crops, mined hard negatives, and frozen BIRDSAI human-vs-animal crops."
-    expected_learning_outcome: "Quantified accuracy, calibration, and investigation-burden trade-off of foundation verifiers."
-    evaluation_metrics: ["crop_roc_auc", "human_vs_animal_accuracy", "investigation_burden_reduction", "latency_ms"]
-    stopping_criteria: "All 4 evaluation modes (full frame, tiles, oracle crops, hard negatives) benchmarked."
+    hypothesis: "Dedicated WiSARD RGB-only (26,252 frames) and Thermal-only models trained separately before late cross-modal association outperform single-modality detection despite spatial misalignment."
+    control: "Dedicated Thermal-only and RGB-only individual ceilings on paired WiSARD flights."
+    dataset: "WiSARD RGB flight-grouped split and WiSARD Thermal v2 split."
+    expected_learning_outcome: "Unimodal RGB vs Thermal ceilings + late-fusion and missing-modality robustness curves."
+    evaluation_metrics: ["rgb_val_mAP50", "thermal_val_mAP50", "late_fusion_val_mAP50", "missing_modality_delta"]
+    stopping_criteria: "Both dedicated unimodal models and late-fusion evaluation completed."
 
-  - exp_id: "G4_rgb_only_vs_thermal_only_vs_late_fusion"
+  - exp_id: "G5_flight_replay_and_frozen_confirmation"
     lane: "gpu"
-    depends_on: ["G2_thermal_norm_and_hnm_curriculum"]
-    cpus: 8
-    ram_gb: 64.0
-    gpus: 1
-    est_hours: 2.00
-    hypothesis: "Training dedicated WiSARD RGB-only (26,252 frames) and Thermal-only detectors separately before late cross-modal association outperforms single-modality detection despite spatial misalignment (median IoU=0.000)."
-    control: "Thermal-only and RGB-only individual detectors on paired WiSARD flights."
-    dataset: "WiSARD RGB flight-grouped split and Thermal v2 split (paired evaluation subset)."
-    expected_learning_outcome: "Measured single-modality ceilings and late-fusion gain under missing-modality stress tests."
-    evaluation_metrics: ["rgb_mAP50", "thermal_mAP50", "late_fusion_mAP50", "missing_modality_degradation"]
-    stopping_criteria: "Both unimodal baselines and late-fusion evaluation completed."
-
-  - exp_id: "G5_hierarchical_and_birdsai_confirmation"
-    lane: "gpu"
-    depends_on: ["G2_thermal_norm_and_hnm_curriculum", "G3_encoders_and_vlms_investigation", "G4_rgb_only_vs_thermal_only_vs_late_fusion"]
+    depends_on: ["G1_dino_siglip_vlm_ceilings_early", "G3_thermal_norm_and_hnm_curriculum", "G4_dedicated_rgb_vs_thermal_then_fusion"]
     cpus: 8
     ram_gb: 48.0
     gpus: 1
-    est_hours: 1.00
-    hypothesis: "Top val-selected pipelines generalize to unseen geographic locations and distinguish humans from nighttime wildlife on frozen BIRDSAI."
-    control: "Raw Wave 4B baseline trained on identical Protocol 3 split."
-    dataset: "Protocol 3 held-out locations (MtErie + Baker rotation) and frozen BIRDSAI."
-    expected_learning_outcome: "Unbiased confirmation of wilderness generalization and false-alarm control."
-    evaluation_metrics: ["unseen_loc_mAP50", "unseen_loc_R@0.10", "birdsai_human_recall", "birdsai_animal_fp_rate"]
-    stopping_criteria: "All independent holdouts evaluated once; frozen test sets never tuned."
+    est_hours: 1.50
+    hypothesis: "Chronological flight replay combining temporal track memory + selective VLM/verifier investigation beats single-frame detection on mission-level episode recall and FA/min on unseen flights, unseen locations, and frozen BIRDSAI."
+    control: "Single-frame detector, multiscale math anomalies, HAE, and background models on identical chronological flights."
+    dataset: "Chronological WiSARD P2 test (6 flights), Protocol 3 unseen locations (MtErie), and strictly frozen BIRDSAI (human vs wildlife confirmation only)."
+    expected_learning_outcome: "End-to-end mission-level comparison (episode recall, TTFD, FA/min, verification burden) and unbiased frozen confirmation."
+    evaluation_metrics: ["episode_recall", "median_ttfd_frames", "fa_per_minute", "escalation_rate", "birdsai_human_recall", "birdsai_animal_fp_rate"]
+    stopping_criteria: "All independent holdouts scored once; frozen BIRDSAI never used for tuning."

@@ -1,0 +1,1339 @@
+{
+  "campaign": "winter_wave5_revised_v2",
+  "started_utc": "2026-12-30T11:48:48Z",
+  "max_gpu_hours": 8.0,
+  "B1": {
+    "w4b_universal3_yolo11s_1280_ep25_nocp": {
+      "checkpoint": "/mnt/scratch/winter_wave4b_out/runs/w4b_universal3_yolo11s_1280_ep25_nocp/weights/best.pt",
+      "imgsz": 1280,
+      "train_protocol": "wisard_p2_v2",
+      "wisard_p2_leakfree_3225": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3225,
+        "total_gt_humans": 3167,
+        "mAP50": 0.3463,
+        "mAP50_95": 0.163,
+        "mAP50_flight_bootstrap_95ci": [
+          0.2212,
+          0.8418
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0158,
+          "recall_at_0.05_fppf": 0.0417,
+          "recall_at_0.1_fppf": 0.0562,
+          "recall_at_0.5_fppf": 0.3366
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.0125,
+          "16_32": 0.6648,
+          "32_64": 0.8134,
+          "gt_64": 0.4386
+        },
+        "negative_only_frames": {
+          "count": 1274,
+          "false_positives_total": 3587,
+          "fp_per_negative_frame": 2.8155,
+          "negative_frames_with_false_alarm_rate": 0.8438
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.3641,
+          "200929_Karen_FLIR_IR_3": 0.6753,
+          "200929_Karen_FLIR_IR_4": 0.688,
+          "200929_Karen_FLIR_IR_5": 0.9337,
+          "210924_FHL_Enterprise_IR_0404": 0.2563
+        },
+        "per_location_mAP50": {
+          "unknown_location": 0.3463
+        },
+        "gpu_p50_ms": 6.8,
+        "gpu_p95_ms": 7.45,
+        "per_example_jsonl": "/mnt/scratch/winter_wave5_out/preds/B1/w4b_universal3_yolo11s_1280_ep25_nocp_inter3225.jsonl"
+      },
+      "wisard_p2_complete_3677": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3677,
+        "total_gt_humans": 3508,
+        "mAP50": 0.3441,
+        "mAP50_95": 0.1586,
+        "mAP50_flight_bootstrap_95ci": [
+          0.2173,
+          0.844
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0171,
+          "recall_at_0.05_fppf": 0.041,
+          "recall_at_0.1_fppf": 0.0562,
+          "recall_at_0.5_fppf": 0.394
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.0125,
+          "16_32": 0.6083,
+          "32_64": 0.7996,
+          "gt_64": 0.4386
+        },
+        "negative_only_frames": {
+          "count": 1385,
+          "false_positives_total": 3591,
+          "fp_per_negative_frame": 2.5928,
+          "negative_frames_with_false_alarm_rate": 0.7791
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.3641,
+          "200929_Karen_FLIR_IR_3": 0.6753,
+          "200929_Karen_FLIR_IR_4": 0.688,
+          "200929_Karen_FLIR_IR_5": 0.9337,
+          "210924_FHL_Enterprise_IR_0404": 0.2563,
+          "200929_Karen_FLIR_IR_1": 0.565
+        },
+        "per_location_mAP50": {
+          "unknown_location": 0.3441
+        },
+        "gpu_p50_ms": 6.85,
+        "gpu_p95_ms": 7.49,
+        "per_example_jsonl": "/mnt/scratch/winter_wave5_out/preds/B1/w4b_universal3_yolo11s_1280_ep25_nocp_v2_3677.jsonl"
+      },
+      "wisard_p3_mterie_708": "BLOCKED_BY_P2_P3_LEAKAGE_GUARD"
+    },
+    "w4b_wisard_p2_yolo11s_full_p2_coco_1280_ep25": {
+      "checkpoint": "/mnt/scratch/winter_wave4b_out/runs/w4b_wisard_p2_yolo11s_full_p2_coco_1280_ep25/weights/best.pt",
+      "imgsz": 1280,
+      "train_protocol": "wisard_p2_v2",
+      "wisard_p2_leakfree_3225": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3225,
+        "total_gt_humans": 3167,
+        "mAP50": 0.3941,
+        "mAP50_95": 0.1799,
+        "mAP50_flight_bootstrap_95ci": [
+          0.2362,
+          0.8754
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0155,
+          "recall_at_0.05_fppf": 0.0414,
+          "recall_at_0.1_fppf": 0.0688,
+          "recall_at_0.5_fppf": 0.4822
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.025,
+          "16_32": 0.6881,
+          "32_64": 0.8562,
+          "gt_64": 0.8596
+        },
+        "negative_only_frames": {
+          "count": 1274,
+          "false_positives_total": 3480,
+          "fp_per_negative_frame": 2.7316,
+          "negative_frames_with_false_alarm_rate": 0.8242
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.295,
+          "200929_Karen_FLIR_IR_3": 0.8367,
+          "200929_Karen_FLIR_IR_4": 0.7956,
+          "200929_Karen_FLIR_IR_5": 0.9342,
+          "210924_FHL_Enterprise_IR_0404": 0.2729
+        },
+        "per_location_mAP50": {
+          "unknown_location": 0.3941
+        },
+        "gpu_p50_ms": 7.43,
+        "gpu_p95_ms": 8.28,
+        "per_example_jsonl": "/mnt/scratch/winter_wave5_out/preds/B1/w4b_wisard_p2_yolo11s_full_p2_coco_1280_ep25_inter3225.jsonl"
+      },
+      "wisard_p2_complete_3677": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3677,
+        "total_gt_humans": 3508,
+        "mAP50": 0.3837,
+        "mAP50_95": 0.1712,
+        "mAP50_flight_bootstrap_95ci": [
+          0.2348,
+          0.8636
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0143,
+          "recall_at_0.05_fppf": 0.0405,
+          "recall_at_0.1_fppf": 0.0644,
+          "recall_at_0.5_fppf": 0.5356
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.025,
+          "16_32": 0.6358,
+          "32_64": 0.8239,
+          "gt_64": 0.8596
+        },
+        "negative_only_frames": {
+          "count": 1385,
+          "false_positives_total": 3501,
+          "fp_per_negative_frame": 2.5278,
+          "negative_frames_with_false_alarm_rate": 0.7733
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.295,
+          "200929_Karen_FLIR_IR_3": 0.8367,
+          "200929_Karen_FLIR_IR_4": 0.7956,
+          "200929_Karen_FLIR_IR_5": 0.9342,
+          "210924_FHL_Enterprise_IR_0404": 0.2729,
+          "200929_Karen_FLIR_IR_1": 0.4933
+        },
+        "per_location_mAP50": {
+          "unknown_location": 0.3837
+        },
+        "gpu_p50_ms": 7.45,
+        "gpu_p95_ms": 8.24,
+        "per_example_jsonl": "/mnt/scratch/winter_wave5_out/preds/B1/w4b_wisard_p2_yolo11s_full_p2_coco_1280_ep25_v2_3677.jsonl"
+      },
+      "wisard_p3_mterie_708": "BLOCKED_BY_P2_P3_LEAKAGE_GUARD"
+    },
+    "w4b_wisard_p2_yolo11s_std_pre_1280_ep25": {
+      "checkpoint": "/mnt/scratch/winter_wave4b_out/runs/w4b_wisard_p2_yolo11s_std_pre_1280_ep25/weights/best.pt",
+      "imgsz": 1280,
+      "train_protocol": "wisard_p2_v2",
+      "wisard_p2_leakfree_3225": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3225,
+        "total_gt_humans": 3167,
+        "mAP50": 0.3951,
+        "mAP50_95": 0.1727,
+        "mAP50_flight_bootstrap_95ci": [
+          0.2186,
+          0.9254
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0158,
+          "recall_at_0.05_fppf": 0.0363,
+          "recall_at_0.1_fppf": 0.06,
+          "recall_at_0.5_fppf": 0.2109
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.025,
+          "16_32": 0.681,
+          "32_64": 0.881,
+          "gt_64": 0.9474
+        },
+        "negative_only_frames": {
+          "count": 1274,
+          "false_positives_total": 2692,
+          "fp_per_negative_frame": 2.113,
+          "negative_frames_with_false_alarm_rate": 0.8171
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.2682,
+          "200929_Karen_FLIR_IR_3": 0.959,
+          "200929_Karen_FLIR_IR_4": 0.763,
+          "200929_Karen_FLIR_IR_5": 0.9505,
+          "210924_FHL_Enterprise_IR_0404": 0.2451
+        },
+        "per_location_mAP50": {
+          "unknown_location": 0.3951
+        },
+        "gpu_p50_ms": 6.67,
+        "gpu_p95_ms": 7.54,
+        "per_example_jsonl": "/mnt/scratch/winter_wave5_out/preds/B1/w4b_wisard_p2_yolo11s_std_pre_1280_ep25_inter3225.jsonl"
+      },
+      "wisard_p2_complete_3677": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3677,
+        "total_gt_humans": 3508,
+        "mAP50": 0.3695,
+        "mAP50_95": 0.1608,
+        "mAP50_flight_bootstrap_95ci": [
+          0.2066,
+          0.8842
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0157,
+          "recall_at_0.05_fppf": 0.0345,
+          "recall_at_0.1_fppf": 0.0562,
+          "recall_at_0.5_fppf": 0.3498
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.025,
+          "16_32": 0.6211,
+          "32_64": 0.7957,
+          "gt_64": 0.9474
+        },
+        "negative_only_frames": {
+          "count": 1385,
+          "false_positives_total": 2720,
+          "fp_per_negative_frame": 1.9639,
+          "negative_frames_with_false_alarm_rate": 0.7668
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.2682,
+          "200929_Karen_FLIR_IR_3": 0.959,
+          "200929_Karen_FLIR_IR_4": 0.763,
+          "200929_Karen_FLIR_IR_5": 0.9505,
+          "210924_FHL_Enterprise_IR_0404": 0.2451,
+          "200929_Karen_FLIR_IR_1": 0.1341
+        },
+        "per_location_mAP50": {
+          "unknown_location": 0.3695
+        },
+        "gpu_p50_ms": 6.93,
+        "gpu_p95_ms": 7.67,
+        "per_example_jsonl": "/mnt/scratch/winter_wave5_out/preds/B1/w4b_wisard_p2_yolo11s_std_pre_1280_ep25_v2_3677.jsonl"
+      },
+      "wisard_p3_mterie_708": "BLOCKED_BY_P2_P3_LEAKAGE_GUARD"
+    },
+    "w4_wisard_p2_flight_yolo11s_p2_1280": {
+      "checkpoint": "/mnt/scratch/winter_wave4_out/runs/wisard_p2_flight_yolo11s_p2_1280/weights/best.pt",
+      "imgsz": 1280,
+      "train_protocol": "wisard_p2_v2",
+      "wisard_p2_leakfree_3225": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3225,
+        "total_gt_humans": 3167,
+        "mAP50": 0.3613,
+        "mAP50_95": 0.1538,
+        "mAP50_flight_bootstrap_95ci": [
+          0.1686,
+          0.9148
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0101,
+          "recall_at_0.05_fppf": 0.0287,
+          "recall_at_0.1_fppf": 0.0474,
+          "recall_at_0.5_fppf": 0.3726
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.0125,
+          "16_32": 0.6281,
+          "32_64": 0.8407,
+          "gt_64": 0.9825
+        },
+        "negative_only_frames": {
+          "count": 1274,
+          "false_positives_total": 3469,
+          "fp_per_negative_frame": 2.7229,
+          "negative_frames_with_false_alarm_rate": 0.8367
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.1895,
+          "200929_Karen_FLIR_IR_3": 0.9419,
+          "200929_Karen_FLIR_IR_4": 0.7603,
+          "200929_Karen_FLIR_IR_5": 0.9422,
+          "210924_FHL_Enterprise_IR_0404": 0.1905
+        },
+        "per_location_mAP50": {
+          "unknown_location": 0.3613
+        },
+        "gpu_p50_ms": 7.32,
+        "gpu_p95_ms": 7.76,
+        "per_example_jsonl": "/mnt/scratch/winter_wave5_out/preds/B1/w4_wisard_p2_flight_yolo11s_p2_1280_inter3225.jsonl"
+      },
+      "wisard_p2_complete_3677": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3677,
+        "total_gt_humans": 3508,
+        "mAP50": 0.3414,
+        "mAP50_95": 0.1445,
+        "mAP50_flight_bootstrap_95ci": [
+          0.1622,
+          0.8722
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0094,
+          "recall_at_0.05_fppf": 0.0282,
+          "recall_at_0.1_fppf": 0.0459,
+          "recall_at_0.5_fppf": 0.4775
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.0125,
+          "16_32": 0.5687,
+          "32_64": 0.7769,
+          "gt_64": 0.9825
+        },
+        "negative_only_frames": {
+          "count": 1385,
+          "false_positives_total": 3480,
+          "fp_per_negative_frame": 2.5126,
+          "negative_frames_with_false_alarm_rate": 0.7755
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.1895,
+          "200929_Karen_FLIR_IR_3": 0.9419,
+          "200929_Karen_FLIR_IR_4": 0.7603,
+          "200929_Karen_FLIR_IR_5": 0.9422,
+          "210924_FHL_Enterprise_IR_0404": 0.1905,
+          "200929_Karen_FLIR_IR_1": 0.2341
+        },
+        "per_location_mAP50": {
+          "unknown_location": 0.3414
+        },
+        "gpu_p50_ms": 7.29,
+        "gpu_p95_ms": 7.76,
+        "per_example_jsonl": "/mnt/scratch/winter_wave5_out/preds/B1/w4_wisard_p2_flight_yolo11s_p2_1280_v2_3677.jsonl"
+      },
+      "wisard_p3_mterie_708": "BLOCKED_BY_P2_P3_LEAKAGE_GUARD"
+    },
+    "w4_wisard_p2_flight_yolo11s_p2_640": {
+      "checkpoint": "/mnt/scratch/winter_wave4_out/runs/wisard_p2_flight_yolo11s_p2_640/weights/best.pt",
+      "imgsz": 640,
+      "train_protocol": "wisard_p2_v2",
+      "wisard_p2_leakfree_3225": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3225,
+        "total_gt_humans": 3167,
+        "mAP50": 0.3527,
+        "mAP50_95": 0.1475,
+        "mAP50_flight_bootstrap_95ci": [
+          0.1931,
+          0.8484
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0117,
+          "recall_at_0.05_fppf": 0.0344,
+          "recall_at_0.1_fppf": 0.0515,
+          "recall_at_0.5_fppf": 0.468
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.0625,
+          "16_32": 0.6041,
+          "32_64": 0.8097,
+          "gt_64": 0.1228
+        },
+        "negative_only_frames": {
+          "count": 1274,
+          "false_positives_total": 3097,
+          "fp_per_negative_frame": 2.4309,
+          "negative_frames_with_false_alarm_rate": 0.7912
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.3263,
+          "200929_Karen_FLIR_IR_3": 0.6254,
+          "200929_Karen_FLIR_IR_4": 0.6323,
+          "200929_Karen_FLIR_IR_5": 0.9443,
+          "210924_FHL_Enterprise_IR_0404": 0.1966
+        },
+        "per_location_mAP50": {
+          "unknown_location": 0.3527
+        },
+        "gpu_p50_ms": 4.98,
+        "gpu_p95_ms": 5.51,
+        "per_example_jsonl": "/mnt/scratch/winter_wave5_out/preds/B1/w4_wisard_p2_flight_yolo11s_p2_640_inter3225.jsonl"
+      },
+      "wisard_p2_complete_3677": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3677,
+        "total_gt_humans": 3508,
+        "mAP50": 0.3577,
+        "mAP50_95": 0.146,
+        "mAP50_flight_bootstrap_95ci": [
+          0.1989,
+          0.8299
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0117,
+          "recall_at_0.05_fppf": 0.0328,
+          "recall_at_0.1_fppf": 0.053,
+          "recall_at_0.5_fppf": 0.4877
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.0625,
+          "16_32": 0.57,
+          "32_64": 0.7957,
+          "gt_64": 0.1228
+        },
+        "negative_only_frames": {
+          "count": 1385,
+          "false_positives_total": 3130,
+          "fp_per_negative_frame": 2.2599,
+          "negative_frames_with_false_alarm_rate": 0.7502
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.3263,
+          "200929_Karen_FLIR_IR_3": 0.6254,
+          "200929_Karen_FLIR_IR_4": 0.6323,
+          "200929_Karen_FLIR_IR_5": 0.9443,
+          "210924_FHL_Enterprise_IR_0404": 0.1966,
+          "200929_Karen_FLIR_IR_1": 0.6051
+        },
+        "per_location_mAP50": {
+          "unknown_location": 0.3577
+        },
+        "gpu_p50_ms": 5.0,
+        "gpu_p95_ms": 5.55,
+        "per_example_jsonl": "/mnt/scratch/winter_wave5_out/preds/B1/w4_wisard_p2_flight_yolo11s_p2_640_v2_3677.jsonl"
+      },
+      "wisard_p3_mterie_708": "BLOCKED_BY_P2_P3_LEAKAGE_GUARD"
+    },
+    "w4_wisard_p2_flight_yolo11s_std_640": {
+      "checkpoint": "/mnt/scratch/winter_wave4_out/runs/wisard_p2_flight_yolo11s_std_640/weights/best.pt",
+      "imgsz": 640,
+      "train_protocol": "wisard_p2_v2",
+      "wisard_p2_leakfree_3225": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3225,
+        "total_gt_humans": 3167,
+        "mAP50": 0.3934,
+        "mAP50_95": 0.158,
+        "mAP50_flight_bootstrap_95ci": [
+          0.1863,
+          0.8653
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0019,
+          "recall_at_0.05_fppf": 0.0107,
+          "recall_at_0.1_fppf": 0.0262,
+          "recall_at_0.5_fppf": 0.4929
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.075,
+          "16_32": 0.7325,
+          "32_64": 0.8382,
+          "gt_64": 0.1579
+        },
+        "negative_only_frames": {
+          "count": 1274,
+          "false_positives_total": 2832,
+          "fp_per_negative_frame": 2.2229,
+          "negative_frames_with_false_alarm_rate": 0.8124
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.4025,
+          "200929_Karen_FLIR_IR_3": 0.7091,
+          "200929_Karen_FLIR_IR_4": 0.7367,
+          "200929_Karen_FLIR_IR_5": 0.9363,
+          "210924_FHL_Enterprise_IR_0404": 0.169
+        },
+        "per_location_mAP50": {
+          "unknown_location": 0.3934
+        },
+        "gpu_p50_ms": 5.48,
+        "gpu_p95_ms": 6.04,
+        "per_example_jsonl": "/mnt/scratch/winter_wave5_out/preds/B1/w4_wisard_p2_flight_yolo11s_std_640_inter3225.jsonl"
+      },
+      "wisard_p2_complete_3677": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3677,
+        "total_gt_humans": 3508,
+        "mAP50": 0.3805,
+        "mAP50_95": 0.1512,
+        "mAP50_flight_bootstrap_95ci": [
+          0.193,
+          0.8468
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.002,
+          "recall_at_0.05_fppf": 0.0111,
+          "recall_at_0.1_fppf": 0.0285,
+          "recall_at_0.5_fppf": 0.5299
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.075,
+          "16_32": 0.6933,
+          "32_64": 0.7807,
+          "gt_64": 0.1579
+        },
+        "negative_only_frames": {
+          "count": 1385,
+          "false_positives_total": 2947,
+          "fp_per_negative_frame": 2.1278,
+          "negative_frames_with_false_alarm_rate": 0.8181
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.4025,
+          "200929_Karen_FLIR_IR_3": 0.7091,
+          "200929_Karen_FLIR_IR_4": 0.7367,
+          "200929_Karen_FLIR_IR_5": 0.9363,
+          "210924_FHL_Enterprise_IR_0404": 0.169,
+          "200929_Karen_FLIR_IR_1": 0.2499
+        },
+        "per_location_mAP50": {
+          "unknown_location": 0.3805
+        },
+        "gpu_p50_ms": 5.49,
+        "gpu_p95_ms": 5.99,
+        "per_example_jsonl": "/mnt/scratch/winter_wave5_out/preds/B1/w4_wisard_p2_flight_yolo11s_std_640_v2_3677.jsonl"
+      },
+      "wisard_p3_mterie_708": "BLOCKED_BY_P2_P3_LEAKAGE_GUARD"
+    },
+    "w3_wisard_flight_grouped_yolo11n_pre_640": {
+      "checkpoint": "/mnt/scratch/winter_wave3_wisard_out/runs/wisard_flight_grouped_yolo11n_pre_640/weights/best.pt",
+      "imgsz": 640,
+      "train_protocol": "wisard_p2_v1",
+      "wisard_p2_leakfree_3225": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3225,
+        "total_gt_humans": 3167,
+        "mAP50": 0.3787,
+        "mAP50_95": 0.1574,
+        "mAP50_flight_bootstrap_95ci": [
+          0.2073,
+          0.8129
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0095,
+          "recall_at_0.05_fppf": 0.0287,
+          "recall_at_0.1_fppf": 0.0619,
+          "recall_at_0.5_fppf": 0.5245
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.0,
+          "16_32": 0.6076,
+          "32_64": 0.7378,
+          "gt_64": 0.3333
+        },
+        "negative_only_frames": {
+          "count": 1274,
+          "false_positives_total": 2639,
+          "fp_per_negative_frame": 2.0714,
+          "negative_frames_with_false_alarm_rate": 0.7802
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.1965,
+          "200929_Karen_FLIR_IR_3": 0.7688,
+          "200929_Karen_FLIR_IR_4": 0.6155,
+          "200929_Karen_FLIR_IR_5": 0.9077,
+          "210924_FHL_Enterprise_IR_0404": 0.2276
+        },
+        "per_location_mAP50": {
+          "unknown_location": 0.3787
+        },
+        "gpu_p50_ms": 5.21,
+        "gpu_p95_ms": 5.69,
+        "per_example_jsonl": "/mnt/scratch/winter_wave5_out/preds/B1/w3_wisard_flight_grouped_yolo11n_pre_640_inter3225.jsonl"
+      },
+      "wisard_p3_mterie_708": "BLOCKED_BY_P2_P3_LEAKAGE_GUARD"
+    },
+    "w3_wisard_flight_grouped_yolo11n_scratch_640": {
+      "checkpoint": "/mnt/scratch/winter_wave3_wisard_out/runs/wisard_flight_grouped_yolo11n_scratch_640/weights/best.pt",
+      "imgsz": 640,
+      "train_protocol": "wisard_p2_v1",
+      "wisard_p2_leakfree_3225": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3225,
+        "total_gt_humans": 3167,
+        "mAP50": 0.3861,
+        "mAP50_95": 0.1491,
+        "mAP50_flight_bootstrap_95ci": [
+          0.2074,
+          0.8986
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0111,
+          "recall_at_0.05_fppf": 0.0319,
+          "recall_at_0.1_fppf": 0.0546,
+          "recall_at_0.5_fppf": 0.4203
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.0875,
+          "16_32": 0.6401,
+          "32_64": 0.8512,
+          "gt_64": 0.8772
+        },
+        "negative_only_frames": {
+          "count": 1274,
+          "false_positives_total": 3069,
+          "fp_per_negative_frame": 2.4089,
+          "negative_frames_with_false_alarm_rate": 0.8124
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.5637,
+          "200929_Karen_FLIR_IR_3": 0.9285,
+          "200929_Karen_FLIR_IR_4": 0.8531,
+          "200929_Karen_FLIR_IR_5": 0.904,
+          "210924_FHL_Enterprise_IR_0404": 0.2073
+        },
+        "per_location_mAP50": {
+          "unknown_location": 0.3861
+        },
+        "gpu_p50_ms": 5.19,
+        "gpu_p95_ms": 5.75,
+        "per_example_jsonl": "/mnt/scratch/winter_wave5_out/preds/B1/w3_wisard_flight_grouped_yolo11n_scratch_640_inter3225.jsonl"
+      },
+      "wisard_p3_mterie_708": "BLOCKED_BY_P2_P3_LEAKAGE_GUARD"
+    },
+    "w3_wisard_flight_grouped_yolo11s_pre_1280": {
+      "checkpoint": "/mnt/scratch/winter_wave3_wisard_out/runs/wisard_flight_grouped_yolo11s_pre_1280/weights/best.pt",
+      "imgsz": 1280,
+      "train_protocol": "wisard_p2_v1",
+      "wisard_p2_leakfree_3225": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3225,
+        "total_gt_humans": 3167,
+        "mAP50": 0.3971,
+        "mAP50_95": 0.1794,
+        "mAP50_flight_bootstrap_95ci": [
+          0.256,
+          0.9461
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0237,
+          "recall_at_0.05_fppf": 0.0515,
+          "recall_at_0.1_fppf": 0.0676,
+          "recall_at_0.5_fppf": 0.1655
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.025,
+          "16_32": 0.7248,
+          "32_64": 0.9213,
+          "gt_64": 1.0
+        },
+        "negative_only_frames": {
+          "count": 1274,
+          "false_positives_total": 3494,
+          "fp_per_negative_frame": 2.7425,
+          "negative_frames_with_false_alarm_rate": 0.8595
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.5228,
+          "200929_Karen_FLIR_IR_3": 0.9878,
+          "200929_Karen_FLIR_IR_4": 0.8513,
+          "200929_Karen_FLIR_IR_5": 0.9561,
+          "210924_FHL_Enterprise_IR_0404": 0.2733
+        },
+        "per_location_mAP50": {
+          "unknown_location": 0.3971
+        },
+        "gpu_p50_ms": 6.86,
+        "gpu_p95_ms": 7.64,
+        "per_example_jsonl": "/mnt/scratch/winter_wave5_out/preds/B1/w3_wisard_flight_grouped_yolo11s_pre_1280_inter3225.jsonl"
+      },
+      "wisard_p3_mterie_708": "BLOCKED_BY_P2_P3_LEAKAGE_GUARD"
+    },
+    "w3_wisard_flight_grouped_yolo11s_pre_640": {
+      "checkpoint": "/mnt/scratch/winter_wave3_wisard_out/runs/wisard_flight_grouped_yolo11s_pre_640/weights/best.pt",
+      "imgsz": 640,
+      "train_protocol": "wisard_p2_v1",
+      "wisard_p2_leakfree_3225": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3225,
+        "total_gt_humans": 3167,
+        "mAP50": 0.428,
+        "mAP50_95": 0.1815,
+        "mAP50_flight_bootstrap_95ci": [
+          0.2646,
+          0.906
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0215,
+          "recall_at_0.05_fppf": 0.0442,
+          "recall_at_0.1_fppf": 0.0676,
+          "recall_at_0.5_fppf": 0.5646
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.075,
+          "16_32": 0.7544,
+          "32_64": 0.8413,
+          "gt_64": 0.8596
+        },
+        "negative_only_frames": {
+          "count": 1274,
+          "false_positives_total": 3167,
+          "fp_per_negative_frame": 2.4859,
+          "negative_frames_with_false_alarm_rate": 0.8179
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.6084,
+          "200929_Karen_FLIR_IR_3": 0.9194,
+          "200929_Karen_FLIR_IR_4": 0.6716,
+          "200929_Karen_FLIR_IR_5": 0.9479,
+          "210924_FHL_Enterprise_IR_0404": 0.2649
+        },
+        "per_location_mAP50": {
+          "unknown_location": 0.428
+        },
+        "gpu_p50_ms": 5.42,
+        "gpu_p95_ms": 5.98,
+        "per_example_jsonl": "/mnt/scratch/winter_wave5_out/preds/B1/w3_wisard_flight_grouped_yolo11s_pre_640_inter3225.jsonl"
+      },
+      "wisard_p3_mterie_708": "BLOCKED_BY_P2_P3_LEAKAGE_GUARD"
+    }
+  },
+  "B2": {
+    "p2_transfer_verification": {
+      "cfg_yaml": "/mnt/nvme/winter/configs/yolo11s_full_p2.yaml",
+      "pretrained_weights": "yolo11s.pt",
+      "params": 9574772,
+      "tensors_transferred": 297,
+      "tensors_total": 593,
+      "backbone_layers_0_10_transferred": "240/240",
+      "backbone_transfer_pct": 100.0,
+      "weight_elements_transferred": 6032288,
+      "weight_elements_total": 9605556,
+      "weight_transfer_pct": 62.8
+    },
+    "b2_yolo11s_std_pre_1280_ep40": {
+      "spec": {
+        "name": "b2_yolo11s_std_pre_1280_ep40",
+        "weights": "yolo11s.pt",
+        "imgsz": 1280,
+        "batch": 32,
+        "epochs": 40,
+        "est_gpu_hours": 0.65,
+        "role": "Matched-init, matched-schedule P3 control for P2 ablation"
+      },
+      "best_pt": "/mnt/scratch/winter_wave5_out/runs/B2/b2_yolo11s_std_pre_1280_ep40/weights/best.pt",
+      "gpu_minutes": 16.27,
+      "val_3902": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3902,
+        "total_gt_humans": 8141,
+        "mAP50": 0.6055,
+        "mAP50_95": 0.3899,
+        "mAP50_flight_bootstrap_95ci": [
+          0.0396,
+          0.7826
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.3432,
+          "recall_at_0.05_fppf": 0.4353,
+          "recall_at_0.1_fppf": 0.4845,
+          "recall_at_0.5_fppf": 0.5917
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.1205,
+          "16_32": 0.7146,
+          "32_64": 0.6707,
+          "gt_64": 0.6792
+        },
+        "negative_only_frames": {
+          "count": 502,
+          "false_positives_total": 234,
+          "fp_per_negative_frame": 0.4661,
+          "negative_frames_with_false_alarm_rate": 0.2669
+        },
+        "per_flight_mAP50": {
+          "220109_Baker_Enterprise_IR_1": 0.7465,
+          "210924_FHL_Enterprise_IR_0565": 0.7826,
+          "210529_Carnation_Enterprise_IR_0024": 0.0396
+        },
+        "per_location_mAP50": {
+          "unknown_location": 0.6055
+        },
+        "gpu_p50_ms": 6.99,
+        "gpu_p95_ms": 7.69,
+        "per_example_jsonl": "/mnt/scratch/winter_wave5_out/preds/B2/b2_yolo11s_std_pre_1280_ep40_val3902.jsonl"
+      },
+      "frozen_test_3677": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3677,
+        "total_gt_humans": 3508,
+        "mAP50": 0.3916,
+        "mAP50_95": 0.1691,
+        "mAP50_flight_bootstrap_95ci": [
+          0.2311,
+          0.8908
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0197,
+          "recall_at_0.05_fppf": 0.0465,
+          "recall_at_0.1_fppf": 0.0639,
+          "recall_at_0.5_fppf": 0.4829
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.0625,
+          "16_32": 0.5968,
+          "32_64": 0.8549,
+          "gt_64": 0.9298
+        },
+        "negative_only_frames": {
+          "count": 1385,
+          "false_positives_total": 2781,
+          "fp_per_negative_frame": 2.0079,
+          "negative_frames_with_false_alarm_rate": 0.7444
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.3026,
+          "200929_Karen_FLIR_IR_3": 0.9389,
+          "200929_Karen_FLIR_IR_4": 0.8097,
+          "200929_Karen_FLIR_IR_5": 0.9505,
+          "210924_FHL_Enterprise_IR_0404": 0.2749,
+          "200929_Karen_FLIR_IR_1": 0.3539
+        },
+        "per_location_mAP50": {
+          "unknown_location": 0.3916
+        },
+        "gpu_p50_ms": 6.94,
+        "gpu_p95_ms": 7.56,
+        "per_example_jsonl": "/mnt/scratch/winter_wave5_out/preds/B2/b2_yolo11s_std_pre_1280_ep40_test3677.jsonl"
+      }
+    },
+    "b2_yolo11s_full_p2_coco_1280_ep40": {
+      "spec": {
+        "name": "b2_yolo11s_full_p2_coco_1280_ep40",
+        "cfg": "configs/yolo11s_full_p2.yaml",
+        "load_weights": "yolo11s.pt",
+        "imgsz": 1280,
+        "batch": 24,
+        "epochs": 40,
+        "est_gpu_hours": 1.55,
+        "role": "Matched-capacity (9.57M) + 100% COCO-backbone P2 ablation"
+      },
+      "best_pt": "/mnt/scratch/winter_wave5_out/runs/B2/b2_yolo11s_full_p2_coco_1280_ep40/weights/best.pt",
+      "gpu_minutes": 23.53,
+      "val_3902": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3902,
+        "total_gt_humans": 8141,
+        "mAP50": 0.6239,
+        "mAP50_95": 0.3873,
+        "mAP50_flight_bootstrap_95ci": [
+          0.034,
+          0.7833
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.2862,
+          "recall_at_0.05_fppf": 0.4259,
+          "recall_at_0.1_fppf": 0.4714,
+          "recall_at_0.5_fppf": 0.5982
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.0988,
+          "16_32": 0.6755,
+          "32_64": 0.7376,
+          "gt_64": 0.6126
+        },
+        "negative_only_frames": {
+          "count": 502,
+          "false_positives_total": 162,
+          "fp_per_negative_frame": 0.3227,
+          "negative_frames_with_false_alarm_rate": 0.2092
+        },
+        "per_flight_mAP50": {
+          "220109_Baker_Enterprise_IR_1": 0.7833,
+          "210924_FHL_Enterprise_IR_0565": 0.7514,
+          "210529_Carnation_Enterprise_IR_0024": 0.034
+        },
+        "per_location_mAP50": {
+          "unknown_location": 0.6239
+        },
+        "gpu_p50_ms": 7.76,
+        "gpu_p95_ms": 8.7,
+        "per_example_jsonl": "/mnt/scratch/winter_wave5_out/preds/B2/b2_yolo11s_full_p2_coco_1280_ep40_val3902.jsonl"
+      },
+      "frozen_test_3677": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3677,
+        "total_gt_humans": 3508,
+        "mAP50": 0.3754,
+        "mAP50_95": 0.152,
+        "mAP50_flight_bootstrap_95ci": [
+          0.1618,
+          0.8778
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0011,
+          "recall_at_0.05_fppf": 0.012,
+          "recall_at_0.1_fppf": 0.0294,
+          "recall_at_0.5_fppf": 0.5516
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.0,
+          "16_32": 0.5393,
+          "32_64": 0.753,
+          "gt_64": 1.0
+        },
+        "negative_only_frames": {
+          "count": 1385,
+          "false_positives_total": 2552,
+          "fp_per_negative_frame": 1.8426,
+          "negative_frames_with_false_alarm_rate": 0.7076
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.2295,
+          "200929_Karen_FLIR_IR_3": 0.9627,
+          "200929_Karen_FLIR_IR_4": 0.7311,
+          "200929_Karen_FLIR_IR_5": 0.9525,
+          "210924_FHL_Enterprise_IR_0404": 0.1425,
+          "200929_Karen_FLIR_IR_1": 0.3166
+        },
+        "per_location_mAP50": {
+          "unknown_location": 0.3754
+        },
+        "gpu_p50_ms": 7.74,
+        "gpu_p95_ms": 8.59,
+        "per_example_jsonl": "/mnt/scratch/winter_wave5_out/preds/B2/b2_yolo11s_full_p2_coco_1280_ep40_test3677.jsonl"
+      }
+    },
+    "b2_yolo11m_pre_640_ep40": {
+      "spec": {
+        "name": "b2_yolo11m_pre_640_ep40",
+        "weights": "yolo11m.pt",
+        "imgsz": 640,
+        "batch": 64,
+        "epochs": 40,
+        "est_gpu_hours": 0.33,
+        "role": "Higher-capacity 640px ceiling check"
+      },
+      "best_pt": "/mnt/scratch/winter_wave5_out/runs/B2/b2_yolo11m_pre_640_ep40/weights/best.pt",
+      "gpu_minutes": 16.77,
+      "val_3902": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3902,
+        "total_gt_humans": 8141,
+        "mAP50": 0.57,
+        "mAP50_95": 0.3744,
+        "mAP50_flight_bootstrap_95ci": [
+          0.033,
+          0.7425
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.2701,
+          "recall_at_0.05_fppf": 0.3931,
+          "recall_at_0.1_fppf": 0.4498,
+          "recall_at_0.5_fppf": 0.5438
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.0959,
+          "16_32": 0.6925,
+          "32_64": 0.6235,
+          "gt_64": 0.591
+        },
+        "negative_only_frames": {
+          "count": 502,
+          "false_positives_total": 223,
+          "fp_per_negative_frame": 0.4442,
+          "negative_frames_with_false_alarm_rate": 0.3227
+        },
+        "per_flight_mAP50": {
+          "220109_Baker_Enterprise_IR_1": 0.6968,
+          "210924_FHL_Enterprise_IR_0565": 0.7425,
+          "210529_Carnation_Enterprise_IR_0024": 0.033
+        },
+        "per_location_mAP50": {
+          "unknown_location": 0.57
+        },
+        "gpu_p50_ms": 6.74,
+        "gpu_p95_ms": 7.3,
+        "per_example_jsonl": "/mnt/scratch/winter_wave5_out/preds/B2/b2_yolo11m_pre_640_ep40_val3902.jsonl"
+      },
+      "frozen_test_3677": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3677,
+        "total_gt_humans": 3508,
+        "mAP50": 0.4329,
+        "mAP50_95": 0.1824,
+        "mAP50_flight_bootstrap_95ci": [
+          0.2108,
+          0.8975
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0057,
+          "recall_at_0.05_fppf": 0.0245,
+          "recall_at_0.1_fppf": 0.0456,
+          "recall_at_0.5_fppf": 0.6206
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.05,
+          "16_32": 0.5981,
+          "32_64": 0.8283,
+          "gt_64": 0.9825
+        },
+        "negative_only_frames": {
+          "count": 1385,
+          "false_positives_total": 2862,
+          "fp_per_negative_frame": 2.0664,
+          "negative_frames_with_false_alarm_rate": 0.769
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.418,
+          "200929_Karen_FLIR_IR_3": 0.9684,
+          "200929_Karen_FLIR_IR_4": 0.7258,
+          "200929_Karen_FLIR_IR_5": 0.9553,
+          "210924_FHL_Enterprise_IR_0404": 0.1872,
+          "200929_Karen_FLIR_IR_1": 0.5408
+        },
+        "per_location_mAP50": {
+          "unknown_location": 0.4329
+        },
+        "gpu_p50_ms": 6.71,
+        "gpu_p95_ms": 7.3,
+        "per_example_jsonl": "/mnt/scratch/winter_wave5_out/preds/B2/b2_yolo11m_pre_640_ep40_test3677.jsonl"
+      }
+    },
+    "b2_yolo11m_pre_1280_ep40": {
+      "spec": {
+        "name": "b2_yolo11m_pre_1280_ep40",
+        "weights": "yolo11m.pt",
+        "imgsz": 1280,
+        "batch": 24,
+        "epochs": 40,
+        "est_gpu_hours": 0.95,
+        "role": "Higher-capacity 1280px ceiling check"
+      },
+      "best_pt": "/mnt/scratch/winter_wave5_out/runs/B2/b2_yolo11m_pre_1280_ep40/weights/best.pt",
+      "gpu_minutes": 67.08,
+      "val_3902": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3902,
+        "total_gt_humans": 8141,
+        "mAP50": 0.6103,
+        "mAP50_95": 0.3987,
+        "mAP50_flight_bootstrap_95ci": [
+          0.0799,
+          0.7509
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.2611,
+          "recall_at_0.05_fppf": 0.4041,
+          "recall_at_0.1_fppf": 0.475,
+          "recall_at_0.5_fppf": 0.594
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.1333,
+          "16_32": 0.6887,
+          "32_64": 0.6985,
+          "gt_64": 0.6932
+        },
+        "negative_only_frames": {
+          "count": 502,
+          "false_positives_total": 261,
+          "fp_per_negative_frame": 0.5199,
+          "negative_frames_with_false_alarm_rate": 0.2869
+        },
+        "per_flight_mAP50": {
+          "220109_Baker_Enterprise_IR_1": 0.7485,
+          "210924_FHL_Enterprise_IR_0565": 0.7509,
+          "210529_Carnation_Enterprise_IR_0024": 0.0799
+        },
+        "per_location_mAP50": {
+          "unknown_location": 0.6103
+        },
+        "gpu_p50_ms": 8.3,
+        "gpu_p95_ms": 9.1,
+        "per_example_jsonl": "/mnt/scratch/winter_wave5_out/preds/B2/b2_yolo11m_pre_1280_ep40_val3902.jsonl"
+      },
+      "frozen_test_3677": {
+        "task_type": "full_frame_detection",
+        "num_frames": 3677,
+        "total_gt_humans": 3508,
+        "mAP50": 0.3853,
+        "mAP50_95": 0.1669,
+        "mAP50_flight_bootstrap_95ci": [
+          0.2061,
+          0.8809
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0077,
+          "recall_at_0.05_fppf": 0.0351,
+          "recall_at_0.1_fppf": 0.0564,
+          "recall_at_0.5_fppf": 0.5661
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.0375,
+          "16_32": 0.5732,
+          "32_64": 0.8056,
+          "gt_64": 0.8421
+        },
+        "negative_only_frames": {
+          "count": 1385,
+          "false_positives_total": 2401,
+          "fp_per_negative_frame": 1.7336,
+          "negative_frames_with_false_alarm_rate": 0.7227
+        },
+        "per_flight_mAP50": {
+          "200929_Karen_FLIR_IR_2": 0.3199,
+          "200929_Karen_FLIR_IR_3": 0.8908,
+          "200929_Karen_FLIR_IR_4": 0.826,
+          "200929_Karen_FLIR_IR_5": 0.9564,
+          "210924_FHL_Enterprise_IR_0404": 0.2132,
+          "200929_Karen_FLIR_IR_1": 0.2264
+        },
+        "per_location_mAP50": {
+          "unknown_location": 0.3853
+        },
+        "gpu_p50_ms": 8.28,
+        "gpu_p95_ms": 9.11,
+        "per_example_jsonl": "/mnt/scratch/winter_wave5_out/preds/B2/b2_yolo11m_pre_1280_ep40_test3677.jsonl"
+      }
+    }
+  },
+  "B3_core": {
+    "100pct_from_B2": {
+      "labeled_frames": 16505,
+      "positive_frames": 8106,
+      "confirmed_negative_frames": 8399,
+      "labeled_human_instances": 15895,
+      "humans_per_labeled_frame": 0.963,
+      "unique_flights": 26,
+      "gpu_training_minutes": 23.53,
+      "val_mAP50": 0.6239,
+      "val_R_at_0.10_fppf": 0.4714,
+      "val_mAP50_per_1k_frames": 0.0378,
+      "val_mAP50_per_1k_humans": 0.0393,
+      "val_mAP50_per_gpu_hour": 1.5909,
+      "frozen_test_mAP50": 0.3754,
+      "frozen_test_R_at_0.10_fppf": 0.0294
+    },
+    "b3_b2_yolo11s_full_p2_coco_1280_ep40_random_stratified_10pct_s42": {
+      "labeled_frames": 1650,
+      "positive_frames": 868,
+      "confirmed_negative_frames": 782,
+      "labeled_human_instances": 1496,
+      "humans_per_labeled_frame": 0.907,
+      "unique_flights": 26,
+      "gpu_training_minutes": 8.51,
+      "val_mAP50": 0.4289,
+      "val_R_at_0.10_fppf": 0.2659,
+      "val_mAP50_per_1k_frames": 0.2599,
+      "val_mAP50_per_1k_humans": 0.2867,
+      "val_mAP50_per_gpu_hour": 3.0242,
+      "frozen_test_mAP50": 0.3311,
+      "frozen_test_R_at_0.10_fppf": 0.0881
+    },
+    "b3_b2_yolo11s_full_p2_coco_1280_ep40_diversity_based_10pct_s42": {
+      "labeled_frames": 1650,
+      "positive_frames": 851,
+      "confirmed_negative_frames": 799,
+      "labeled_human_instances": 1758,
+      "humans_per_labeled_frame": 1.065,
+      "unique_flights": 26,
+      "gpu_training_minutes": 12.5,
+      "val_mAP50": 0.4892,
+      "val_R_at_0.10_fppf": 0.2653,
+      "val_mAP50_per_1k_frames": 0.2965,
+      "val_mAP50_per_1k_humans": 0.2783,
+      "val_mAP50_per_gpu_hour": 2.3473,
+      "frozen_test_mAP50": 0.3508,
+      "frozen_test_R_at_0.10_fppf": 0.0753
+    },
+    "b3_b2_yolo11s_full_p2_coco_1280_ep40_difficult_example_10pct_s42": {
+      "labeled_frames": 1650,
+      "positive_frames": 825,
+      "confirmed_negative_frames": 825,
+      "labeled_human_instances": 2753,
+      "humans_per_labeled_frame": 1.668,
+      "unique_flights": 25,
+      "gpu_training_minutes": 9.49,
+      "val_mAP50": 0.1447,
+      "val_R_at_0.10_fppf": 0.0789,
+      "val_mAP50_per_1k_frames": 0.0877,
+      "val_mAP50_per_1k_humans": 0.0526,
+      "val_mAP50_per_gpu_hour": 0.9145,
+      "frozen_test_mAP50": 0.1316,
+      "frozen_test_R_at_0.10_fppf": 0.0171
+    },
+    "b3_b2_yolo11s_full_p2_coco_1280_ep40_random_stratified_1pct_s42": {
+      "labeled_frames": 165,
+      "positive_frames": 87,
+      "confirmed_negative_frames": 78,
+      "labeled_human_instances": 144,
+      "humans_per_labeled_frame": 0.873,
+      "unique_flights": 26,
+      "gpu_training_minutes": 18.13,
+      "val_mAP50": 0.2932,
+      "val_R_at_0.10_fppf": 0.135,
+      "val_mAP50_per_1k_frames": 1.777,
+      "val_mAP50_per_1k_humans": 2.0361,
+      "val_mAP50_per_gpu_hour": 0.9701,
+      "frozen_test_mAP50": 0.266,
+      "frozen_test_R_at_0.10_fppf": 0.1086
+    },
+    "b3_b2_yolo11s_full_p2_coco_1280_ep40_diversity_based_1pct_s42": {
+      "labeled_frames": 165,
+      "positive_frames": 90,
+      "confirmed_negative_frames": 75,
+      "labeled_human_instances": 178,
+      "humans_per_labeled_frame": 1.079,
+      "unique_flights": 26,
+      "gpu_training_minutes": 11.26,
+      "val_mAP50": 0.2844,
+      "val_R_at_0.10_fppf": 0.1381,
+      "val_mAP50_per_1k_frames": 1.7236,
+      "val_mAP50_per_1k_humans": 1.5978,
+      "val_mAP50_per_gpu_hour": 1.5153,
+      "frozen_test_mAP50": 0.247,
+      "frozen_test_R_at_0.10_fppf": 0.1192
+    },
+    "b3_b2_yolo11s_full_p2_coco_1280_ep40_difficult_example_1pct_s42": {
+      "labeled_frames": 165,
+      "positive_frames": 83,
+      "confirmed_negative_frames": 82,
+      "labeled_human_instances": 369,
+      "humans_per_labeled_frame": 2.236,
+      "unique_flights": 23,
+      "gpu_training_minutes": 16.45,
+      "val_mAP50": 0.0509,
+      "val_R_at_0.10_fppf": 0.0376,
+      "val_mAP50_per_1k_frames": 0.3085,
+      "val_mAP50_per_1k_humans": 0.1379,
+      "val_mAP50_per_gpu_hour": 0.1856,
+      "frozen_test_mAP50": 0.0,
+      "frozen_test_R_at_0.10_fppf": 0.0
+    },
+    "b3_b2_yolo11s_full_p2_coco_1280_ep40_diversity_based_10pct_s43": {
+      "labeled_frames": 1650,
+      "positive_frames": 851,
+      "confirmed_negative_frames": 799,
+      "labeled_human_instances": 1758,
+      "humans_per_labeled_frame": 1.065,
+      "unique_flights": 26,
+      "gpu_training_minutes": 12.53,
+      "val_mAP50": 0.5283,
+      "val_R_at_0.10_fppf": 0.2652,
+      "val_mAP50_per_1k_frames": 0.3202,
+      "val_mAP50_per_1k_humans": 0.3005,
+      "val_mAP50_per_gpu_hour": 2.5308,
+      "frozen_test_mAP50": 0.3128,
+      "frozen_test_R_at_0.10_fppf": 0.0162
+    }
+  },
+  "B3_expansion": {},
+  "B4_overflow": {
+    "status": "not_started"
+  },
+  "B5_overflow": {
+    "status": "not_started"
+  },
+  "decision_gates": {
+    "B2": {
+      "selection_split": "wisard_p2_val_only",
+      "winner": "b2_yolo11s_full_p2_coco_1280_ep40",
+      "ranking": [
+        {
+          "name": "b2_yolo11s_full_p2_coco_1280_ep40",
+          "composite": 0.5391,
+          "val_mAP50": 0.6239,
+          "val_R_at_0.10": 0.4714,
+          "val_NegFP": 0.3227
+        },
+        {
+          "name": "b2_yolo11s_std_pre_1280_ep40",
+          "composite": 0.5277,
+          "val_mAP50": 0.6055,
+          "val_R_at_0.10": 0.4845,
+          "val_NegFP": 0.4661
+        },
+        {
+          "name": "b2_yolo11m_pre_1280_ep40",
+          "composite": 0.5234,
+          "val_mAP50": 0.6103,
+          "val_R_at_0.10": 0.475,
+          "val_NegFP": 0.5199
+        },
+        {
+          "name": "b2_yolo11m_pre_640_ep40",
+          "composite": 0.4937,
+          "val_mAP50": 0.57,
+          "val_R_at_0.10": 0.4498,
+          "val_NegFP": 0.4442
+        }
+      ],
+      "p2_transfer_verification": {
+        "cfg_yaml": "/mnt/nvme/winter/configs/yolo11s_full_p2.yaml",
+        "pretrained_weights": "yolo11s.pt",
+        "params": 9574772,
+        "tensors_transferred": 297,
+        "tensors_total": 593,
+        "backbone_layers_0_10_transferred": "240/240",
+        "backbone_transfer_pct": 100.0,
+        "weight_elements_transferred": 6032288,
+        "weight_elements_total": 9605556,
+        "weight_transfer_pct": 62.8
+      },
+      "remaining_hours": 5.324,
+      "recorded_utc": "2026-12-30T14:29:23Z"
+    }
+  },
+  "failed": {
+    "B2_b2_rtdetr_l_lowlr_640_ep30": "Training failed: NaN persisted for 4 epochs"
+  },
+  "elapsed_hours": 1.928,
+  "remaining_hours": 3.392,
+  "est_gpu_usd": 8.62,
+  "resumed_from_b3_utc": "2026-12-30T18:28:51Z",
+  "resume_remaining_budget_hours": 5.32
+}

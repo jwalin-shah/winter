@@ -1,0 +1,12 @@
+{
+  "parent_model": "b2_yolo11s_full_p2_coco_1280_ep40",
+  "winning_strategy_10pct_val": "diversity_based",
+  "strat_10pct_val_mAP50": {
+    "random_stratified": 0.4289,
+    "diversity_based": 0.4892,
+    "difficult_example": 0.1447
+  },
+  "instance_bias_note": "difficult_example 1% has 369 humans (2.56x random's 144) and 10% has 2,753 humans (1.84x random's 1,496); never credit frame-count efficiency without normalizing by labeled human instances.",
+  "remaining_hours": 3.392,
+  "recorded_utc": "2026-12-30T20:24:31Z"
+}
