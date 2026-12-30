@@ -631,6 +631,26 @@ def execute_live_campaign(
             _save()
 
     win_strat = max(strat_10pct_val, key=strat_10pct_val.get) if strat_10pct_val else "random_stratified"
+    # Seed 43 replication at 10% on winning strategy
+    if guard.can_start_job(0.20):
+        rep_seed = int(b3_cfg["replicate_seed_at_10pct_winner"])
+        run_name = f"b3_{winner_name}_{win_strat}_10pct_s{rep_seed}"
+        m_doc = json.loads((se_dir / f"wisard_p2_{win_strat}_10pct.json").read_text())
+        sub_train = [raw_by_id[s] for s in m_doc["train_sample_ids"] if s in raw_by_id]
+        sub_yaml = export_subset_yolo_dir(wisard_root, sub_train, p2_val, p2_test, out_root / f"yolo_b3/{run_name}")
+        try:
+            t_s = time.time()
+            ym = YOLO(str(REPO_ROOT / win_spec["cfg"])).load(win_spec["load_weights"]) if "cfg" in win_spec else YOLO(win_spec["weights"])
+            ym.train(data=str(sub_yaml), epochs=int(b3_cfg["epochs"]), imgsz=int(win_spec["imgsz"]), batch=int(win_spec["batch"]), seed=rep_seed, patience=12, cache="ram", device=0, project=str(out_root / "runs/B3"), name=run_name, exist_ok=True, verbose=False, workers=8)
+            gpu_min = (time.time() - t_s) / 60.0
+            best_pt = str(out_root / f"runs/B3/{run_name}/weights/best.pt")
+            val_m = eval_checkpoint_complete(best_pt, wisard_root, p2_val, int(win_spec["imgsz"]), out_root / f"preds/B3/{run_name}_val.jsonl")
+            test_m = eval_checkpoint_complete(best_pt, wisard_root, p2_test, int(win_spec["imgsz"]), out_root / f"preds/B3/{run_name}_test.jsonl")
+            state["B3_core"][run_name] = compute_b3_budget_accounting(se_summary["strategies"][win_strat]["10pct"], gpu_min, val_m, test_m)
+        except Exception as e:
+            state["failed"][run_name] = str(e)[:300]
+        _save()
+
     write_decision_gate(out_root, "gate_B3_core_sample_efficiency", {
         "parent_model": winner_name,
         "winning_strategy_10pct_val": win_strat,
@@ -638,6 +658,36 @@ def execute_live_campaign(
         "instance_bias_note": b3_cfg["instance_bias_warning"],
         "remaining_hours": round(guard.remaining_hours(), 3),
     })
+
+    # =========================================================================
+    # BLOCK 3 EXPANSION (Conditional on >= 1.00h remaining): 5%, 25%, 50%
+    # =========================================================================
+    if guard.can_start_job(1.00):
+        print(f"\n=== BLOCK 3 EXPANSION (5%, 25%, 50% on {win_strat}, rem={guard.remaining_hours():.2f}h) ===", flush=True)
+        for frac_key in ["5pct", "25pct", "50pct"]:
+            if not guard.can_start_job(0.20):
+                break
+            run_name = f"b3exp_{winner_name}_{win_strat}_{frac_key}_s{b3_cfg['seed_primary']}"
+            m_doc = json.loads((se_dir / f"wisard_p2_{win_strat}_{frac_key}.json").read_text())
+            sub_train = [raw_by_id[s] for s in m_doc["train_sample_ids"] if s in raw_by_id]
+            sub_yaml = export_subset_yolo_dir(wisard_root, sub_train, p2_val, p2_test, out_root / f"yolo_b3/{run_name}")
+            try:
+                t_s = time.time()
+                ym = YOLO(str(REPO_ROOT / win_spec["cfg"])).load(win_spec["load_weights"]) if "cfg" in win_spec else YOLO(win_spec["weights"])
+                ym.train(data=str(sub_yaml), epochs=int(b3_cfg["epochs"]), imgsz=int(win_spec["imgsz"]), batch=int(win_spec["batch"]), seed=int(b3_cfg["seed_primary"]), patience=12, cache="ram", device=0, project=str(out_root / "runs/B3"), name=run_name, exist_ok=True, verbose=False, workers=8)
+                gpu_min = (time.time() - t_s) / 60.0
+                best_pt = str(out_root / f"runs/B3/{run_name}/weights/best.pt")
+                val_m = eval_checkpoint_complete(best_pt, wisard_root, p2_val, int(win_spec["imgsz"]), out_root / f"preds/B3/{run_name}_val.jsonl")
+                test_m = eval_checkpoint_complete(best_pt, wisard_root, p2_test, int(win_spec["imgsz"]), out_root / f"preds/B3/{run_name}_test.jsonl")
+                state["B3_expansion"][run_name] = compute_b3_budget_accounting(se_summary["strategies"][win_strat][frac_key], gpu_min, val_m, test_m)
+            except Exception as e:
+                state["failed"][run_name] = str(e)[:300]
+            _save()
+        write_decision_gate(out_root, "gate_B3_expansion", {
+            "winning_strategy": win_strat,
+            "completed_expansion_runs": list(state["B3_expansion"].keys()),
+            "remaining_hours": round(guard.remaining_hours(), 3),
+        })
 
     # =========================================================================
     # OVERFLOW GATES FOR B4 & B5 (NEVER FORCED IF INSUFFICIENT BUDGET)
