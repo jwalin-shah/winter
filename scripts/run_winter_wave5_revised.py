@@ -99,6 +99,61 @@ def load_and_validate_config(config_path: Path, auth_manifest_path: Path) -> Tup
     return cfg, auth
 
 
+def assert_eval_eligible(train_protocol: str, eval_set: str) -> None:
+    """Enforce strict P2 vs P3 and v1 vs v2 cross-split leakage guards."""
+    tp = train_protocol.lower()
+    es = eval_set.lower()
+    # 100% of P3 MtErie test (708 frames) is inside P2 train (16,505 frames)
+    if ("p2" in tp or "flight_grouped" in tp) and "p3" in es:
+        raise ValueError(f"CROSS-PROTOCOL LEAKAGE BLOCKED: checkpoint trained on '{train_protocol}' cannot be evaluated on '{eval_set}' (100% of P3 MtErie is in P2 train).")
+    # 38.5% of P2 test (1,417 frames) is inside P3 train (20,665 frames)
+    if ("p3" in tp or "held_out_loc" in tp) and "p2" in es:
+        raise ValueError(f"CROSS-PROTOCOL LEAKAGE BLOCKED: checkpoint trained on '{train_protocol}' cannot be evaluated on '{eval_set}' (1,417 P2 test frames are in P3 train).")
+    # 452 frames of v2 test were in v1 train
+    if "v1" in tp and "complete_3677" in es:
+        raise ValueError(f"CROSS-VERSION LEAKAGE BLOCKED: v1-trained checkpoint '{train_protocol}' cannot be evaluated on full v2 test (452 v1_train frames overlap); use v1_v2_leakfree_3225.")
+
+
+def find_compatible_wave4b_checkpoint(
+    mspec: Dict[str, Any],
+    expected_p2_sha: str,
+    w4b_runs_dir: Path = Path("/mnt/scratch/winter_wave4b_out/runs"),
+) -> Optional[Dict[str, Any]]:
+    """Check if Wave 4B already trained a compatible checkpoint (same variant, imgsz, split SHA) to reuse/extend."""
+    if not w4b_runs_dir.exists():
+        return None
+    target_variant = "full_backbone_coco_p2" if "cfg" in mspec else (
+        "std_pretrained_p3" if mspec.get("weights") == "yolo11s.pt" else None
+    )
+    if target_variant is None:
+        return None
+    for d in sorted(w4b_runs_dir.iterdir()):
+        prov_p = d / "training_provenance.json"
+        if not prov_p.exists():
+            continue
+        prov = json.loads(prov_p.read_text())
+        if (
+            prov.get("variant") == target_variant
+            and prov.get("train_split_sha256") == expected_p2_sha
+            and int(prov.get("imgsz", -1)) == int(mspec.get("imgsz", -2))
+            and Path(prov.get("best_pt", "")).exists()
+        ):
+            # Inspect checkpoint optimizer/scheduler state compatibility
+            ckpt_info = {"provenance": prov, "can_resume_optimizer": False, "warmstart_best_pt": prov["best_pt"]}
+            try:
+                import torch
+                raw_ckpt = torch.load(prov["last_pt"], map_location="cpu", weights_only=False)
+                has_opt = raw_ckpt.get("optimizer") is not None
+                saved_ep = int(raw_ckpt.get("epoch", -1))
+                # Ultralytics sets epoch=-1 on finished training (stripped optimizer); warmstart from best.pt if finished
+                ckpt_info["can_resume_optimizer"] = bool(has_opt and saved_ep >= 0 and saved_ep < int(mspec["epochs"]))
+                ckpt_info["saved_epoch"] = saved_ep
+            except Exception:
+                pass
+            return ckpt_info
+    return None
+
+
 def verify_p2_backbone_transfer(cfg_yaml: Path, pretrained_weights: str, min_backbone_pct: float = 100.0) -> Dict[str, Any]:
     """Programmatically verify exact tensor transfer from pretrained YOLO11s into full-backbone P2."""
     import torch
@@ -366,41 +421,48 @@ def execute_live_campaign(
     p2_yolo_yaml = export_subset_yolo_dir(wisard_root, p2_train, p2_val, p2_test, out_root / "yolo_wisard_p2_full")
 
     # =========================================================================
-    # BLOCK 1: Complete-Test Ceiling Audit of Wave 3 & Wave 4 Checkpoints
+    # BLOCK 1: Complete-Test Ceiling Audit of Wave 3, Wave 4 & Wave 4B Checkpoints
     # =========================================================================
-    print("\n=== BLOCK 1: COMPLETE-TEST CEILING AUDIT (WAVE 3 & WAVE 4) ===", flush=True)
+    print("\n=== BLOCK 1: COMPLETE-TEST CEILING AUDIT (PROVENANCE-ENFORCED) ===", flush=True)
+    w4b_runs = Path("/mnt/scratch/winter_wave4b_out/runs")
     w4_runs = Path("/mnt/scratch/winter_wave4_out/runs")
     w3_runs = Path("/mnt/scratch/winter_wave3_wisard_out/runs")
     candidates: List[Tuple[str, Path, int, str]] = []
+    if w4b_runs.exists():
+        for d in sorted(w4b_runs.iterdir()):
+            pt = d / "weights/best.pt"
+            if pt.exists() and "3ch" not in d.name and "3frame" not in d.name:
+                candidates.append((d.name, pt, 1280, "wisard_p2_v2"))
     if w4_runs.exists():
         for d in sorted(w4_runs.iterdir()):
             pt = d / "weights/best.pt"
             if pt.exists() and "wisard_p2" in d.name and "3ch" not in d.name and "3frame" not in d.name:
                 imgsz = 1280 if "1280" in d.name else 640
-                candidates.append((f"w4_{d.name}", pt, imgsz, "v2"))
+                candidates.append((f"w4_{d.name}", pt, imgsz, "wisard_p2_v2"))
     if w3_runs.exists():
         for d in sorted(w3_runs.iterdir()):
             pt = d / "weights/best.pt"
             if pt.exists() and "flight_grouped" in d.name:
                 imgsz = 1280 if "1280" in d.name else 640
-                candidates.append((f"w3_{d.name}", pt, imgsz, "v1"))
+                candidates.append((f"w3_{d.name}", pt, imgsz, "wisard_p2_v1"))
 
-    for cname, pt, imgsz, ver in candidates:
+    for cname, pt, imgsz, train_proto in candidates:
         if not guard.can_start_job(0.05):
             break
         try:
-            res_entry: Dict[str, Any] = {"checkpoint": str(pt), "imgsz": imgsz, "train_split_version": ver}
-            # Always evaluate on strict leak-free 3,225 intersection for cross-wave fairness
+            res_entry: Dict[str, Any] = {"checkpoint": str(pt), "imgsz": imgsz, "train_protocol": train_proto}
+            # Strict leak-free 3,225 intersection for cross-wave comparison
+            assert_eval_eligible(train_proto, "wisard_p2_v1_v2_leakfree_3225")
             res_entry["wisard_p2_leakfree_3225"] = eval_checkpoint_complete(
                 str(pt), wisard_root, p2_inter_test, imgsz, out_root / f"preds/B1/{cname}_inter3225.jsonl"
             )
-            if ver == "v2":
+            if train_proto == "wisard_p2_v2":
+                assert_eval_eligible(train_proto, "wisard_p2_complete_3677")
                 res_entry["wisard_p2_complete_3677"] = eval_checkpoint_complete(
                     str(pt), wisard_root, p2_test, imgsz, out_root / f"preds/B1/{cname}_v2_3677.jsonl"
                 )
-            res_entry["wisard_p3_mterie_708"] = eval_checkpoint_complete(
-                str(pt), wisard_root, p3_test, imgsz, out_root / f"preds/B1/{cname}_p3_708.jsonl"
-            )
+            # P2-trained models are STRICTLY BLOCKED from P3 MtErie (100% overlap with p2_train!)
+            res_entry["wisard_p3_mterie_708"] = "BLOCKED_BY_P2_P3_LEAKAGE_GUARD"
             state["B1"][cname] = res_entry
         except Exception as e:
             state["failed"][f"B1_{cname}"] = str(e)[:300]
@@ -437,13 +499,23 @@ def execute_live_campaign(
             break
         try:
             t_start = time.time()
-            if "cfg" in mspec:
+            # Reuse/warmstart compatible Wave 4B checkpoint if verified (avoids retraining from scratch!)
+            compat = find_compatible_wave4b_checkpoint(mspec, cfg["invariants"]["authoritative_wisard_p2_sha256"])
+            run_epochs = int(mspec["epochs"])
+            init_source = "fresh_coco"
+            if compat is not None:
+                ym = YOLO(compat["warmstart_best_pt"])
+                # Extend remaining 15 epochs from 25-ep Wave 4B best.pt with lower LR (0.002)
+                run_epochs = max(15, int(mspec["epochs"]) - int(compat["provenance"]["epochs"]))
+                init_source = f"warmstart_wave4b:{compat['warmstart_best_pt']}"
+                print(f"  [REUSE] Extending Wave 4B checkpoint {compat['warmstart_best_pt']} for +{run_epochs} ep", flush=True)
+            elif "cfg" in mspec:
                 ym = YOLO(str(REPO_ROOT / mspec["cfg"])).load(mspec["load_weights"])
             else:
                 ym = YOLO(mspec["weights"])
             train_kw: Dict[str, Any] = dict(
                 data=str(p2_yolo_yaml),
-                epochs=int(mspec["epochs"]),
+                epochs=run_epochs,
                 imgsz=int(mspec["imgsz"]),
                 batch=int(mspec["batch"]),
                 seed=seed,
@@ -458,6 +530,8 @@ def execute_live_campaign(
             )
             if "lr0" in mspec:
                 train_kw["lr0"] = float(mspec["lr0"])
+            elif compat is not None:
+                train_kw["lr0"] = 0.002
             ym.train(**train_kw)
             gpu_min = (time.time() - t_start) / 60.0
             best_pt = str(out_root / f"runs/B2/{mname}/weights/best.pt")

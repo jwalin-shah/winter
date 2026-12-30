@@ -6,8 +6,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
 from scripts.run_winter_wave5_revised import (
     BudgetGuard,
+    assert_eval_eligible,
     compute_b3_budget_accounting,
     load_and_validate_config,
     select_b2_winner_val_only,
@@ -77,3 +79,19 @@ def test_b3_budget_accounting_exposes_instance_bias():
     assert r_acc["val_mAP50_per_1k_frames"] == d_acc["val_mAP50_per_1k_frames"]
     assert d_acc["val_mAP50_per_1k_humans"] < r_acc["val_mAP50_per_1k_humans"]
     assert d_acc["humans_per_labeled_frame"] > 2.0 * r_acc["humans_per_labeled_frame"]
+
+
+def test_p2_p3_and_v1_v2_cross_protocol_leakage_guards():
+    # P2-trained checkpoints MUST be blocked from P3 MtErie
+    with pytest.raises(ValueError, match="CROSS-PROTOCOL LEAKAGE BLOCKED"):
+        assert_eval_eligible("wisard_p2_v2", "wisard_p3_mterie_test")
+    # P3-trained checkpoints MUST be blocked from P2 test
+    with pytest.raises(ValueError, match="CROSS-PROTOCOL LEAKAGE BLOCKED"):
+        assert_eval_eligible("wisard_p3_held_out_loc_v2", "wisard_p2_complete_3677")
+    # v1-trained checkpoints MUST be blocked from full v2 test (452 overlapping frames)
+    with pytest.raises(ValueError, match="CROSS-VERSION LEAKAGE BLOCKED"):
+        assert_eval_eligible("wisard_p2_v1", "wisard_p2_complete_3677")
+    # Valid evaluations pass
+    assert_eval_eligible("wisard_p2_v2", "wisard_p2_complete_3677")
+    assert_eval_eligible("wisard_p2_v1", "wisard_p2_v1_v2_leakfree_3225")
+    assert_eval_eligible("wisard_p3_held_out_loc_v2", "wisard_p3_mterie_test")
