@@ -365,12 +365,26 @@ def run_dry_check(cfg: Dict[str, Any], auth: Dict[str, Any], max_hours: float) -
     return summary
 
 
+def resolve_se_manifest_path(se_dir: Path, strat: str, frac_key: str) -> Path:
+    """Resolve sample-efficiency manifest path (supports zero-padded 001pct/010pct and unpadded)."""
+    num = int(frac_key.replace("pct", ""))
+    padded = se_dir / f"wisard_p2_{strat}_{num:03d}pct.json"
+    if padded.exists():
+        return padded
+    unpadded = se_dir / f"wisard_p2_{strat}_{num}pct.json"
+    if unpadded.exists():
+        return unpadded
+    raise FileNotFoundError(f"Missing sample-efficiency manifest for {strat}/{frac_key}: tried {padded} and {unpadded}")
+
+
 def execute_live_campaign(
     cfg: Dict[str, Any],
     auth: Dict[str, Any],
     max_hours: float,
     data_root: Path,
     out_root: Path,
+    resume_from_b3: bool = False,
+    b3_core_only: bool = False,
 ) -> Dict[str, Any]:
     """Execute authorized Wave 5 campaign on H200 following exact YAML order and hard cutoff."""
     from ultralytics import YOLO
@@ -378,20 +392,35 @@ def execute_live_campaign(
 
     out_root.mkdir(parents=True, exist_ok=True)
     guard = BudgetGuard(max_hours=max_hours, hourly_rate_usd=cfg["gpu_hourly_rate_usd"])
-    state: Dict[str, Any] = {
-        "campaign": cfg["campaign"],
-        "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "max_gpu_hours": max_hours,
-        "B1": {},
-        "B2": {},
-        "B3_core": {},
-        "B3_expansion": {},
-        "B4_overflow": {"status": "not_started"},
-        "B5_overflow": {"status": "not_started"},
-        "decision_gates": {},
-        "failed": {},
-    }
     state_p = out_root / "winter_wave5_state.json"
+
+    # Pre-verify ALL B3 Core & Expansion manifest paths BEFORE running a single GPU step
+    b3_cfg_pre = cfg["blocks"]["B3_sample_efficiency_core"]
+    se_dir_pre = Path(b3_cfg_pre["manifest_dir"])
+    for strat in b3_cfg_pre["strategies"]:
+        for fk in ["1pct", "5pct", "10pct", "25pct", "50pct", "100pct"]:
+            resolve_se_manifest_path(se_dir_pre, strat, fk)
+    print(f"[PREFLIGHT] Verified all 18 sample-efficiency manifests in {se_dir_pre}", flush=True)
+
+    if resume_from_b3 and state_p.exists():
+        state = json.loads(state_p.read_text())
+        state["resumed_from_b3_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        state["resume_remaining_budget_hours"] = max_hours
+        print(f"[RESUME] Loaded existing Wave 5 state from {state_p} (B1={len(state.get('B1',{}))}, B2={len(state.get('B2',{}))})", flush=True)
+    else:
+        state = {
+            "campaign": cfg["campaign"],
+            "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "max_gpu_hours": max_hours,
+            "B1": {},
+            "B2": {},
+            "B3_core": {},
+            "B3_expansion": {},
+            "B4_overflow": {"status": "not_started"},
+            "B5_overflow": {"status": "not_started"},
+            "decision_gates": {},
+            "failed": {},
+        }
 
     def _save() -> None:
         state["elapsed_hours"] = round(guard.elapsed_hours(), 3)
@@ -420,150 +449,157 @@ def execute_live_campaign(
 
     p2_yolo_yaml = export_subset_yolo_dir(wisard_root, p2_train, p2_val, p2_test, out_root / "yolo_wisard_p2_full")
 
+    skip_b1_b2 = bool(resume_from_b3 and state.get("decision_gates", {}).get("B2", {}).get("winner"))
+    if skip_b1_b2:
+        winner_name = state["decision_gates"]["B2"]["winner"]
+        b2_models_meta = {k: v for k, v in state["B2"].items() if k != "p2_transfer_verification" and isinstance(v, dict)}
+        print(f"[RESUME] Skipping completed B1 & B2; resuming directly at B3 Core with B2 winner={winner_name}", flush=True)
+
     # =========================================================================
     # BLOCK 1: Complete-Test Ceiling Audit of Wave 3, Wave 4 & Wave 4B Checkpoints
     # =========================================================================
-    print("\n=== BLOCK 1: COMPLETE-TEST CEILING AUDIT (PROVENANCE-ENFORCED) ===", flush=True)
-    w4b_runs = Path("/mnt/scratch/winter_wave4b_out/runs")
-    w4_runs = Path("/mnt/scratch/winter_wave4_out/runs")
-    w3_runs = Path("/mnt/scratch/winter_wave3_wisard_out/runs")
-    candidates: List[Tuple[str, Path, int, str]] = []
-    if w4b_runs.exists():
-        for d in sorted(w4b_runs.iterdir()):
-            pt = d / "weights/best.pt"
-            if pt.exists() and "3ch" not in d.name and "3frame" not in d.name:
-                candidates.append((d.name, pt, 1280, "wisard_p2_v2"))
-    if w4_runs.exists():
-        for d in sorted(w4_runs.iterdir()):
-            pt = d / "weights/best.pt"
-            if pt.exists() and "wisard_p2" in d.name and "3ch" not in d.name and "3frame" not in d.name:
-                imgsz = 1280 if "1280" in d.name else 640
-                candidates.append((f"w4_{d.name}", pt, imgsz, "wisard_p2_v2"))
-    if w3_runs.exists():
-        for d in sorted(w3_runs.iterdir()):
-            pt = d / "weights/best.pt"
-            if pt.exists() and "flight_grouped" in d.name:
-                imgsz = 1280 if "1280" in d.name else 640
-                candidates.append((f"w3_{d.name}", pt, imgsz, "wisard_p2_v1"))
+    if not skip_b1_b2:
+        print("\n=== BLOCK 1: COMPLETE-TEST CEILING AUDIT (PROVENANCE-ENFORCED) ===", flush=True)
+        w4b_runs = Path("/mnt/scratch/winter_wave4b_out/runs")
+        w4_runs = Path("/mnt/scratch/winter_wave4_out/runs")
+        w3_runs = Path("/mnt/scratch/winter_wave3_wisard_out/runs")
+        candidates: List[Tuple[str, Path, int, str]] = []
+        if w4b_runs.exists():
+            for d in sorted(w4b_runs.iterdir()):
+                pt = d / "weights/best.pt"
+                if pt.exists() and "3ch" not in d.name and "3frame" not in d.name:
+                    candidates.append((d.name, pt, 1280, "wisard_p2_v2"))
+        if w4_runs.exists():
+            for d in sorted(w4_runs.iterdir()):
+                pt = d / "weights/best.pt"
+                if pt.exists() and "wisard_p2" in d.name and "3ch" not in d.name and "3frame" not in d.name:
+                    imgsz = 1280 if "1280" in d.name else 640
+                    candidates.append((f"w4_{d.name}", pt, imgsz, "wisard_p2_v2"))
+        if w3_runs.exists():
+            for d in sorted(w3_runs.iterdir()):
+                pt = d / "weights/best.pt"
+                if pt.exists() and "flight_grouped" in d.name:
+                    imgsz = 1280 if "1280" in d.name else 640
+                    candidates.append((f"w3_{d.name}", pt, imgsz, "wisard_p2_v1"))
 
-    for cname, pt, imgsz, train_proto in candidates:
-        if not guard.can_start_job(0.05):
-            break
-        try:
-            res_entry: Dict[str, Any] = {"checkpoint": str(pt), "imgsz": imgsz, "train_protocol": train_proto}
-            # Strict leak-free 3,225 intersection for cross-wave comparison
-            assert_eval_eligible(train_proto, "wisard_p2_v1_v2_leakfree_3225")
-            res_entry["wisard_p2_leakfree_3225"] = eval_checkpoint_complete(
-                str(pt), wisard_root, p2_inter_test, imgsz, out_root / f"preds/B1/{cname}_inter3225.jsonl"
-            )
-            if train_proto == "wisard_p2_v2":
-                assert_eval_eligible(train_proto, "wisard_p2_complete_3677")
-                res_entry["wisard_p2_complete_3677"] = eval_checkpoint_complete(
-                    str(pt), wisard_root, p2_test, imgsz, out_root / f"preds/B1/{cname}_v2_3677.jsonl"
+        for cname, pt, imgsz, train_proto in candidates:
+            if not guard.can_start_job(0.05):
+                break
+            try:
+                res_entry: Dict[str, Any] = {"checkpoint": str(pt), "imgsz": imgsz, "train_protocol": train_proto}
+                # Strict leak-free 3,225 intersection for cross-wave comparison
+                assert_eval_eligible(train_proto, "wisard_p2_v1_v2_leakfree_3225")
+                res_entry["wisard_p2_leakfree_3225"] = eval_checkpoint_complete(
+                    str(pt), wisard_root, p2_inter_test, imgsz, out_root / f"preds/B1/{cname}_inter3225.jsonl"
                 )
-            # P2-trained models are STRICTLY BLOCKED from P3 MtErie (100% overlap with p2_train!)
-            res_entry["wisard_p3_mterie_708"] = "BLOCKED_BY_P2_P3_LEAKAGE_GUARD"
-            state["B1"][cname] = res_entry
-        except Exception as e:
-            state["failed"][f"B1_{cname}"] = str(e)[:300]
+                if train_proto == "wisard_p2_v2":
+                    assert_eval_eligible(train_proto, "wisard_p2_complete_3677")
+                    res_entry["wisard_p2_complete_3677"] = eval_checkpoint_complete(
+                        str(pt), wisard_root, p2_test, imgsz, out_root / f"preds/B1/{cname}_v2_3677.jsonl"
+                    )
+                # P2-trained models are STRICTLY BLOCKED from P3 MtErie (100% overlap with p2_train!)
+                res_entry["wisard_p3_mterie_708"] = "BLOCKED_BY_P2_P3_LEAKAGE_GUARD"
+                state["B1"][cname] = res_entry
+            except Exception as e:
+                state["failed"][f"B1_{cname}"] = str(e)[:300]
+            _save()
+
+        write_decision_gate(out_root, "gate_B1_baseline_ceiling", {
+            "evaluated_checkpoints": list(state["B1"].keys()),
+            "elapsed_hours": round(guard.elapsed_hours(), 3),
+            "remaining_hours": round(guard.remaining_hours(), 3),
+        })
+
+        # =========================================================================
+        # BLOCK 2: Matched-Schedule WiSARD Performance Ceiling (VAL-ONLY Selection)
+        # =========================================================================
+        print("\n=== BLOCK 2: MATCHED-SCHEDULE WISARD CEILING (VAL-ONLY SELECTION) ===", flush=True)
+        b2_cfg = cfg["blocks"]["B2_wisard_performance_ceiling"]
+        p2_verif = verify_p2_backbone_transfer(
+            REPO_ROOT / b2_cfg["p2_transfer_verification"]["cfg"],
+            b2_cfg["p2_transfer_verification"]["load_weights"],
+            b2_cfg["p2_transfer_verification"]["min_backbone_transfer_pct"],
+        )
+        state["B2"]["p2_transfer_verification"] = p2_verif
         _save()
 
-    write_decision_gate(out_root, "gate_B1_baseline_ceiling", {
-        "evaluated_checkpoints": list(state["B1"].keys()),
-        "elapsed_hours": round(guard.elapsed_hours(), 3),
-        "remaining_hours": round(guard.remaining_hours(), 3),
-    })
+        b2_val_scores: Dict[str, Dict[str, Any]] = {}
+        b2_models_meta: Dict[str, Dict[str, Any]] = {}
+        seed = int(b2_cfg["matched_schedule"]["seed"])
+        patience = int(b2_cfg["matched_schedule"]["patience"])
 
-    # =========================================================================
-    # BLOCK 2: Matched-Schedule WiSARD Performance Ceiling (VAL-ONLY Selection)
-    # =========================================================================
-    print("\n=== BLOCK 2: MATCHED-SCHEDULE WISARD CEILING (VAL-ONLY SELECTION) ===", flush=True)
-    b2_cfg = cfg["blocks"]["B2_wisard_performance_ceiling"]
-    p2_verif = verify_p2_backbone_transfer(
-        REPO_ROOT / b2_cfg["p2_transfer_verification"]["cfg"],
-        b2_cfg["p2_transfer_verification"]["load_weights"],
-        b2_cfg["p2_transfer_verification"]["min_backbone_transfer_pct"],
-    )
-    state["B2"]["p2_transfer_verification"] = p2_verif
-    _save()
+        for mspec in b2_cfg["models"]:
+            mname = mspec["name"]
+            if not guard.can_start_job(float(mspec["est_gpu_hours"]) * 0.5):
+                print(f"[BUDGET GUARD] Skipping {mname} (rem={guard.remaining_hours():.2f}h)", flush=True)
+                break
+            try:
+                t_start = time.time()
+                # Reuse/warmstart compatible Wave 4B checkpoint if verified (avoids retraining from scratch!)
+                compat = find_compatible_wave4b_checkpoint(mspec, cfg["invariants"]["authoritative_wisard_p2_sha256"])
+                run_epochs = int(mspec["epochs"])
+                init_source = "fresh_coco"
+                if compat is not None:
+                    ym = YOLO(compat["warmstart_best_pt"])
+                    # Extend remaining 15 epochs from 25-ep Wave 4B best.pt with lower LR (0.002)
+                    run_epochs = max(15, int(mspec["epochs"]) - int(compat["provenance"]["epochs"]))
+                    init_source = f"warmstart_wave4b:{compat['warmstart_best_pt']}"
+                    print(f"  [REUSE] Extending Wave 4B checkpoint {compat['warmstart_best_pt']} for +{run_epochs} ep", flush=True)
+                elif "cfg" in mspec:
+                    ym = YOLO(str(REPO_ROOT / mspec["cfg"])).load(mspec["load_weights"])
+                else:
+                    ym = YOLO(mspec["weights"])
+                train_kw: Dict[str, Any] = dict(
+                    data=str(p2_yolo_yaml),
+                    epochs=run_epochs,
+                    imgsz=int(mspec["imgsz"]),
+                    batch=int(mspec["batch"]),
+                    seed=seed,
+                    patience=patience,
+                    cache="ram",
+                    device=0,
+                    project=str(out_root / "runs/B2"),
+                    name=mname,
+                    exist_ok=True,
+                    verbose=False,
+                    workers=8,
+                )
+                if "lr0" in mspec:
+                    train_kw["lr0"] = float(mspec["lr0"])
+                elif compat is not None:
+                    train_kw["lr0"] = 0.002
+                ym.train(**train_kw)
+                gpu_min = (time.time() - t_start) / 60.0
+                best_pt = str(out_root / f"runs/B2/{mname}/weights/best.pt")
+                # STRICT VAL-ONLY SELECTION
+                val_m = eval_checkpoint_complete(
+                    best_pt, wisard_root, p2_val, int(mspec["imgsz"]), out_root / f"preds/B2/{mname}_val3902.jsonl"
+                )
+                # Frozen test logged for archival report only (NOT used for selection!)
+                test_m = eval_checkpoint_complete(
+                    best_pt, wisard_root, p2_test, int(mspec["imgsz"]), out_root / f"preds/B2/{mname}_test3677.jsonl"
+                )
+                b2_val_scores[mname] = val_m
+                b2_models_meta[mname] = {
+                    "spec": mspec,
+                    "best_pt": best_pt,
+                    "gpu_minutes": round(gpu_min, 2),
+                    "val_3902": val_m,
+                    "frozen_test_3677": test_m,
+                }
+                state["B2"][mname] = b2_models_meta[mname]
+            except Exception as e:
+                state["failed"][f"B2_{mname}"] = str(e)[:300]
+            _save()
 
-    b2_val_scores: Dict[str, Dict[str, Any]] = {}
-    b2_models_meta: Dict[str, Dict[str, Any]] = {}
-    seed = int(b2_cfg["matched_schedule"]["seed"])
-    patience = int(b2_cfg["matched_schedule"]["patience"])
-
-    for mspec in b2_cfg["models"]:
-        mname = mspec["name"]
-        if not guard.can_start_job(float(mspec["est_gpu_hours"]) * 0.5):
-            print(f"[BUDGET GUARD] Skipping {mname} (rem={guard.remaining_hours():.2f}h)", flush=True)
-            break
-        try:
-            t_start = time.time()
-            # Reuse/warmstart compatible Wave 4B checkpoint if verified (avoids retraining from scratch!)
-            compat = find_compatible_wave4b_checkpoint(mspec, cfg["invariants"]["authoritative_wisard_p2_sha256"])
-            run_epochs = int(mspec["epochs"])
-            init_source = "fresh_coco"
-            if compat is not None:
-                ym = YOLO(compat["warmstart_best_pt"])
-                # Extend remaining 15 epochs from 25-ep Wave 4B best.pt with lower LR (0.002)
-                run_epochs = max(15, int(mspec["epochs"]) - int(compat["provenance"]["epochs"]))
-                init_source = f"warmstart_wave4b:{compat['warmstart_best_pt']}"
-                print(f"  [REUSE] Extending Wave 4B checkpoint {compat['warmstart_best_pt']} for +{run_epochs} ep", flush=True)
-            elif "cfg" in mspec:
-                ym = YOLO(str(REPO_ROOT / mspec["cfg"])).load(mspec["load_weights"])
-            else:
-                ym = YOLO(mspec["weights"])
-            train_kw: Dict[str, Any] = dict(
-                data=str(p2_yolo_yaml),
-                epochs=run_epochs,
-                imgsz=int(mspec["imgsz"]),
-                batch=int(mspec["batch"]),
-                seed=seed,
-                patience=patience,
-                cache="ram",
-                device=0,
-                project=str(out_root / "runs/B2"),
-                name=mname,
-                exist_ok=True,
-                verbose=False,
-                workers=8,
-            )
-            if "lr0" in mspec:
-                train_kw["lr0"] = float(mspec["lr0"])
-            elif compat is not None:
-                train_kw["lr0"] = 0.002
-            ym.train(**train_kw)
-            gpu_min = (time.time() - t_start) / 60.0
-            best_pt = str(out_root / f"runs/B2/{mname}/weights/best.pt")
-            # STRICT VAL-ONLY SELECTION
-            val_m = eval_checkpoint_complete(
-                best_pt, wisard_root, p2_val, int(mspec["imgsz"]), out_root / f"preds/B2/{mname}_val3902.jsonl"
-            )
-            # Frozen test logged for archival report only (NOT used for selection!)
-            test_m = eval_checkpoint_complete(
-                best_pt, wisard_root, p2_test, int(mspec["imgsz"]), out_root / f"preds/B2/{mname}_test3677.jsonl"
-            )
-            b2_val_scores[mname] = val_m
-            b2_models_meta[mname] = {
-                "spec": mspec,
-                "best_pt": best_pt,
-                "gpu_minutes": round(gpu_min, 2),
-                "val_3902": val_m,
-                "frozen_test_3677": test_m,
-            }
-            state["B2"][mname] = b2_models_meta[mname]
-        except Exception as e:
-            state["failed"][f"B2_{mname}"] = str(e)[:300]
+        if not b2_val_scores:
+            raise RuntimeError("B2 produced no valid models; aborting before B3.")
+        winner_name, gate_b2_payload = select_b2_winner_val_only(b2_val_scores)
+        gate_b2_payload["p2_transfer_verification"] = p2_verif
+        gate_b2_payload["remaining_hours"] = round(guard.remaining_hours(), 3)
+        write_decision_gate(out_root, "gate_B2_ceiling_winner_val_only", gate_b2_payload)
+        state["decision_gates"]["B2"] = gate_b2_payload
         _save()
-
-    if not b2_val_scores:
-        raise RuntimeError("B2 produced no valid models; aborting before B3.")
-    winner_name, gate_b2_payload = select_b2_winner_val_only(b2_val_scores)
-    gate_b2_payload["p2_transfer_verification"] = p2_verif
-    gate_b2_payload["remaining_hours"] = round(guard.remaining_hours(), 3)
-    write_decision_gate(out_root, "gate_B2_ceiling_winner_val_only", gate_b2_payload)
-    state["decision_gates"]["B2"] = gate_b2_payload
-    _save()
 
     # =========================================================================
     # BLOCK 3 CORE: 100% (from B2) / 10% / 1% Sample Efficiency on #1 Val Winner
@@ -589,7 +625,7 @@ def execute_live_campaign(
                 print(f"[BUDGET GUARD] Stopping B3 Core before {strat}_{frac_key} (rem={guard.remaining_hours():.2f}h)", flush=True)
                 break
             run_name = f"b3_{winner_name}_{strat}_{frac_key}_s{b3_cfg['seed_primary']}"
-            m_path = se_dir / f"wisard_p2_{strat}_{frac_key}.json"
+            m_path = resolve_se_manifest_path(se_dir, strat, frac_key)
             m_doc = json.loads(m_path.read_text())
             sub_train = [raw_by_id[s] for s in m_doc["train_sample_ids"] if s in raw_by_id]
             sub_yaml = export_subset_yolo_dir(wisard_root, sub_train, p2_val, p2_test, out_root / f"yolo_b3/{run_name}")
@@ -635,7 +671,7 @@ def execute_live_campaign(
     if guard.can_start_job(0.20):
         rep_seed = int(b3_cfg["replicate_seed_at_10pct_winner"])
         run_name = f"b3_{winner_name}_{win_strat}_10pct_s{rep_seed}"
-        m_doc = json.loads((se_dir / f"wisard_p2_{win_strat}_10pct.json").read_text())
+        m_doc = json.loads(resolve_se_manifest_path(se_dir, win_strat, "10pct").read_text())
         sub_train = [raw_by_id[s] for s in m_doc["train_sample_ids"] if s in raw_by_id]
         sub_yaml = export_subset_yolo_dir(wisard_root, sub_train, p2_val, p2_test, out_root / f"yolo_b3/{run_name}")
         try:
@@ -662,13 +698,13 @@ def execute_live_campaign(
     # =========================================================================
     # BLOCK 3 EXPANSION (Conditional on >= 1.00h remaining): 5%, 25%, 50%
     # =========================================================================
-    if guard.can_start_job(1.00):
+    if (not b3_core_only) and guard.can_start_job(1.00):
         print(f"\n=== BLOCK 3 EXPANSION (5%, 25%, 50% on {win_strat}, rem={guard.remaining_hours():.2f}h) ===", flush=True)
         for frac_key in ["5pct", "25pct", "50pct"]:
             if not guard.can_start_job(0.20):
                 break
             run_name = f"b3exp_{winner_name}_{win_strat}_{frac_key}_s{b3_cfg['seed_primary']}"
-            m_doc = json.loads((se_dir / f"wisard_p2_{win_strat}_{frac_key}.json").read_text())
+            m_doc = json.loads(resolve_se_manifest_path(se_dir, win_strat, frac_key).read_text())
             sub_train = [raw_by_id[s] for s in m_doc["train_sample_ids"] if s in raw_by_id]
             sub_yaml = export_subset_yolo_dir(wisard_root, sub_train, p2_val, p2_test, out_root / f"yolo_b3/{run_name}")
             try:
@@ -719,6 +755,8 @@ def main() -> None:
     ap.add_argument("--out-root", type=Path, default=DEFAULT_OUT_ROOT)
     ap.add_argument("--dry-run", action="store_true", help="Validate YAML, manifests, and budget math on CPU without GPU.")
     ap.add_argument("--approved", action="store_true", help="Explicit owner launch approval required for GPU execution.")
+    ap.add_argument("--resume-from-b3", action="store_true", help="Load existing state and skip completed B1 & B2.")
+    ap.add_argument("--b3-core-only", action="store_true", help="Stop cleanly after B3 Core to preserve remaining budget for revised queue.")
     args = ap.parse_args()
 
     cfg, auth = load_and_validate_config(args.config, args.auth_manifest)
@@ -733,7 +771,7 @@ def main() -> None:
         print("REFUSING TO LAUNCH: Pass --approved only after explicit owner authorization (or --dry-run to validate).", file=sys.stderr)
         sys.exit(2)
 
-    execute_live_campaign(cfg, auth, max_hours, args.data_root, args.out_root)
+    execute_live_campaign(cfg, auth, max_hours, args.data_root, args.out_root, resume_from_b3=args.resume_from_b3, b3_core_only=args.b3_core_only)
 
 
 if __name__ == "__main__":
