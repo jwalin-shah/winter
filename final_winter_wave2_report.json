@@ -1,0 +1,500 @@
+{
+  "started_utc": "2026-12-30T03:52:15Z",
+  "rtdetr_l": {
+    "hit_uav": {
+      "full_frame": {
+        "task_type": "full_frame_detection",
+        "num_frames": 400,
+        "total_gt_humans": 1794,
+        "mAP50": 0.9223,
+        "mAP50_95": 0.502,
+        "mAP50_flight_bootstrap_95ci": [
+          0.9223,
+          0.9223
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.2798,
+          "recall_at_0.05_fppf": 0.5245,
+          "recall_at_0.1_fppf": 0.6533,
+          "recall_at_0.5_fppf": 0.8846
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.946,
+          "16_32": 0.9498,
+          "32_64": 1.0,
+          "gt_64": 0.0
+        },
+        "negative_only_frames": {
+          "count": 169,
+          "false_positives_total": 54,
+          "fp_per_negative_frame": 0.3195,
+          "negative_frames_with_false_alarm_rate": 0.2249
+        },
+        "per_flight_mAP50": {
+          "test": 0.9223
+        },
+        "per_location_mAP50": {
+          "images": 0.9223
+        },
+        "gpu_p50_ms": 14.15,
+        "gpu_p95_ms": 14.91
+      },
+      "microslicer_tiled": {
+        "task_type": "full_frame_detection",
+        "num_frames": 400,
+        "total_gt_humans": 1794,
+        "mAP50": 0.8752,
+        "mAP50_95": 0.4327,
+        "mAP50_flight_bootstrap_95ci": [
+          0.8752,
+          0.8752
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.3049,
+          "recall_at_0.05_fppf": 0.4532,
+          "recall_at_0.1_fppf": 0.5674,
+          "recall_at_0.5_fppf": 0.7954
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.925,
+          "16_32": 0.8908,
+          "32_64": 1.0,
+          "gt_64": 0.0
+        },
+        "negative_only_frames": {
+          "count": 169,
+          "false_positives_total": 88,
+          "fp_per_negative_frame": 0.5207,
+          "negative_frames_with_false_alarm_rate": 0.3254
+        },
+        "per_flight_mAP50": {
+          "test": 0.8752
+        },
+        "per_location_mAP50": {
+          "images": 0.8752
+        },
+        "gpu_p50_ms": 119.19,
+        "gpu_p95_ms": 124.11
+      }
+    }
+  },
+  "resolution_vs_params": {
+    "yolo11n_scratch_320": {
+      "imgsz": 320,
+      "weights": "yolo11n.yaml",
+      "metrics": {
+        "task_type": "full_frame_detection",
+        "num_frames": 400,
+        "total_gt_humans": 1794,
+        "mAP50": 0.4968,
+        "mAP50_95": 0.1811,
+        "mAP50_flight_bootstrap_95ci": [
+          0.4968,
+          0.4968
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0368,
+          "recall_at_0.05_fppf": 0.1472,
+          "recall_at_0.1_fppf": 0.1918,
+          "recall_at_0.5_fppf": 0.4075
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.494,
+          "16_32": 0.5437,
+          "32_64": 0.0,
+          "gt_64": 0.0
+        },
+        "negative_only_frames": {
+          "count": 169,
+          "false_positives_total": 63,
+          "fp_per_negative_frame": 0.3728,
+          "negative_frames_with_false_alarm_rate": 0.1893
+        },
+        "per_flight_mAP50": {
+          "test": 0.4968
+        },
+        "per_location_mAP50": {
+          "images": 0.4968
+        }
+      }
+    },
+    "yolo11n_scratch_640": {
+      "imgsz": 640,
+      "weights": "yolo11n.yaml",
+      "metrics": {
+        "task_type": "full_frame_detection",
+        "num_frames": 400,
+        "total_gt_humans": 1794,
+        "mAP50": 0.7582,
+        "mAP50_95": 0.368,
+        "mAP50_flight_bootstrap_95ci": [
+          0.7582,
+          0.7582
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.1455,
+          "recall_at_0.05_fppf": 0.3378,
+          "recall_at_0.1_fppf": 0.432,
+          "recall_at_0.5_fppf": 0.6962
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.7504,
+          "16_32": 0.7511,
+          "32_64": 0.0,
+          "gt_64": 0.0
+        },
+        "negative_only_frames": {
+          "count": 169,
+          "false_positives_total": 26,
+          "fp_per_negative_frame": 0.1538,
+          "negative_frames_with_false_alarm_rate": 0.1124
+        },
+        "per_flight_mAP50": {
+          "test": 0.7582
+        },
+        "per_location_mAP50": {
+          "images": 0.7582
+        }
+      }
+    },
+    "yolo11n_scratch_1280": {
+      "imgsz": 1280,
+      "weights": "yolo11n.yaml",
+      "metrics": {
+        "task_type": "full_frame_detection",
+        "num_frames": 400,
+        "total_gt_humans": 1794,
+        "mAP50": 0.8801,
+        "mAP50_95": 0.4618,
+        "mAP50_flight_bootstrap_95ci": [
+          0.8801,
+          0.8801
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.2977,
+          "recall_at_0.05_fppf": 0.5033,
+          "recall_at_0.1_fppf": 0.6115,
+          "recall_at_0.5_fppf": 0.8618
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.8951,
+          "16_32": 0.8537,
+          "32_64": 1.0,
+          "gt_64": 0.0
+        },
+        "negative_only_frames": {
+          "count": 169,
+          "false_positives_total": 17,
+          "fp_per_negative_frame": 0.1006,
+          "negative_frames_with_false_alarm_rate": 0.0769
+        },
+        "per_flight_mAP50": {
+          "test": 0.8801
+        },
+        "per_location_mAP50": {
+          "images": 0.8801
+        }
+      }
+    },
+    "yolo11n_pre_320": {
+      "imgsz": 320,
+      "weights": "yolo11n.pt",
+      "metrics": {
+        "task_type": "full_frame_detection",
+        "num_frames": 400,
+        "total_gt_humans": 1794,
+        "mAP50": 0.764,
+        "mAP50_95": 0.3199,
+        "mAP50_flight_bootstrap_95ci": [
+          0.764,
+          0.764
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.1561,
+          "recall_at_0.05_fppf": 0.3043,
+          "recall_at_0.1_fppf": 0.4013,
+          "recall_at_0.5_fppf": 0.6834
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.8006,
+          "16_32": 0.8472,
+          "32_64": 1.0,
+          "gt_64": 0.0
+        },
+        "negative_only_frames": {
+          "count": 169,
+          "false_positives_total": 76,
+          "fp_per_negative_frame": 0.4497,
+          "negative_frames_with_false_alarm_rate": 0.3018
+        },
+        "per_flight_mAP50": {
+          "test": 0.764
+        },
+        "per_location_mAP50": {
+          "images": 0.764
+        }
+      }
+    },
+    "yolo11n_pre_1280": {
+      "imgsz": 1280,
+      "weights": "yolo11n.pt",
+      "metrics": {
+        "task_type": "full_frame_detection",
+        "num_frames": 400,
+        "total_gt_humans": 1794,
+        "mAP50": 0.9032,
+        "mAP50_95": 0.5183,
+        "mAP50_flight_bootstrap_95ci": [
+          0.9032,
+          0.9032
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.3579,
+          "recall_at_0.05_fppf": 0.5011,
+          "recall_at_0.1_fppf": 0.6488,
+          "recall_at_0.5_fppf": 0.8986
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.9265,
+          "16_32": 0.917,
+          "32_64": 1.0,
+          "gt_64": 0.0
+        },
+        "negative_only_frames": {
+          "count": 169,
+          "false_positives_total": 22,
+          "fp_per_negative_frame": 0.1302,
+          "negative_frames_with_false_alarm_rate": 0.1006
+        },
+        "per_flight_mAP50": {
+          "test": 0.9032
+        },
+        "per_location_mAP50": {
+          "images": 0.9032
+        }
+      }
+    },
+    "yolo11s_pre_320": {
+      "imgsz": 320,
+      "weights": "yolo11s.pt",
+      "metrics": {
+        "task_type": "full_frame_detection",
+        "num_frames": 400,
+        "total_gt_humans": 1794,
+        "mAP50": 0.7855,
+        "mAP50_95": 0.3433,
+        "mAP50_flight_bootstrap_95ci": [
+          0.7855,
+          0.7855
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.16,
+          "recall_at_0.05_fppf": 0.3361,
+          "recall_at_0.1_fppf": 0.4147,
+          "recall_at_0.5_fppf": 0.7269
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.8178,
+          "16_32": 0.7969,
+          "32_64": 0.0,
+          "gt_64": 0.0
+        },
+        "negative_only_frames": {
+          "count": 169,
+          "false_positives_total": 34,
+          "fp_per_negative_frame": 0.2012,
+          "negative_frames_with_false_alarm_rate": 0.0947
+        },
+        "per_flight_mAP50": {
+          "test": 0.7855
+        },
+        "per_location_mAP50": {
+          "images": 0.7855
+        }
+      }
+    },
+    "yolo11s_pre_1280": {
+      "imgsz": 1280,
+      "weights": "yolo11s.pt",
+      "metrics": {
+        "task_type": "full_frame_detection",
+        "num_frames": 400,
+        "total_gt_humans": 1794,
+        "mAP50": 0.909,
+        "mAP50_95": 0.518,
+        "mAP50_flight_bootstrap_95ci": [
+          0.909,
+          0.909
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.2525,
+          "recall_at_0.05_fppf": 0.5212,
+          "recall_at_0.1_fppf": 0.621,
+          "recall_at_0.5_fppf": 0.8969
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.9325,
+          "16_32": 0.9148,
+          "32_64": 1.0,
+          "gt_64": 0.0
+        },
+        "negative_only_frames": {
+          "count": 169,
+          "false_positives_total": 47,
+          "fp_per_negative_frame": 0.2781,
+          "negative_frames_with_false_alarm_rate": 0.2012
+        },
+        "per_flight_mAP50": {
+          "test": 0.909
+        },
+        "per_location_mAP50": {
+          "images": 0.909
+        }
+      }
+    }
+  },
+  "highres_e04_spatial": {
+    "fomo_s4_c32_512x640_focal": {
+      "train_elapsed_s": 48.49,
+      "full_frame_metrics": {
+        "task_type": "full_frame_detection",
+        "num_frames": 400,
+        "total_gt_humans": 1794,
+        "mAP50": 0.0221,
+        "mAP50_95": 0.0037,
+        "mAP50_flight_bootstrap_95ci": [
+          0.0221,
+          0.0221
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0011,
+          "recall_at_0.05_fppf": 0.0028,
+          "recall_at_0.1_fppf": 0.0039,
+          "recall_at_0.5_fppf": 0.0167
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.0015,
+          "16_32": 0.4454,
+          "32_64": 0.0,
+          "gt_64": 0.0
+        },
+        "negative_only_frames": {
+          "count": 169,
+          "false_positives_total": 907,
+          "fp_per_negative_frame": 5.3669,
+          "negative_frames_with_false_alarm_rate": 0.8639
+        },
+        "per_flight_mAP50": {
+          "test": 0.0221
+        },
+        "per_location_mAP50": {
+          "images": 0.0221
+        }
+      },
+      "efficiency_gpu": {
+        "params": 14945,
+        "serialized_kb": 75.72,
+        "macs_millions": 306.708,
+        "flops_millions": 613.417,
+        "latency_p50_ms": 0.344,
+        "latency_p95_ms": 0.371,
+        "device": "cuda",
+        "input_shape": [
+          1,
+          1,
+          512,
+          640
+        ]
+      },
+      "efficiency_cpu": {
+        "params": 14945,
+        "serialized_kb": 75.16,
+        "macs_millions": 306.708,
+        "flops_millions": 613.417,
+        "latency_p50_ms": 2.953,
+        "latency_p95_ms": 3.252,
+        "device": "cpu",
+        "input_shape": [
+          1,
+          1,
+          512,
+          640
+        ]
+      }
+    },
+    "tiny_af_c32_512x640_focal": {
+      "train_elapsed_s": 43.95,
+      "full_frame_metrics": {
+        "task_type": "full_frame_detection",
+        "num_frames": 400,
+        "total_gt_humans": 1794,
+        "mAP50": 0.0147,
+        "mAP50_95": 0.0028,
+        "mAP50_flight_bootstrap_95ci": [
+          0.0147,
+          0.0147
+        ],
+        "recall_at_fixed_fppf": {
+          "recall_at_0.01_fppf": 0.0,
+          "recall_at_0.05_fppf": 0.0011,
+          "recall_at_0.1_fppf": 0.0022,
+          "recall_at_0.5_fppf": 0.0145
+        },
+        "recall_by_pixel_size": {
+          "lt_16": 0.0007,
+          "16_32": 0.4541,
+          "32_64": 1.0,
+          "gt_64": 0.0
+        },
+        "negative_only_frames": {
+          "count": 169,
+          "false_positives_total": 905,
+          "fp_per_negative_frame": 5.355,
+          "negative_frames_with_false_alarm_rate": 0.8166
+        },
+        "per_flight_mAP50": {
+          "test": 0.0147
+        },
+        "per_location_mAP50": {
+          "images": 0.0147
+        }
+      },
+      "efficiency_gpu": {
+        "params": 25477,
+        "serialized_kb": 117.65,
+        "macs_millions": 260.506,
+        "flops_millions": 521.011,
+        "latency_p50_ms": 0.376,
+        "latency_p95_ms": 0.395,
+        "device": "cuda",
+        "input_shape": [
+          1,
+          1,
+          512,
+          640
+        ]
+      },
+      "efficiency_cpu": {
+        "params": 25477,
+        "serialized_kb": 117.02,
+        "macs_millions": 260.506,
+        "flops_millions": 521.011,
+        "latency_p50_ms": 3.253,
+        "latency_p95_ms": 3.435,
+        "device": "cpu",
+        "input_shape": [
+          1,
+          1,
+          512,
+          640
+        ]
+      }
+    }
+  },
+  "zeroshot_transfer": {},
+  "failed": {
+    "rtdetrl_forestpersons_ir": "Training failed: NaN persisted for 4 epochs"
+  },
+  "elapsed_minutes": 33.56,
+  "est_gpu_usd": 2.5
+}
