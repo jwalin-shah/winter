@@ -1,0 +1,112 @@
+# WINTER — First-Principles Wilderness Perception Engine Follow-Up Queue (Awaiting Explicit Approval)
+campaign: "winter_first_principles_v1"
+project_id: "48324c8a-13a0-4b64-b477-5d4d2591ecd9"
+status: "AWAITING_EXPLICIT_BUDGET_AND_QUEUE_APPROVAL"
+# Previous integrated campaign used 2.96h of 12.00h (9.04h unused).
+# Do NOT assume unused time authorizes spending; explicit approval required before launch.
+proposed_max_gpu_hours: 9.00
+gpu_hourly_rate_usd: 4.47
+proposed_incremental_usd: 40.23
+hard_deadline_utc: "2027-01-02T18:00:00Z"
+watchdog_limit_usd: 429.12
+
+resources:
+  max_gpus: 1
+  total_host_cpus: 24
+  gpu_dataloader_reserved_cpus: 8
+  cpu_lane_max_cpus: 12
+  max_ram_gb: 180.0
+  nvme_cache_dir: "/mnt/scratch/winter_cache"
+
+invariants:
+  shared_identical_eval_examples_for_all_comparators: true
+  strict_flight_disjoint_evaluation: true
+  identical_confidence_thresholds_for_temporal_isolation: true
+  birdsai_strictly_frozen_confirmation_only: true
+  independent_location_holdouts_excluded_from_selection: true
+  preserve_all_checkpoints_preds_curves_and_configs: true
+  measure_actual_wall_clock_for_budget_enforcement: true
+
+experiments:
+  - exp_id: "FP0_hae_exact_repro_and_coord_fix"
+    lane: "gpu"
+    cpus: 8
+    ram_gb: 32.0
+    gpus: 1
+    est_hours: 0.75
+    hypothesis: "Fixing HAE input/output coordinate decoding & confidence threshold against the authors' hae runtime recovers published WiSARD/HIT-UAV performance and enables an exact HAE baseline."
+    control: "Wave 4B YOLO11s-std-1280 and YOLO11s-full-P2-1280 on identical provenance-eligible splits."
+    data_provenance: "HAE-S-IR (never saw WiSARD) on WiSARD P2 val/test & HIT-UAV; HAE-N-IR-EXT-KDF (held out Karen/MtErie/Airfield) strictly on unseen Karen/MtErie/Airfield & HIT-UAV."
+    evaluation_protocol: "Frame mAP50, R@0.10 FP/f, NegFP/f, plus chronological replay at identical thresholds."
+    resource_budget: "0.75 GPU-hr ($3.35)"
+    stopping_criteria: "Exact HAE decoding verified against authors' examples/detect.py and all eligible splits scored."
+
+  - exp_id: "FP1_unified_crop_benchmark_math_cnn_dino_siglip_vlm"
+    lane: "gpu"
+    depends_on: ["FP0_hae_exact_repro_and_coord_fix"]
+    cpus: 8
+    ram_gb: 64.0
+    gpus: 1
+    est_hours: 1.75
+    hypothesis: "Evaluating all candidate verifiers (20+ math features HistGB/LGBM/RF/LogReg/MLP, scratch CNN capacity sweep 1K-1M, DINOv2-base, fixed SigLIP-base pooler_output, and Qwen2.5-VL-3B) on IDENTICAL flight-disjoint candidate-centered crops establishes true apples-to-apples recognition ceilings."
+    control: "Identical flight-disjoint p2_val candidate-centered (DoG peak) & oracle crops + identical metrics."
+    data_provenance: "Fit/train strictly on p2_train (26 flights); evaluate strictly on unseen p2_val (3 flights) candidate-centered crops."
+    evaluation_protocol: "ROC-AUC, PR-AUC, recall@1%FPR, recall@5%FPR, ECE calibration, p50/p95 batch latency."
+    resource_budget: "1.75 GPU-hr ($7.82) + parallel CPU lane"
+    stopping_criteria: "All 6 verifier families scored on identical flight-disjoint crop manifest; embeddings cached to NVMe memmap."
+
+  - exp_id: "FP2_scratch_cnn_capacity_and_arch_sweep"
+    lane: "gpu"
+    depends_on: ["FP1_unified_crop_benchmark_math_cnn_dino_siglip_vlm"]
+    cpus: 8
+    ram_gb: 48.0
+    gpus: 1
+    est_hours: 1.50
+    hypothesis: "Systematic scratch CNN sweep (1K, 5K, 10K, 25K, 50K, 100K, 250K, 500K, 1M params; Standard/ResNet/Depthwise/Ghost/Multiscale; 16/32/64/128px; Raw vs Normalized vs Math-channel) reveals the accuracy-vs-latency knee for wilderness human verification."
+    control: "Matched training budget on identical flight-disjoint candidate-centered crops."
+    data_provenance: "WiSARD P2 v2 train/val candidate-centered crops (human vs hard-negative clutter vs background)."
+    evaluation_protocol: "Flight-disjoint ROC-AUC, PR-AUC, R@1%FPR, PyTorch/ONNX FP32/INT8 p50/p95/p99 latency & peak memory."
+    resource_budget: "1.50 GPU-hr ($6.71)"
+    stopping_criteria: "Short 10-epoch screen across grid, extend top-3 configs to 30 epochs."
+
+  - exp_id: "FP3_true_hae_ghost_s2d_and_wilderness_ssl"
+    lane: "gpu"
+    depends_on: ["FP0_hae_exact_repro_and_coord_fix"]
+    cpus: 8
+    ram_gb: 64.0
+    gpus: 1
+    est_hours: 2.00
+    hypothesis: "True HAE-style Space-to-Depth + Ghost + stride-4 detector trained on full WiSARD data and extended wilderness background-reconstruction SSL (10x more pretraining steps on WiSARD+FPIR) improve unseen-flight generalization over direct scratch."
+    control: "Matched-architecture direct scratch and COCO-pretrained YOLO11s-P2 controls."
+    data_provenance: "Unlabeled WiSARD+FPIR train frames for SSL/bg-recon; full WiSARD P2 v2 train/val for detection."
+    evaluation_protocol: "Val mAP50, R@0.10, NegFP/f, Carnation_0024 clutter mAP50; test held out."
+    resource_budget: "2.00 GPU-hr ($8.94)"
+    stopping_criteria: "Both true HAE-style and extended bg-recon SSL arms evaluated on val_3902."
+
+  - exp_id: "FP4_four_perception_architectures_and_replay"
+    lane: "gpu"
+    depends_on: ["FP1_unified_crop_benchmark_math_cnn_dino_siglip_vlm", "FP2_scratch_cnn_capacity_and_arch_sweep", "FP3_true_hae_ghost_s2d_and_wilderness_ssl"]
+    cpus: 8
+    ram_gb: 64.0
+    gpus: 1
+    est_hours: 1.50
+    hypothesis: "Comparing Architecture A (Dense CNN), B (Sparse learned candidates), C (Math anomalies + HistGB/ScratchCNN/DINOv2 verifier), and D (Adaptive temporal replay with motion compensation + selective VLM investigation) at IDENTICAL confidence thresholds isolates true temporal & hybrid gains."
+    control: "Independent single-frame inference at identical confidence threshold on identical complete chronological flights."
+    data_provenance: "Complete chronological WiSARD P2 val flights (3,902 frames incl. 502 negs) for selection; offline future-frame upper bound logged separately."
+    evaluation_protocol: "Unique false-alert events, human-positive episode recall, TTFD (simulated), investigation burden, end-to-end p50/p95/p99 latency."
+    resource_budget: "1.50 GPU-hr ($6.71)"
+    stopping_criteria: "All 4 architectures + hybrid ablations benchmarked on identical chronological flights."
+
+  - exp_id: "FP5_hardware_pareto_and_frozen_independent_confirmation"
+    lane: "gpu"
+    depends_on: ["FP4_four_perception_architectures_and_replay"]
+    cpus: 8
+    ram_gb: 48.0
+    gpus: 1
+    est_hours: 1.50
+    hypothesis: "End-to-end PyTorch/ONNX/FP16/INT8/TensorRT profiling (including preprocessing, candidate gen, batched verification, postprocessing) plus independent confirmation on Protocol 3 unseen locations (MtErie) and strictly frozen BIRDSAI (parsed CSV human vs animal ground truth!) establishes the verified Pareto frontier."
+    control: "Full-frame YOLO11s-1280 baseline on identical hardware and frozen holdouts."
+    data_provenance: "Protocol 3 unseen location MtErie + strictly frozen BIRDSAI TestReal (parsed human vs wildlife CSV annotations, never tuned)."
+    evaluation_protocol: "Unseen-location mAP50 & episode recall, BIRDSAI human recall vs animal FP rate, end-to-end p50/p95/p99 ms, peak VRAM/RAM, power (W)."
+    resource_budget: "1.50 GPU-hr ($6.71)"
+    stopping_criteria: "All frozen holdouts scored once; Pareto frontier & final scientific report written."
