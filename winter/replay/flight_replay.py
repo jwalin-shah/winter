@@ -77,6 +77,8 @@ def replay_flight_sequence(
     next_tid = 1
     episode_first_detect: Dict[int, int] = {}
     false_alarm_frames = 0
+    unique_false_alert_events = 0
+    in_false_alert_event = False
     neg_frames_processed = 0
     total_processed = 0
     total_escalations = 0
@@ -133,11 +135,17 @@ def replay_flight_sequence(
         if frame_alarms:
             if not gt_boxes:
                 false_alarm_frames += 1
+                if not in_false_alert_event:
+                    unique_false_alert_events += 1
+                    in_false_alert_event = True
             else:
+                in_false_alert_event = False
                 if any(_center_inside_any(ax, ay, gt_boxes) for ax, ay in frame_alarms):
                     for ep_i, (s_i, e_i) in enumerate(episodes):
                         if s_i <= idx <= e_i and ep_i not in episode_first_detect:
                             episode_first_detect[ep_i] = idx - s_i
+        else:
+            in_false_alert_event = False
 
     n_eps = len(episodes)
     n_det = len(episode_first_detect)
@@ -158,7 +166,9 @@ def replay_flight_sequence(
         "episode_recall": round(n_det / max(1, n_eps), 4) if n_eps > 0 else None,
         "median_ttfd_frames": med_ttfd,
         "false_alarm_frames": false_alarm_frames,
+        "unique_false_alert_events": unique_false_alert_events,
         "fa_per_1k_frames": round(1000.0 * false_alarm_frames / max(1, len(chronological_frames)), 2),
+        "unique_fa_events_per_simulated_minute": round(unique_false_alert_events / mission_minutes, 2),
         "fa_per_simulated_minute_at_nominal_fps": round(false_alarm_frames / mission_minutes, 2),
         "verification_escalations": total_escalations,
         "escalation_rate_per_frame": round(total_escalations / max(1, total_processed), 4),

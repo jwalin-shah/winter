@@ -1,0 +1,96 @@
+# WINTER — First-Principles Wave 2 (FP2.0) Executable Queue (Awaiting Launch Approval)
+campaign: "winter_first_principles_v2"
+project_id: "48324c8a-13a0-4b64-b477-5d4d2591ecd9"
+status: "AWAITING_EXPLICIT_APPROVAL_AFTER_SMOKE_TESTS"
+proposed_max_gpu_hours: 8.75
+gpu_hourly_rate_usd: 4.47
+proposed_incremental_usd: 39.11
+hard_deadline_utc: "2027-01-02T18:00:00Z"
+watchdog_limit_usd: 429.12
+
+resources:
+  max_gpus: 1
+  total_host_cpus: 24
+  gpu_dataloader_reserved_cpus: 8
+  cpu_lane_max_cpus: 12
+  max_ram_gb: 180.0
+  nvme_cache_dir: "/mnt/scratch/winter_cache"
+
+invariants:
+  identical_candidate_manifests: true
+  strict_flight_disjoint_dev_eval: true
+  no_tuning_on_wisard_test_or_birdsai: true
+  distinguish_fa_frames_from_unique_fa_events: true
+  require_overfit_gate_before_full_hae_train: true
+  actual_wall_clock_budget_enforcement: true
+  explicit_per_experiment_status_tracking: true
+
+experiments:
+  - exp_id: "S0_end_to_end_verification_cascades_and_fusion"
+    lane: "gpu"
+    cpus: 8
+    ram_gb: 64.0
+    gpus: 1
+    est_hours: 1.50
+    hypothesis: "Integrating RF-14, HistGB-14, Scratch CNN, DINOv2-base, and SigLIP-base into both mathematical and learned candidate generators via sequential cascades and parallel score fusion cuts unique false-alert events by >80% while preserving >80% episode recall."
+    control: "Unverified dense YOLO11s-P2 and unverified multiscale DoG anomalies at identical confidence threshold (0.25) across ALL 3 complete p2_val flights."
+    dataset: "Shared flight-disjoint p2_train/p2_val candidate benchmark + all 3 complete chronological p2_val flights (3,902 frames incl. 502 negs)."
+    expected_learning_outcome: "Stage-by-stage recall loss, candidate rejection rate, unique FA events, episode recall, and end-to-end latency for cascades vs fusion vs individual verifiers."
+    evaluation_metrics: ["candidate_roc_auc", "stage_recall_loss", "episode_recall", "unique_false_alert_events", "false_alarm_frames", "end_to_end_p95_ms"]
+    stopping_criteria: "All 5 individual verifiers + 2 cascades + 1 parallel fusion scored on all 3 complete val flights."
+
+  - exp_id: "S1_true_hae_ghost_overfit_and_full_epoch_train"
+    lane: "gpu"
+    depends_on: ["S0_end_to_end_verification_cascades_and_fusion"]
+    cpus: 8
+    ram_gb: 64.0
+    gpus: 1
+    est_hours: 2.75
+    hypothesis: "Training TrueHaeGhostDetector (Space-to-Depth + Ghost + stride-4) with Gaussian focal loss + masked L1/IoU box regression for 20 full epochs over all 16,505 WiSARD P2 train frames (after passing an 8-frame overfit gate) yields a competitive lightweight scratch detector, and 10-epoch wilderness background-reconstruction SSL improves unseen-flight generalization."
+    control: "Matched 20-epoch direct-scratch TrueHaeGhostDetector and Wave 4B YOLO11s-P2 controls."
+    dataset: "Full WiSARD P2 v2 train (16,505 frames) + FPIR train (11,253 frames) for SSL; val_3902 for selection."
+    expected_learning_outcome: "Verified overfit gate pass + full-data scratch vs meaningful 10-epoch wilderness SSL comparison."
+    evaluation_metrics: ["overfit_gate_mAP50", "val_mAP50", "val_R@0.10", "val_NegFP_per_frame", "val_unique_fa_events"]
+    stopping_criteria: "Abort immediately if 8-frame overfit gate fails (<0.70 mAP50); otherwise complete 20 full epochs per arm."
+
+  - exp_id: "S2_birdsai_forensics_and_cross_domain_training"
+    lane: "gpu"
+    depends_on: ["S0_end_to_end_verification_cascades_and_fusion"]
+    cpus: 8
+    ram_gb: 64.0
+    gpus: 1
+    est_hours: 2.25
+    hypothesis: "Zero BIRDSAI human recall is caused by 9x11px target scale + nighttime thermal polarity/contrast shift; multi-source training (WiSARD + FPIR + HIT-UAV) with multi-scale jitter (0.5-1.5x) and polarity/contrast augmentation unlocks cross-domain recall on independent holdouts without tuning on BIRDSAI."
+    control: "Wave 4B WiSARD-only YOLO11s-P2 (0.0% BIRDSAI recall) and raw 3-source YOLO11s-1280."
+    dataset: "Eligible multi-source train (WiSARD P2 + FPIR + HIT-UAV); independent confirmation on Protocol 3 MtErie + strictly frozen BIRDSAI TestReal (human vs animal vs background)."
+    expected_learning_outcome: "Quantified BIRDSAI scale/contrast audit + cross-domain human recall vs animal FP vs background FP."
+    evaluation_metrics: ["birdsai_human_recall", "birdsai_animal_fp", "birdsai_bg_fp", "p3_mterie_mAP50"]
+    stopping_criteria: "Forensic audit logged + multi-scale/contrast multi-source model trained 25 full epochs and confirmed once on frozen BIRDSAI."
+
+  - exp_id: "S3_rgbt_late_fusion_and_selective_vlm"
+    lane: "gpu"
+    depends_on: ["S0_end_to_end_verification_cascades_and_fusion"]
+    cpus: 8
+    ram_gb: 64.0
+    gpus: 1
+    est_hours: 1.50
+    hypothesis: "Late cross-modal RGB+Thermal fusion on paired WiSARD flights improves detection without requiring pixel alignment, and selective Qwen2.5-VL-3B verification on escalated uncertain candidates suppresses hard-negative clutter FPs."
+    control: "Dedicated G4 RGB-only, dedicated Thermal-only, and DINOv2-base crop verifier on identical uncertain candidates."
+    dataset: "Paired WiSARD RGB+Thermal flights (flight-disjoint) + escalated uncertain p2_val candidate crops."
+    expected_learning_outcome: "Unimodal vs late-fusion lift + selective VLM ROC-AUC, latency, and investigation-burden trade-off."
+    evaluation_metrics: ["rgb_mAP50", "thermal_mAP50", "late_fusion_mAP50", "vlm_roc_auc", "vlm_ms_per_crop"]
+    stopping_criteria: "Paired fusion and selective VLM benchmarked; if VLM download/VRAM fails, mark failed cleanly and continue."
+
+  - exp_id: "S4_full_pipeline_optimization_and_pareto"
+    lane: "gpu"
+    depends_on: ["S0_end_to_end_verification_cascades_and_fusion", "S1_true_hae_ghost_overfit_and_full_epoch_train"]
+    cpus: 8
+    ram_gb: 48.0
+    gpus: 1
+    est_hours: 0.75
+    hypothesis: "Diagnosing operator overhead (why Standard-35k beat Ghost-10k and Depthwise-15k on CPU) and benchmarking PyTorch FP32/FP16 vs ONNX Runtime FP32/INT8 with batched verification establishes the true accuracy-latency-memory-power Pareto frontier."
+    control: "Unoptimized PyTorch FP32 sequential per-candidate inference."
+    dataset: "Complete p2_val benchmark + synthetic batch-20/full-frame latency harness."
+    expected_learning_outcome: "Verified operator-level root cause + end-to-end p50/p95/p99 ms, peak VRAM/RAM, model size, and GPU power (W)."
+    evaluation_metrics: ["end_to_end_p50_ms", "end_to_end_p95_ms", "end_to_end_p99_ms", "peak_vram_mb", "gpu_power_w"]
+    stopping_criteria: "All runtime backends (PyTorch FP32/FP16, ONNX CPU/GPU, INT8) profiled end-to-end."
