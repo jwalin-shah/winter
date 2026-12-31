@@ -1,0 +1,98 @@
+campaign: winter_fp3_cpu_research_phase2
+version: "2.0"
+parent_campaign: winter_fp3_cpu_research
+resource_policy:
+  initial_cpu_threads: 8
+  max_cpu_threads_if_gpu_unaffected: 12
+  gpu_throughput_guard_max_drop_pct: 3.0
+  ram_budget_gib: 16.0
+  shared_ram_cache: "Preload 3,902 p2_val uint8 frames once (~1.28 GiB RAM) + reuse /mnt/scratch/winter_cache/ memmaps"
+  cuda_visible_devices: ""
+  prevent_thread_oversubscription: true
+
+prior_audit_fixes:
+  - "Resolve DoG latency variance (14.75ms/300fr vs 15.99ms/3902fr vs 20.75ms/FP2) via single warmup-stabilized 3,902-frame isolated benchmark."
+  - "Resolve ONNX (0.24-0.32ms) vs PyTorch eager (0.65ms) mismatch by tagging runtime explicitly and benchmarking both."
+  - "Add 3-fold flight-disjoint development CV inside p2_train+p2_val (29 flights), keeping frozen p2_test (3,677 frames) 100% untouched."
+  - "Never interpret observational correlations (e.g., C6 Carnation bg_std vs recall) as causal without controlled C14 synthetic perturbations."
+
+tracks:
+  - id: C9_math_expert_fusion_and_adaptive_routing
+    priority: 1
+    est_cpu_minutes: 10
+    ram_gib: 2.5
+    research_question: "Does fusing half_res_box_approx (0.81ms, FHL/Baker specialist) + local_zscore_full_res (5.37ms, Carnation <16px specialist) or routing by frame bg_std/entropy beat every single math expert on all 3,902 p2_val frames?"
+    hypothesis: "A cheap frame-level router (mean_bg_std + local entropy) or union of box-DoG + optimized integral-image z-score lifts overall recall >84% and Carnation <16px >35% under 3.5 ms CPU."
+    baseline: "half_res_box_approx (0.81ms, 78.68% overall, 4.71% Carnation <16px) & local_zscore_k40 (5.37ms, 70.51% overall, 35.83% Carnation <16px)"
+    controlled_variables: "Identical 3,902 RAM-cached p2_val frames, top_k in {20, 40}, HUD mask y >= 0.94*H"
+    metrics: [overall_recall, carnation_lt16_recall, fhl_recall, baker_recall, candidate_overlap_jaccard, cpu_p50_ms]
+
+  - id: C10_min_capacity_100_to_25k_and_progressive_kd
+    priority: 2
+    est_cpu_minutes: 14
+    ram_gib: 2.0
+    research_question: "What is the minimum parameter count (100, 500, 1K, 2.5K, 5K, 10K, 25K) that retains >0.80 ROC-AUC on shared_cand_bench_v1, and does progressive distillation (DINOv2 -> 136K -> 5K -> 1K) beat direct distillation?"
+    hypothesis: "Progressive distillation into 1K-5K Depthwise/DualBranch models preserves >0.82 AUC down to ~2.5K parameters while direct scratch collapses below 5K."
+    baseline: "C4 Depthwise-4.8K direct KD (0.8323 AUC) & R4 Std-1.5K scratch (0.7553 AUC)"
+    controlled_variables: "Identical shared_cand_bench_v1 + 3-fold flight-disjoint dev splits, GT CE always retained (0.5 GT + 0.5 KD)"
+    metrics: [params, scratch_auc, direct_kd_auc, progressive_kd_auc, r_at_5pct_fpr, onnx_total_kb, cpu_t8_b20_ms]
+
+  - id: C11_learning_curves_regularization_and_dynamics
+    priority: 3
+    est_cpu_minutes: 12
+    ram_gib: 2.0
+    research_question: "Why did DualBranchMathCNN peak at 0.8326 (12 ep) and collapse to 0.7651 (35 ep), and what regularization (weight decay, dropout, cosine LR, early stopping, label smoothing) + data fractions (10/25/50/100%) stabilize tiny flight-disjoint training?"
+    hypothesis: "Adding dropout=0.2, weight_decay=1e-2, and flight-val early stopping eliminates the 35-ep overfit and lifts DualBranchMathCNN >0.85 AUC."
+    baseline: "C3 DualBranchMathCNN-13K unregularized (0.8326 @ 12ep -> 0.7651 @ 35ep)"
+    controlled_variables: "Identical 3-fold flight-disjoint dev splits, matched optimizer steps across data fractions"
+    metrics: [epoch_val_auc_curve, train_val_gap, best_reg_auc, data_efficiency_curve_10_25_50_100pct]
+
+  - id: C12_hard_negative_mining_and_low_fpr_opt
+    priority: 4
+    est_cpu_minutes: 12
+    ram_gib: 2.5
+    research_question: "Does training-only online hard-negative mining + focal/asymmetric loss + Platt/isotonic calibration substantially improve mission-critical R@1%FPR and R@0.5%FPR on flight-disjoint val?"
+    hypothesis: "Mining top-scoring false-positive clutter crops strictly inside p2_train flights + focal loss doubles R@1%FPR over standard CE (currently ~21-30%)."
+    baseline: "Math-20 ExtraTrees (R@1%FPR=26.6%) & R4 ResNet-136K-KD"
+    controlled_variables: "Hard negatives mined strictly from p2_train flights only; evaluated on untouched p2_val"
+    metrics: [r_at_5pct_fpr, r_at_1pct_fpr, r_at_0_5pct_fpr, brier_score, ece_calibration]
+
+  - id: C13_multiframe_motion_comp_and_appearance_gru
+    priority: 5
+    est_cpu_minutes: 16
+    ram_gib: 3.0
+    research_question: "Does adding ego-motion compensation (phase-correlation / affine frame alignment) + per-frame DualBranch/Depthwise appearance scores to the Kalman+GRU track verifier solve FHL_0565's 217 spatial false alerts?"
+    hypothesis: "Ego-motion compensation stabilizes true human velocity vectors while appearance features reject static hot rocks, cutting FHL_0565 spatial FA >60% at >=82% episode recall."
+    baseline: "C5 motion-only Kalman+GRU (FHL_0565: 14/17 recall, 1.0fr TTFD, 217 spatial FA, 0.6030 track AUC)"
+    controlled_variables: "Complete chronological p2_val flights (Carnation_0024, FHL_0565, Baker_1); flight-disjoint GRU training"
+    metrics: [gru_track_auc, episode_recall, median_ttfd_frames, false_alarm_frames, unique_fa_events, spatially_associated_fa_events]
+
+  - id: C14_physical_thermal_modeling_controlled_causal
+    priority: 6
+    est_cpu_minutes: 10
+    ram_gib: 2.0
+    research_question: "Isolating target size (6-40px), thermal contrast (delta-T), sensor noise (sigma), and background variance (clutter std) on synthetic + real-background injections: which single factor causally drives the Carnation/BIRDSAI recall cliffs?"
+    hypothesis: "Controlled target injection onto real WiSARD backgrounds isolates causal sensitivity thresholds for DoG, Local-Z, and CNN verifiers without observational confounding."
+    baseline: "C6 observational correlation (Carnation mean_bg_std=60.47, 87.9% <16px)"
+    controlled_variables: "Real negative WiSARD backgrounds with controlled synthetic Gaussian/human-template injections varying one physical factor at a time"
+    metrics: [recall_vs_size_curve, recall_vs_delta_t_curve, recall_vs_noise_curve, causal_detection_limit_table]
+
+  - id: C15_cross_dataset_transfer_and_domain_adaptation
+    priority: 7
+    est_cpu_minutes: 12
+    ram_gib: 2.5
+    research_question: "Do unsupervised per-frame/per-crop normalization (robust z-score, CLAHE, quantile matching) and domain-invariant math+CNN features improve zero-shot transfer from WiSARD to FPIR, HIT-UAV, and BIRDSAI diagnostic crops?"
+    hypothesis: "Per-crop robust quantile normalization removes the +52 intensity shift between WiSARD (91.0) and BIRDSAI (142.8) and boosts cross-dataset crop AUC >+10pp without target labels."
+    baseline: "Raw-intensity crop verifier transfer across WiSARD -> FPIR / HIT-UAV / BIRDSAI diagnostic"
+    controlled_variables: "Trained strictly on WiSARD p2_train; BIRDSAI strictly diagnostic (no tuning)"
+    metrics: [wisard_val_auc, fpir_transfer_auc, hituav_transfer_auc, birdsai_diag_transfer_auc]
+
+  - id: C16_multiseed_replication_and_e2e_deployment_bench
+    priority: 8
+    est_cpu_minutes: 12
+    ram_gib: 2.5
+    research_question: "What are the 3-seed mean +/- std and bootstrap 95% CIs of our top C9-C15 systems under a single unified, warmup-stabilized end-to-end CPU deployment benchmark (decode + cand + verify + track)?"
+    hypothesis: "Unified benchmarking eliminates earlier cross-run latency discrepancies and yields statistically verified deployment frontiers across 1ms, 5ms, and 15ms CPU tiers."
+    baseline: "C8 preliminary Pareto snapshot"
+    controlled_variables: "3 seeds (42, 137, 2025), 3-fold flight-disjoint dev CV, pinned 8-thread ONNX & PyTorch benchmark with warmup"
+    metrics: [multiseed_mean_std, bootstrap_ci95, e2e_p50_p95_p99_ms, total_artifact_kb, peak_ram_mb]
