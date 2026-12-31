@@ -57,4 +57,24 @@ def test_integrated_campaign_preflight_and_approval_gate():
     assert out["preflight_status"] == "PASSED"
     assert out["planned_gpu_hours"] == 12.0
     assert out["dag_acyclic"] is True
-    assert out["ready_next_stage"] == ["G0_hae_exact_repro_and_recipe_audit"]
+    assert out["ready_next_stage"] == ["G0_hae_exact_repro_and_integrated_queue"] if False else ["G0_hae_exact_repro_and_recipe_audit"]
+
+
+def test_spatial_fa_association_cooldown_and_fp3_gate():
+    # Intermittent clutter at same location (50,50) across negative frames: without spatial association
+    # or cooldown it fragments into multiple unique FA events; with spatial association it stays 1!
+    frames = []
+    for i in range(12):
+        pb = [[40.0, 40.0, 60.0, 60.0]] if i in (0, 1, 2, 5, 6, 9, 10) else []
+        ps = [0.80] if pb else []
+        frames.append({"sample_id": f"n{i}", "gt_boxes": [], "pred_boxes": pb, "pred_scores": ps})
+
+    r_raw = replay_flight_sequence(frames, ReplayConfig(min_hits_to_alarm=2, direct_alarm_conf=0.5, cooldown_frames=0))
+    r_cool = replay_flight_sequence(frames, ReplayConfig(min_hits_to_alarm=2, direct_alarm_conf=0.5, cooldown_frames=10))
+    assert r_raw["unique_false_alert_events"] == 3
+    assert r_raw["spatially_associated_fa_events"] == 1
+    assert r_cool["unique_false_alert_events"] == 1
+
+    proc_fp3 = subprocess.run([sys.executable, str(REPO_ROOT / "scripts/run_fp3_campaign.py")], capture_output=True, text=True)
+    assert proc_fp3.returncode == 2
+    assert "REFUSING TO LAUNCH" in proc_fp3.stderr

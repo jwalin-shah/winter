@@ -222,3 +222,100 @@ class SmallStandardHeatmapDetector(nn.Module):
     def forward(self, x: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
         feat = self.encode_features(x)
         return self.hm_head(feat), F.softplus(self.box_head(feat))
+
+
+class ShallowStride2HeatmapDetector(nn.Module):
+    """Ultra-shallow, low-op-count Standard Conv detector with Stride-2 (H/2, W/2) output head.
+
+    Preserves maximum native-resolution spatial detail for tiny (<16px) wilderness thermal targets
+    while keeping Conv+BN operator count tiny for NHWC BF16 / CPU ONNX efficiency.
+    """
+
+    out_stride: int = 2
+
+    def __init__(self, in_ch: int = 1, base_ch: int = 24):
+        super().__init__()
+        self.stem = nn.Sequential(
+            nn.Conv2d(in_ch, base_ch, 3, stride=2, padding=1, bias=False),  # H/2, W/2
+            nn.BatchNorm2d(base_ch), nn.SiLU(inplace=True),
+            nn.Conv2d(base_ch, base_ch, 3, stride=1, padding=1, bias=False),
+            nn.BatchNorm2d(base_ch), nn.SiLU(inplace=True),
+        )
+        self.ctx = nn.Sequential(
+            nn.Conv2d(base_ch, base_ch * 2, 3, stride=2, padding=1, bias=False),  # H/4
+            nn.BatchNorm2d(base_ch * 2), nn.SiLU(inplace=True),
+            nn.Conv2d(base_ch * 2, base_ch * 2, 3, stride=1, padding=1, bias=False),
+            nn.BatchNorm2d(base_ch * 2), nn.SiLU(inplace=True),
+        )
+        self.lat = nn.Conv2d(base_ch * 2, base_ch, 1)
+        self.fuse = nn.Sequential(
+            nn.Conv2d(base_ch * 2, base_ch, 3, padding=1, bias=False),
+            nn.BatchNorm2d(base_ch), nn.SiLU(inplace=True),
+        )
+        self.hm_head = nn.Conv2d(base_ch, 1, 1)
+        self.box_head = nn.Conv2d(base_ch, 4, 1)
+
+    def encode_features(self, x: torch.Tensor) -> torch.Tensor:
+        p1 = self.stem(x)
+        p2 = self.ctx(p1)
+        u2 = F.interpolate(self.lat(p2), size=p1.shape[-2:], mode="bilinear", align_corners=False)
+        return self.fuse(torch.cat([p1, u2], dim=1))
+
+    def forward(self, x: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
+        feat = self.encode_features(x)
+        return self.hm_head(feat), F.softplus(self.box_head(feat))
+
+
+class ShallowStride4HeatmapDetector(nn.Module):
+    """Low-op-count Standard Conv stride-4 detector without SpaceToDepth (direct 3x3 s=2 + s=2)."""
+
+    out_stride: int = 4
+
+    def __init__(self, in_ch: int = 1, base_ch: int = 32):
+        super().__init__()
+        self.stem = nn.Sequential(
+            nn.Conv2d(in_ch, base_ch, 3, stride=2, padding=1, bias=False),  # H/2
+            nn.BatchNorm2d(base_ch), nn.SiLU(inplace=True),
+            nn.Conv2d(base_ch, base_ch, 3, stride=2, padding=1, bias=False),  # H/4
+            nn.BatchNorm2d(base_ch), nn.SiLU(inplace=True),
+        )
+        self.ctx = nn.Sequential(
+            nn.Conv2d(base_ch, base_ch * 2, 3, stride=2, padding=1, bias=False),  # H/8
+            nn.BatchNorm2d(base_ch * 2), nn.SiLU(inplace=True),
+            nn.Conv2d(base_ch * 2, base_ch * 2, 3, stride=1, padding=1, bias=False),
+            nn.BatchNorm2d(base_ch * 2), nn.SiLU(inplace=True),
+        )
+        self.lat = nn.Conv2d(base_ch * 2, base_ch, 1)
+        self.fuse = nn.Sequential(
+            nn.Conv2d(base_ch * 2, base_ch, 3, padding=1, bias=False),
+            nn.BatchNorm2d(base_ch), nn.SiLU(inplace=True),
+        )
+        self.hm_head = nn.Conv2d(base_ch, 1, 1)
+        self.box_head = nn.Conv2d(base_ch, 4, 1)
+
+    def encode_features(self, x: torch.Tensor) -> torch.Tensor:
+        p2 = self.stem(x)
+        p3 = self.ctx(p2)
+        u3 = F.interpolate(self.lat(p3), size=p2.shape[-2:], mode="bilinear", align_corners=False)
+        return self.fuse(torch.cat([p2, u3], dim=1))
+
+    def forward(self, x: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
+        feat = self.encode_features(x)
+        return self.hm_head(feat), F.softplus(self.box_head(feat))
+
+
+class ContrastiveProjectionHead(nn.Module):
+    """Lightweight global-pooled MLP projection head for NT-Xent contrastive + masked latent SSL."""
+
+    def __init__(self, in_ch: int, proj_dim: int = 128):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.AdaptiveAvgPool2d(1),
+            nn.Flatten(),
+            nn.Linear(in_ch, in_ch),
+            nn.SiLU(inplace=True),
+            nn.Linear(in_ch, proj_dim),
+        )
+
+    def forward(self, feat: torch.Tensor) -> torch.Tensor:
+        return F.normalize(self.net(feat), dim=-1)

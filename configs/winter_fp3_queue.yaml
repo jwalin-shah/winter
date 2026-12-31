@@ -1,0 +1,57 @@
+campaign: winter_fp3_consolidated_perception
+version: "3.0"
+parent_campaign: winter_fp2_revised_7stage
+proposed_max_gpu_hours: 6.16
+gpu_hourly_rate_usd: 4.47
+proposed_max_est_usd: 27.55
+overall_watchdog_cap_usd: 429.12
+overall_teardown_deadline_utc: "2027-01-02T18:00:00Z"
+hardware_optimization:
+  bf16: true
+  channels_last_nhwc: true
+  torch_compile: true
+  verify_numerical_parity_vs_fp32: true
+  include_compile_overhead_in_runtime: true
+
+stages:
+  - id: F1_combined_scale_contrast_generalization
+    budget_hours: 1.25
+    hypothesis: "Combining R3's cleanest interventions (3ch contrast + multi-scale aug) breaks BIRDSAI beyond 4.56% without introducing multi-source animal FPs; adding multi-source+contrast tests whether contrast suppresses Arm 3's 45 animal FPs."
+    control: "Matched YOLO11s-P2-1280 COCO-init R3 isolated arms (scale-only 3.09%, contrast-only 4.56%, multi-source 3.24% / 45 animal FP)"
+    metrics: [val_mAP50, val_R_at_0.10, birdsai_diag_human_recall, birdsai_diag_animal_fp, birdsai_diag_bg_fp]
+
+  - id: F2_native_res_dense_arch_search
+    budget_hours: 1.00
+    hypothesis: "Low-op-count shallow standard-conv stride-2/stride-4 detectors trained with BF16+NHWC+torch.compile outperform Ghost on tiny <16px targets and end-to-end latency."
+    control: "R2 SmallStdHeatmap-w32 (0.1578 mAP50, 0.1148 R<16, 1.26ms) and TrueHaeGhost-512x640 (0.1951 mAP50, 2.42ms)"
+    metrics: [val_mAP50, val_R_at_0.10, val_recall_lt_16, val_NegFP, gpu_p50_ms, compile_overhead_s, fp32_max_abs_diff]
+
+  - id: F3_dual_teacher_distillation
+    budget_hours: 1.00
+    hypothesis: "Distilling YOLO11s-P2-1280 soft heatmaps into the F2 dense winner AND DINOv2-base into sub-millisecond verifiers (Depthwise-15K, Std-32K, ResNet-136K) closes the gap to heavy models."
+    control: "Matched scratch F2 winner and R4 scratch verifiers"
+    metrics: [val_mAP50, val_recall_lt_16, verifier_roc_auc, verifier_pr_auc, verifier_r_at_5pct_fpr]
+
+  - id: F4_four_complete_perception_systems
+    budget_hours: 0.75
+    hypothesis: "An adaptive temporal hybrid (lightweight detector + spatial tracking + cooldown/EMA + selective DINOv2 escalation) achieves YOLO-grade episode recall with lower latency and lower spatially associated false alerts."
+    control: "System 1 (Conventional YOLO11s-P2-1280) vs System 2 (Optimized Math Cascade) vs System 3 (Fully Learned Lightweight Cascade) vs System 4 (Adaptive Temporal Hybrid)"
+    metrics: [episode_recall, median_ttfd_frames, false_alarm_frames, unique_false_alert_events, spatially_associated_fa_events, e2e_p50_ms, escalation_rate]
+
+  - id: F5_masked_contrastive_ssl_vs_scratch
+    budget_hours: 0.75
+    hypothesis: "NT-Xent contrastive + masked latent prediction avoids pixel-MSE's identity shortcut (R5: -7.0pp) and improves downstream native-res dense detection over matched scratch."
+    control: "Matched scratch F2 winner with identical 20-epoch supervised schedule"
+    metrics: [ssl_contrastive_loss_end, val_mAP50, val_R_at_0.10, val_recall_lt_16, val_NegFP]
+
+  - id: F6_paired_rgbt_late_fusion
+    budget_hours: 0.65
+    hypothesis: "Paired flight-disjoint RGB + Thermal late fusion improves human verification and detection over either modality alone on matched synchronized WiSARD frames."
+    control: "Thermal-only and RGB-only models trained on identical paired flight-disjoint frames"
+    metrics: [thermal_only_auc, rgb_only_auc, rgbt_late_fusion_auc, rgbt_r_at_5pct_fpr, paired_train_count, paired_val_count]
+
+  - id: F7_independent_eval_and_replication
+    budget_hours: 0.76
+    hypothesis: "Top F2/F3/F4 gains replicate across 3 seeds and hold on provenance-verified independent splits without tuning on held-out test sets."
+    control: "Provenance guard assert_eval_eligible() + 3-seed mean/std + BIRDSAI strictly diagnostic"
+    metrics: [seed_mean_std, provenance_guard_verified, per_flight_uncertainty]

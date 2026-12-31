@@ -1,0 +1,145 @@
+{
+  "started_utc": "2026-12-31T05:35:51Z",
+  "status": "completed",
+  "dog_optimization_bench": {
+    "baseline_full": {
+      "n_frames": 300,
+      "p50_ms": 14.75,
+      "p95_ms": 16.41,
+      "center_hit_recall_at_20": 0.9986
+    },
+    "full_res_box_approx": {
+      "n_frames": 300,
+      "p50_ms": 5.52,
+      "p95_ms": 6.15,
+      "center_hit_recall_at_20": 0.9959
+    },
+    "half_res_dog": {
+      "n_frames": 300,
+      "p50_ms": 1.98,
+      "p95_ms": 2.26,
+      "center_hit_recall_at_20": 0.9986
+    },
+    "half_res_box_approx": {
+      "n_frames": 300,
+      "p50_ms": 0.75,
+      "p95_ms": 0.87,
+      "center_hit_recall_at_20": 0.9986
+    }
+  },
+  "fhl0565_fragmentation_study": {
+    "flight": "210924_FHL_Enterprise_IR_0565",
+    "n_frames": 982,
+    "hysteresis_sweep": {
+      "baseline_hits2_no_cooldown": {
+        "total_frames": 982,
+        "processed_frames": 982,
+        "negative_frames_processed": 270,
+        "frame_stride": 1,
+        "time_source": "simulated_nominal_fps_no_exif",
+        "simulated_mission_minutes_at_nominal_fps": 1.637,
+        "episode_unit": "contiguous_human_positive_frame_spans_not_unique_people",
+        "episodes_total": 17,
+        "episodes_detected": 14,
+        "episode_recall": 0.8235,
+        "median_ttfd_frames": 1.0,
+        "false_alarm_frames": 270,
+        "unique_false_alert_events": 17,
+        "spatially_associated_fa_events": 331,
+        "fa_per_1k_frames": 274.95,
+        "unique_fa_events_per_simulated_minute": 10.39,
+        "spatially_associated_fa_per_simulated_minute": 202.24,
+        "fa_per_simulated_minute_at_nominal_fps": 164.97,
+        "verification_escalations": 0,
+        "escalation_rate_per_frame": 0.0
+      },
+      "hits2_cooldown15": {
+        "total_frames": 982,
+        "processed_frames": 982,
+        "negative_frames_processed": 270,
+        "frame_stride": 1,
+        "time_source": "simulated_nominal_fps_no_exif",
+        "simulated_mission_minutes_at_nominal_fps": 1.637,
+        "episode_unit": "contiguous_human_positive_frame_spans_not_unique_people",
+        "episodes_total": 17,
+        "episodes_detected": 14,
+        "episode_recall": 0.8235,
+        "median_ttfd_frames": 1.0,
+        "false_alarm_frames": 270,
+        "unique_false_alert_events": 14,
+        "spatially_associated_fa_events": 331,
+        "fa_per_1k_frames": 274.95,
+        "unique_fa_events_per_simulated_minute": 8.55,
+        "spatially_associated_fa_per_simulated_minute": 202.24,
+        "fa_per_simulated_minute_at_nominal_fps": 164.97,
+        "verification_escalations": 0,
+        "escalation_rate_per_frame": 0.0
+      },
+      "hits3_cooldown20_ema05": {
+        "total_frames": 982,
+        "processed_frames": 982,
+        "negative_frames_processed": 270,
+        "frame_stride": 1,
+        "time_source": "simulated_nominal_fps_no_exif",
+        "simulated_mission_minutes_at_nominal_fps": 1.637,
+        "episode_unit": "contiguous_human_positive_frame_spans_not_unique_people",
+        "episodes_total": 17,
+        "episodes_detected": 14,
+        "episode_recall": 0.8235,
+        "median_ttfd_frames": 1.0,
+        "false_alarm_frames": 270,
+        "unique_false_alert_events": 13,
+        "spatially_associated_fa_events": 269,
+        "fa_per_1k_frames": 274.95,
+        "unique_fa_events_per_simulated_minute": 7.94,
+        "spatially_associated_fa_per_simulated_minute": 164.36,
+        "fa_per_simulated_minute_at_nominal_fps": 164.97,
+        "verification_escalations": 0,
+        "escalation_rate_per_frame": 0.0
+      },
+      "hits4_cooldown30_ema03": {
+        "total_frames": 982,
+        "processed_frames": 982,
+        "negative_frames_processed": 270,
+        "frame_stride": 1,
+        "time_source": "simulated_nominal_fps_no_exif",
+        "simulated_mission_minutes_at_nominal_fps": 1.637,
+        "episode_unit": "contiguous_human_positive_frame_spans_not_unique_people",
+        "episodes_total": 17,
+        "episodes_detected": 14,
+        "episode_recall": 0.8235,
+        "median_ttfd_frames": 2.0,
+        "false_alarm_frames": 270,
+        "unique_false_alert_events": 12,
+        "spatially_associated_fa_events": 249,
+        "fa_per_1k_frames": 274.95,
+        "unique_fa_events_per_simulated_minute": 7.33,
+        "spatially_associated_fa_per_simulated_minute": 152.14,
+        "fa_per_simulated_minute_at_nominal_fps": 164.97,
+        "verification_escalations": 0,
+        "escalation_rate_per_frame": 0.0
+      }
+    }
+  },
+  "onnx_new_dense_archs_cpu_t8": {
+    "shallow_stride4_w24_512x640": {
+      "params": 48509,
+      "onnx_kb": 30.4,
+      "cpu_t8_p50_ms": 3.67,
+      "cpu_t8_p95_ms": 3.93
+    },
+    "shallow_stride4_w48_512x640": {
+      "params": 192629,
+      "onnx_kb": 30.6,
+      "cpu_t8_p50_ms": 4.49,
+      "cpu_t8_p95_ms": 4.59
+    },
+    "shallow_stride2_w24_512x640": {
+      "params": 48509,
+      "onnx_kb": 30.4,
+      "cpu_t8_p50_ms": 7.69,
+      "cpu_t8_p95_ms": 8.06
+    }
+  },
+  "elapsed_minutes": 0.34
+}
