@@ -1,0 +1,89 @@
+campaign: winter_fp4_unified_teacher_and_perception
+version: "4.1-consolidated"
+replaces_separate_queues:
+  - configs/winter_fp4_queue.yaml
+  - configs/wisard_foundation_teacher_campaign.yaml
+deduplication_savings_gpu_hours: 5.25
+total_consolidated_gpu_hours: 7.00
+gpu_hourly_rate_usd: 4.47
+total_consolidated_est_usd: 31.29
+overall_watchdog_cap_usd: 429.12
+overall_teardown_deadline_utc: "2027-01-02T18:00:00Z"
+status: "PREPARED_AWAITING_FP3_COMPLETION_AND_AUTHORIZATION"
+
+evaluation_protocols:
+  controlled_dev: "WiSARD P2 (flight-disjoint p2_train 26 flights / p2_val 3 flights + 3-fold dev CV; frozen p2_test 3,677 frames untouched during development)"
+  stronger_generalization: "WiSARD P3 (held-out location & date: train 20,665 / val Karen 2,711 / test MtErie 708 — 0 flight, 0 location, 0 date overlap)"
+  external_transfer_only: ["ForestPersonsIR", "HIT-UAV", "BIRDSAI (diagnostic, compared at matched human recall)"]
+  historical_test_exposure_policy: "p2_test scored read-only in Wave 4B/5 (24 ckpts), never tuned; p3_test (MtErie) protected by assert_eval_eligible() against P2 models."
+
+storage_estimate_gb:
+  nvme_free_tb: 4.3
+  hf_teacher_weights_cache: 130.0
+  wisard_enriched_v1_jsonl_masks_hn: 7.0
+  fp16_dense_teacher_memmaps: 28.0
+  checkpoints_and_predictions: 8.0
+  total_gb: 173.0
+
+measured_and_projected_teacher_throughput:
+  measured_on_h200:
+    yolo11s_p2_1280: "7.87 ms/frame"
+    dinov2_base_crop: "2.2 ms/crop (batched)"
+    qwen25_vl_3b_crop: "63.1 ms/crop"
+    small_std_heatmap_512x640_bf16_nhwc_compile: "8,572.6 samples/s train (3.55x over FP32)"
+  projected_to_verify_in_U1:
+    dinov2_large_giant_bf16: "3.5-8.0 ms/crop"
+    siglip2_so400m_bf16: "4.0 ms/crop"
+    grounding_dino_owlv2_bf16: "18-40 ms/frame (native) / 70-150 ms (2x2 tiled)"
+    sam21_hiera_large_bf16: "25-45 ms/frame"
+    molmo2_8b_qwen3_vl_8b_bf16: "90-140 ms/crop (selective uncertain tracks only)"
+
+dag_stages:
+  - id: U0_gpu_engine_profile_and_parity
+    depends_on: []
+    est_gpu_hours: 0.25
+    est_usd: 1.12
+    answers: [engine_verification]
+    scope: "Profile winter/training/fast_gpu_engine.py (VRAMDatasetCache 6.7 GiB uint8 + BF16 + NHWC + torch.compile + ParallelGPUExperimentRunner 2-4 concurrent streams) vs FP3.0 baseline; verify numerical parity & actual wall-clock speedup."
+
+  - id: U1_unified_foundation_teacher_screening
+    depends_on: [U0_gpu_engine_profile_and_parity]
+    est_gpu_hours: 0.75
+    est_usd: 3.35
+    answers: [Q4, Q9]
+    scope: "Single unified screening of all open teachers (DINOv2-L/G, SigLIP2-SO400M/L, Grounding DINO Base, OWLv2 Large, SAM 2.1 Large, RT-DETR-v2 R101 FP32, D-FINE-X, Molmo2-8B, Qwen3-VL-8B, HAE-S/N; reusing cached DINOv2-B & YOLO11s-P2) under matched full-image, 2x2 tiled, GT-crop, and actual candidate-crop protocols on 300 stratified p2_val frames + 2,000 shared_cand_bench_v1 crops. Plugs in DINOv3 & SAM 3/3.1 automatically if HF_TOKEN is provided."
+
+  - id: U2_domain_supervised_teacher_ceilings_p2_and_p3
+    depends_on: [U0_gpu_engine_profile_and_parity]
+    est_gpu_hours: 1.25
+    est_usd: 5.59
+    answers: [Q2, Q4]
+    scope: "Train strong domain-supervised detector teachers (YOLO11l-P2-1280 with F1 winning scale=0.75+hsv_v=0.6 & FP32 RT-DETR-v2 R101) on P2 (flight-disjoint dev) and P3 (held-out location/date Karen val -> MtErie test, provenance-guarded)."
+
+  - id: U3_wisard_enriched_v1_single_pass_cache
+    depends_on: [U1_unified_foundation_teacher_screening, U2_domain_supervised_teacher_ceilings_p2_and_p3]
+    est_gpu_hours: 1.50
+    est_usd: 6.71
+    answers: [Q4, Q9]
+    scope: "Single-pass generation of WiSARD-Enriched v1.0 (winter/data/wisard_enriched_schema.py) over p2_train (16,505 IR + 13,253 RGB) & dev splits using only top-screened U1/U2 teachers: immutable original_gt_ref, refined boxes, missing-human proposals, SAM 2.1 RLE masks, hard negatives, FP16 dense embeddings/logits, exact 1,620/2,180 RGB-T pairs, teacher disagreement & provenance. Frozen p2_test untouched."
+
+  - id: U4_real_candidate_verification_and_supervision_ablation
+    depends_on: [U3_wisard_enriched_v1_single_pass_cache]
+    est_gpu_hours: 1.25
+    est_usd: 5.59
+    answers: [Q1, Q2, Q3, Q4, Q5]
+    scope: "Directly attack the -15.60pp oracle bottleneck: (a) isolate localization jitter, background clutter, and hard-negative shift separately; (b) controlled ablation on identical thermal-only students (5K-150K params) comparing Original GT vs Enriched Boxes vs Verified Proposals vs SAM Masks vs Multi-Teacher Logits vs Dense Features vs Privileged RGB teacher features (exact 1,620/2,180 pairs). Prioritize R@1%FPR and R@0.5%FPR."
+
+  - id: U5_data_scaling_thermal_ssl_and_temporal_substitution
+    depends_on: [U3_wisard_enriched_v1_single_pass_cache]
+    est_gpu_hours: 1.00
+    est_usd: 4.47
+    answers: [Q6, Q7, Q8]
+    scope: "Using U0 VRAM-resident parallel runner: (a) data quantity x flight-diversity x quality factorial; (b) non-MSE thermal SSL vs matched scratch on 3-fold P2 dev CV & P3 held-out locations; (c) matched-FLOPs multi-frame (1/3/5/10 fr) tiny-CNN vs single-frame large detector."
+
+  - id: U6_integrated_human_discovery_pipeline_and_archive
+    depends_on: [U4_real_candidate_verification_and_supervision_ablation, U5_data_scaling_thermal_ssl_and_temporal_substitution]
+    est_gpu_hours: 1.00
+    est_usd: 4.47
+    answers: [Q9, Q10]
+    scope: "Integrate C9 routed/dense proposals + U4 multi-teacher/privileged-RGB verifier + C13 ego-motion Kalman+GRU tracker + selective Qwen3-VL/Molmo2 escalation. Evaluate false alerts at MATCHED episode recall on P2 & P3, compare BIRDSAI animal/bg FPs at MATCHED human recall, and export/archive all reusable teacher evidence & model artifacts before GPU teardown."
