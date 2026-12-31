@@ -129,6 +129,7 @@ def run():
                        "size_px": round(float(np.median([max(r["boxes"][j][2] - r["boxes"][j][0], r["boxes"][j][3] - r["boxes"][j][1]) for r, j in items])), 1),
                        "on_empty_frames": sum(r["status"] == "empty" for r, _ in items),
                        "rgb_paired_frames": paired, "rgb_label_support_frames": sum(sup),
+                       "paths": [r["path"] for r, _ in items],
                        "examples": [{"path": r["path"], "box": [round(v, 1) for v in r["boxes"][j]], "conf": round(r["conf"][j], 3)}
                                     for r, j in [items[int(i)] for i in np.linspace(0, len(items) - 1, min(5, len(items)))]]}
                 all_tracks.append(rec)

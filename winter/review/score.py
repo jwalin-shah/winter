@@ -27,12 +27,7 @@ from pathlib import Path
 import numpy as np
 
 from winter.clean import baseline as BL
-from winter.clean import build as B
-
-DECISIONS = Path(__file__).with_name("decisions.json")
-if os.environ.get("USE_DECISIONS", "1") == "1" and DECISIONS.exists():
-    # Review decisions turn more released "empty" frames into unlabelled ones; the original files stay untouched.
-    B.FALSE_EMPTY.update({f: v["from_frame"] for f, v in json.load(open(DECISIONS))["false_empty"].items()})
+from winter.review import folds  # noqa: F401  applies decisions.json and, with ROTATE_VAL=1, rotated validation sites
 
 OUT = Path(os.environ.get("REVIEW_OUT", "/mnt/scratch/winter_review_v1"))
 MIN_EMPTY, MIN_TRACKS, RECALL, BOOT = 100, 20, .5, 500

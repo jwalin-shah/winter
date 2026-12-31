@@ -1,0 +1,107 @@
+"""Round 1: retrain the six leave-one-site-out folds with corrected labels.
+
+  VARIANT=a BASELINE_OUT=/mnt/scratch/winter_round1a ROTATE_VAL=1 python -m winter.review.round1 prep|train|score SITE
+
+a: same detector and settings as Round 0, plus review decisions (Baker Enterprise IR_2 is unlabelled, not empty)
+   and a rotating validation site. Measures what the label fix and fairer validation alone are worth.
+b: a, plus three changes aimed at false alarms:
+   * frames inside persistent unlabelled detections (suspect tracks of 3+ frames, possibly people nobody labelled)
+     are left out of training and validation, never taught as "nobody here". Test frames are never changed;
+   * flickering unlabelled detections (suspect tracks under 3 frames, found by the model that never saw that site)
+     mark hard empty frames, added to training on top of the usual empty sample;
+   * hot/cold inversion of a third of training images (people can be darker than sun-warmed rock), and a wider
+     brightness range.
+"""
+from __future__ import annotations
+
+import json
+import os
+import random
+import sys
+import time
+from pathlib import Path
+
+import cv2
+
+from winter.review import folds  # noqa: F401  applies decisions.json and the rotated validation sites
+from winter.clean import baseline as BL
+
+VARIANT = os.environ.get("VARIANT", "a")
+REVIEW = Path(os.environ.get("REVIEW_OUT", "/mnt/scratch/winter_review_v1"))
+INVERT_SHARE, HSV_V = 1 / 3, .6
+
+
+def suspects():
+    return [json.loads(l) for l in open(REVIEW / "suspects.jsonl")]
+
+
+if VARIANT == "b":
+    S = suspects()
+    UNSURE = {p for t in S if t["frames"] >= 3 for p in t["paths"]}
+    HARD = {p for t in S if t["frames"] < 3 for p in t["paths"]} - UNSURE
+    _fold = BL.fold
+
+    def fold_b(site):
+        parts = _fold(site)
+        for k in ("train", "val"):
+            parts[k] = [r for r in parts[k] if not (r["status"] == "empty" and r["path"] in UNSURE)]
+        return parts
+
+    BL.fold = fold_b
+    _choose = BL.choose
+
+    def choose_b(rows, track_of, skip=()):
+        person, empty = _choose(rows, track_of, skip)
+        have = set(empty)
+        hard = sorted(r["path"] for r in rows if r["status"] == "empty" and r["path"] in HARD and r["path"] not in have)
+        return person, sorted(empty + hard[: len(person) // 2])
+
+    BL.choose = choose_b
+
+
+def invert(site, seed=0):
+    """Add inverted copies of a share of the training images, with the same labels."""
+    data = BL.RUNS / site / "data"
+    names = (data / "train.txt").read_text().split()
+    rng = random.Random(seed)
+    extra = []
+    for n in rng.sample(names, int(len(names) * INVERT_SHARE)):
+        src = Path(n)
+        rel = src.relative_to(data / "images")
+        dst = data / "images" / "INV" / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        cv2.imwrite(str(dst), 255 - cv2.imread(str(src)))
+        lab = (data / "labels" / rel).with_suffix(".txt")
+        out = (data / "labels" / "INV" / rel).with_suffix(".txt")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(lab.read_text())
+        extra.append(str(dst))
+    (data / "train.txt").write_text("\n".join(names + extra) + "\n")
+    return len(extra)
+
+
+def prep(site):
+    info = BL.prep(site)
+    if VARIANT == "b":
+        info["inverted_copies"] = invert(site)
+        info["hard_empty_available"] = len(HARD)
+    info["variant"], info["val_site"] = VARIANT, folds.VAL[site] if os.environ.get("ROTATE_VAL") == "1" else "released split"
+    (BL.RUNS / site / "prep.json").write_text(json.dumps(info, indent=1))
+    return info
+
+
+def train(site, epochs=60):
+    from ultralytics import YOLO
+    t = time.time()
+    YOLO(BL.MODEL).train(data=str(BL.RUNS / site / "data.yaml"), epochs=epochs, patience=15, imgsz=BL.SIZE, batch=32,
+                         workers=int(os.environ.get("LOADERS", 16)), cache="ram", device=0, seed=0, hsv_h=0, hsv_s=0,
+                         hsv_v=HSV_V if VARIANT == "b" else .4, project=str(BL.RUNS / site), name="train", exist_ok=True, plots=False)
+    n = sum(1 for _ in open(BL.RUNS / site / "train" / "results.csv")) - 1
+    r = {"minutes": round((time.time() - t) / 60, 1), "epochs_run": n, "variant": VARIANT}
+    (BL.RUNS / site / "train.json").write_text(json.dumps(r))
+    return r
+
+
+if __name__ == "__main__":
+    step, site = sys.argv[1], sys.argv[2]
+    print(json.dumps({"prep": prep, "train": train, "score": BL.score}[step](site)))
