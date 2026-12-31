@@ -1,0 +1,606 @@
+{
+  "generated_utc": "2026-12-31T07:13:16Z",
+  "dataset_and_leakage_audit": {
+    "raw_extracted_inventory": {
+      "total_image_files_on_disk": 51035,
+      "total_annotation_txt_files": 44664,
+      "canonical_records_loaded": 56130,
+      "unindexed_images_excluded": -5095,
+      "modalities": {
+        "rgb": 26252,
+        "thermal": 29878
+      },
+      "unique_flights": 80,
+      "locations": {
+        "Baker": 7479,
+        "Carnation": 7502,
+        "Karen": 4937,
+        "SkookumCreek": 2803,
+        "Bellingham": 757,
+        "Everson": 1473,
+        "SuddenValley": 1105,
+        "Mission": 363,
+        "Airfield": 8494,
+        "MtErie": 1416,
+        "Hannegan": 2274,
+        "FHL": 17527
+      }
+    },
+    "manifests_and_leakage": {
+      "wisard_p2_flight_grouped_v2.json": {
+        "splits": {
+          "train": {
+            "frames": 16505,
+            "missing_from_raw": 0,
+            "flights": 26,
+            "locations": [
+              "Airfield",
+              "Baker",
+              "Carnation",
+              "FHL",
+              "Karen",
+              "MtErie"
+            ],
+            "dates": 7,
+            "human_boxes": 15895,
+            "negative_frames": 8399,
+            "modalities": {
+              "thermal": 16505
+            }
+          },
+          "val": {
+            "frames": 3902,
+            "missing_from_raw": 0,
+            "flights": 3,
+            "locations": [
+              "Baker",
+              "Carnation",
+              "FHL"
+            ],
+            "dates": 3,
+            "human_boxes": 8141,
+            "negative_frames": 502,
+            "modalities": {
+              "thermal": 3902
+            }
+          },
+          "test": {
+            "frames": 3677,
+            "missing_from_raw": 0,
+            "flights": 6,
+            "locations": [
+              "FHL",
+              "Karen"
+            ],
+            "dates": 2,
+            "human_boxes": 3508,
+            "negative_frames": 1385,
+            "modalities": {
+              "thermal": 3677
+            }
+          }
+        },
+        "cross_split_leakage": {
+          "train_val_flight_overlap": 0,
+          "train_test_flight_overlap": 0,
+          "val_test_flight_overlap": 0,
+          "train_val_location_overlap": [
+            "Baker",
+            "Carnation",
+            "FHL"
+          ],
+          "train_test_location_overlap": [
+            "FHL",
+            "Karen"
+          ],
+          "train_val_date_overlap": [
+            "210924",
+            "220109"
+          ],
+          "train_test_date_overlap": [
+            "200929",
+            "210924"
+          ]
+        }
+      },
+      "wisard_p3_held_out_loc_v2.json": {
+        "splits": {
+          "train": {
+            "frames": 20665,
+            "missing_from_raw": 0,
+            "flights": 26,
+            "locations": [
+              "Airfield",
+              "Baker",
+              "Carnation",
+              "FHL"
+            ],
+            "dates": 6,
+            "human_boxes": 21872,
+            "negative_frames": 10099,
+            "modalities": {
+              "thermal": 20665
+            }
+          },
+          "val": {
+            "frames": 2711,
+            "missing_from_raw": 0,
+            "flights": 6,
+            "locations": [
+              "Karen"
+            ],
+            "dates": 1,
+            "human_boxes": 3848,
+            "negative_frames": 184,
+            "modalities": {
+              "thermal": 2711
+            }
+          },
+          "test": {
+            "frames": 708,
+            "missing_from_raw": 0,
+            "flights": 3,
+            "locations": [
+              "MtErie"
+            ],
+            "dates": 1,
+            "human_boxes": 1824,
+            "negative_frames": 3,
+            "modalities": {
+              "thermal": 708
+            }
+          }
+        },
+        "cross_split_leakage": {
+          "train_val_flight_overlap": 0,
+          "train_test_flight_overlap": 0,
+          "val_test_flight_overlap": 0,
+          "train_val_location_overlap": [],
+          "train_test_location_overlap": [],
+          "train_val_date_overlap": [],
+          "train_test_date_overlap": []
+        }
+      },
+      "wisard_rgb_flight_grouped_v2.json": {
+        "splits": {
+          "train": {
+            "frames": 13253,
+            "missing_from_raw": 0,
+            "flights": 27,
+            "locations": [
+              "Airfield",
+              "Baker",
+              "Bellingham",
+              "Carnation",
+              "Everson",
+              "Hannegan",
+              "Karen",
+              "Mission",
+              "MtErie",
+              "SkookumCreek",
+              "SuddenValley"
+            ],
+            "dates": 10,
+            "human_boxes": 25174,
+            "negative_frames": 3004,
+            "modalities": {
+              "rgb": 13253
+            }
+          },
+          "val": {
+            "frames": 4234,
+            "missing_from_raw": 0,
+            "flights": 3,
+            "locations": [
+              "Baker",
+              "Carnation"
+            ],
+            "dates": 2,
+            "human_boxes": 13201,
+            "negative_frames": 194,
+            "modalities": {
+              "rgb": 4234
+            }
+          },
+          "test": {
+            "frames": 8765,
+            "missing_from_raw": 0,
+            "flights": 9,
+            "locations": [
+              "FHL"
+            ],
+            "dates": 1,
+            "human_boxes": 7466,
+            "negative_frames": 5671,
+            "modalities": {
+              "rgb": 8765
+            }
+          }
+        },
+        "cross_split_leakage": {
+          "train_val_flight_overlap": 0,
+          "train_test_flight_overlap": 0,
+          "val_test_flight_overlap": 0,
+          "train_val_location_overlap": [
+            "Baker",
+            "Carnation"
+          ],
+          "train_test_location_overlap": [],
+          "train_val_date_overlap": [],
+          "train_test_date_overlap": []
+        }
+      },
+      "wisard_flight_grouped_v1.json": {
+        "splits": {
+          "train": {
+            "frames": 18028,
+            "missing_from_raw": 0,
+            "flights": 31,
+            "locations": [
+              "Airfield",
+              "Baker",
+              "Carnation",
+              "FHL",
+              "Karen",
+              "Mission",
+              "MtErie"
+            ],
+            "dates": 8,
+            "human_boxes": 16984,
+            "negative_frames": 9306,
+            "modalities": {
+              "thermal": 16045,
+              "rgb": 1983
+            }
+          },
+          "val": {
+            "frames": 4074,
+            "missing_from_raw": 0,
+            "flights": 3,
+            "locations": [
+              "Baker",
+              "FHL"
+            ],
+            "dates": 3,
+            "human_boxes": 7421,
+            "negative_frames": 537,
+            "modalities": {
+              "thermal": 4074
+            }
+          },
+          "test": {
+            "frames": 3965,
+            "missing_from_raw": 0,
+            "flights": 6,
+            "locations": [
+              "Carnation",
+              "FHL",
+              "Karen"
+            ],
+            "dates": 3,
+            "human_boxes": 4881,
+            "negative_frames": 1278,
+            "modalities": {
+              "thermal": 3965
+            }
+          }
+        },
+        "cross_split_leakage": {
+          "train_val_flight_overlap": 0,
+          "train_test_flight_overlap": 0,
+          "val_test_flight_overlap": 0,
+          "train_val_location_overlap": [
+            "Baker",
+            "FHL"
+          ],
+          "train_test_location_overlap": [
+            "Carnation",
+            "FHL",
+            "Karen"
+          ],
+          "train_val_date_overlap": [
+            "200704",
+            "210924",
+            "220109"
+          ],
+          "train_test_date_overlap": [
+            "200929",
+            "210924"
+          ]
+        }
+      },
+      "wisard_published_repro_v1.json": {
+        "splits": {
+          "train": {
+            "frames": 9314,
+            "missing_from_raw": 0,
+            "flights": 30,
+            "locations": [
+              "Airfield",
+              "Baker",
+              "Carnation",
+              "FHL",
+              "Karen",
+              "Mission",
+              "MtErie"
+            ],
+            "dates": 8,
+            "human_boxes": 17133,
+            "negative_frames": 0,
+            "modalities": {
+              "thermal": 8166,
+              "rgb": 1148
+            }
+          },
+          "val": {
+            "frames": 2411,
+            "missing_from_raw": 0,
+            "flights": 3,
+            "locations": [
+              "Baker",
+              "Carnation",
+              "Karen"
+            ],
+            "dates": 3,
+            "human_boxes": 5720,
+            "negative_frames": 0,
+            "modalities": {
+              "thermal": 2411
+            }
+          },
+          "test": {
+            "frames": 3221,
+            "missing_from_raw": 0,
+            "flights": 6,
+            "locations": [
+              "FHL",
+              "Karen"
+            ],
+            "dates": 2,
+            "human_boxes": 6433,
+            "negative_frames": 0,
+            "modalities": {
+              "thermal": 3221
+            }
+          }
+        },
+        "cross_split_leakage": {
+          "train_val_flight_overlap": 0,
+          "train_test_flight_overlap": 0,
+          "val_test_flight_overlap": 0,
+          "train_val_location_overlap": [
+            "Baker",
+            "Carnation",
+            "Karen"
+          ],
+          "train_test_location_overlap": [
+            "FHL",
+            "Karen"
+          ],
+          "train_val_date_overlap": [
+            "200910",
+            "200929"
+          ],
+          "train_test_date_overlap": [
+            "200929",
+            "210924"
+          ]
+        }
+      }
+    },
+    "cross_modality_ir_vs_rgb_flight_overlap": {
+      "ir_train_vs_rgb_val_same_flight": [],
+      "ir_train_vs_rgb_test_same_flight": [],
+      "rgb_train_vs_ir_test_same_flight": []
+    },
+    "p2_v2_thermal_duplicate_audit": {
+      "within_split_exact_sha256_duplicates": {
+        "train": 6,
+        "test": 5
+      },
+      "cross_split_exact_sha256_duplicates": 0,
+      "cross_split_exact_64bit_dhash_near_dups": 0,
+      "train_vs_test_exact_64bit_dhash_near_dups": 0
+    }
+  },
+  "oracle_bottleneck_analysis": {
+    "oracle_perfect_verifier_given_real_candidates": {
+      "half_res_box_k20": {
+        "overall_episode_recall_ceiling": "21/23 (0.9130)",
+        "overall_box_recall_ceiling": 0.7868,
+        "per_flight": {
+          "210529_Carnation_Enterprise_IR_0024": {
+            "episodes_detected": "2/3",
+            "oracle_episode_recall_ceiling": 0.6667,
+            "oracle_median_ttfd_frames": 296.0,
+            "box_recall_ceiling": 0.1377,
+            "false_alarms_with_oracle_verifier": 0
+          },
+          "210924_FHL_Enterprise_IR_0565": {
+            "episodes_detected": "16/17",
+            "oracle_episode_recall_ceiling": 0.9412,
+            "oracle_median_ttfd_frames": 0.0,
+            "box_recall_ceiling": 0.8816,
+            "false_alarms_with_oracle_verifier": 0
+          },
+          "220109_Baker_Enterprise_IR_1": {
+            "episodes_detected": "3/3",
+            "oracle_episode_recall_ceiling": 1.0,
+            "oracle_median_ttfd_frames": 0.0,
+            "box_recall_ceiling": 0.9772,
+            "false_alarms_with_oracle_verifier": 0
+          }
+        }
+      },
+      "c9_union_box_plus_localz_k40": {
+        "overall_episode_recall_ceiling": "22/23 (0.9565)",
+        "overall_box_recall_ceiling": 0.8261,
+        "per_flight": {
+          "210529_Carnation_Enterprise_IR_0024": {
+            "episodes_detected": "3/3",
+            "oracle_episode_recall_ceiling": 1.0,
+            "oracle_median_ttfd_frames": 23.0,
+            "box_recall_ceiling": 0.2952,
+            "false_alarms_with_oracle_verifier": 0
+          },
+          "210924_FHL_Enterprise_IR_0565": {
+            "episodes_detected": "16/17",
+            "oracle_episode_recall_ceiling": 0.9412,
+            "oracle_median_ttfd_frames": 0.0,
+            "box_recall_ceiling": 0.9211,
+            "false_alarms_with_oracle_verifier": 0
+          },
+          "220109_Baker_Enterprise_IR_1": {
+            "episodes_detected": "3/3",
+            "oracle_episode_recall_ceiling": 1.0,
+            "oracle_median_ttfd_frames": 0.0,
+            "box_recall_ceiling": 0.978,
+            "false_alarms_with_oracle_verifier": 0
+          }
+        }
+      }
+    },
+    "oracle_gt_centered_vs_actual_dog_crops_rf": {
+      "oracle_gt_centered_crops_auc": 0.9691,
+      "actual_dog_candidate_crops_auc": 0.8131,
+      "localization_and_hard_negative_gap_pp": 15.6
+    }
+  },
+  "scratch_checkpoint_inventory": {
+    "winter_audit_out": {
+      "pt_checkpoints": 0,
+      "onnx_models": 0,
+      "top_level_reports": []
+    },
+    "winter_e00_fpir_out": {
+      "pt_checkpoints": 12,
+      "onnx_models": 0,
+      "top_level_reports": [
+        "final_winter_e00_fpir_report.json",
+        "forestpersons_ir_flight_grouped_v1.json",
+        "winter_e00_fpir_state.json"
+      ]
+    },
+    "winter_first_principles_out": {
+      "pt_checkpoints": 6,
+      "onnx_models": 0,
+      "top_level_reports": [
+        "first_principles_report.json",
+        "fp_cpu_lane_report.json",
+        "fp_smoke_report.json"
+      ]
+    },
+    "winter_fp2_out": {
+      "pt_checkpoints": 0,
+      "onnx_models": 0,
+      "top_level_reports": [
+        "fp2_smoke_report.json"
+      ]
+    },
+    "winter_fp2_revised_out": {
+      "pt_checkpoints": 18,
+      "onnx_models": 11,
+      "top_level_reports": [
+        "expanded_cpu_research_report.json",
+        "fp2_revised_campaign_report.json",
+        "fp2_revised_cpu_lane_report.json",
+        "fp2_revised_smoke_report.json",
+        "gpu_opt_throughput_bench.json"
+      ]
+    },
+    "winter_fp3_cpu_phase2_out": {
+      "pt_checkpoints": 1,
+      "onnx_models": 0,
+      "top_level_reports": [
+        "fp3_cpu_phase2_report.json",
+        "fp3_cpu_phase2_smoke.json"
+      ]
+    },
+    "winter_fp3_cpu_research_out": {
+      "pt_checkpoints": 2,
+      "onnx_models": 0,
+      "top_level_reports": [
+        "fp3_cpu_research_report.json",
+        "fp3_cpu_research_smoke.json"
+      ]
+    },
+    "winter_fp3_out": {
+      "pt_checkpoints": 10,
+      "onnx_models": 3,
+      "top_level_reports": [
+        "fp3_cpu_lane_report.json",
+        "fp3_smoke_report.json"
+      ]
+    },
+    "winter_integrated_cpu_out": {
+      "pt_checkpoints": 0,
+      "onnx_models": 0,
+      "top_level_reports": [
+        "integrated_cpu_lane_report.json",
+        "integrated_cpu_research_report.json",
+        "integrated_cpu_research_v2_report.json"
+      ]
+    },
+    "winter_integrated_gpu_out": {
+      "pt_checkpoints": 11,
+      "onnx_models": 2,
+      "top_level_reports": [
+        "integrated_gpu_campaign_report.json",
+        "smoke_test_report.json"
+      ]
+    },
+    "winter_wave2_out": {
+      "pt_checkpoints": 18,
+      "onnx_models": 0,
+      "top_level_reports": [
+        "final_winter_wave2_report.json",
+        "winter_wave2_state.json"
+      ]
+    },
+    "winter_wave3_wisard_out": {
+      "pt_checkpoints": 24,
+      "onnx_models": 0,
+      "top_level_reports": [
+        "final_winter_wave3_wisard_report.json",
+        "winter_wave3_wisard_state.json",
+        "wisard_flight_grouped_v1.json",
+        "wisard_held_out_loc_v1.json",
+        "wisard_published_repro_v1.json"
+      ]
+    },
+    "winter_wave4_out": {
+      "pt_checkpoints": 6,
+      "onnx_models": 0,
+      "top_level_reports": [
+        "winter_wave4_state.json",
+        "wisard_p2_flight_grouped_v2.json",
+        "wisard_p3_held_out_loc_v2.json"
+      ]
+    },
+    "winter_wave4b_out": {
+      "pt_checkpoints": 10,
+      "onnx_models": 0,
+      "top_level_reports": [
+        "final_winter_wave4b_report.json",
+        "winter_wave4b_state.json"
+      ]
+    },
+    "winter_wave5_cpu_out": {
+      "pt_checkpoints": 0,
+      "onnx_models": 4,
+      "top_level_reports": [
+        "wave5_cpu_diagnostics_report.json",
+        "wave5_fp_diagnostics.json"
+      ]
+    },
+    "winter_wave5_out": {
+      "pt_checkpoints": 24,
+      "onnx_models": 0,
+      "top_level_reports": [
+        "final_winter_wave5_report.json",
+        "winter_wave5_state.json"
+      ]
+    }
+  },
+  "elapsed_seconds": 74.66
+}
