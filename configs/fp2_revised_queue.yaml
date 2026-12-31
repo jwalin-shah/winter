@@ -1,0 +1,148 @@
+# WINTER FP2.0 — Revised 7-Stage Executable Campaign Queue (8.75h / $39.11 Cap — Awaiting Approval)
+campaign: "winter_fp2_revised_7stage"
+project_id: "48324c8a-13a0-4b64-b477-5d4d2591ecd9"
+status: "AWAITING_EXPLICIT_OWNER_APPROVAL"
+primary_objective: "Determine the minimum computational architecture capable of reliable human discovery, recognition, and verification across unfamiliar wilderness environments."
+proposed_max_gpu_hours: 8.75
+gpu_hourly_rate_usd: 4.47
+proposed_incremental_usd: 39.11
+hard_deadline_utc: "2027-01-02T18:00:00Z"
+watchdog_limit_usd: 429.12
+
+resources:
+  max_gpus: 1
+  total_host_cpus: 24
+  gpu_dataloader_reserved_cpus: 8
+  cpu_lane_max_cpus: 12
+  headroom_cpus: 4
+  max_ram_gb: 180.0
+  nvme_cache_dir: "/mnt/scratch/winter_cache"
+
+scientific_invariants:
+  identical_eligible_eval_flights: true
+  report_recall_at_matched_fa_operating_points: true
+  separate_candidate_frame_episode_metrics: true
+  measure_recall_lost_per_cascade_stage: true
+  preserve_native_resolution_512x640_control: true
+  birdsai_marked_inspected_external_diagnostic: true
+  independent_confirmation_splits_reserved: ["wisard_p3_mterie_unseen_loc", "wisard_p3_baker_rotation"]
+  measure_complete_end_to_end_pipeline_latency: true
+  val_based_stopping_and_promotion_only: true
+  actual_elapsed_wall_clock_budget_enforcement: true
+  scheduler_completion_is_not_scientific_completion: true
+
+gpu_stages:
+  - exp_id: "R1_end_to_end_verification_cascades_and_fusion"
+    lane: "gpu"
+    cpus: 8
+    ram_gb: 64.0
+    gpus: 1
+    est_hours: 1.25
+    est_usd: 5.59
+    hypothesis: "Comparing individual verifiers (RF-14, HistGB-14, Scratch CNN, DINOv2-base, SigLIP-base), sequential cascades, and parallel fusion at matched false-alert operating points reveals the minimum-compute verification stack that preserves >80% episode recall."
+    control: "Unverified dense YOLO11s-P2 and unverified multiscale DoG anomalies at identical confidence threshold (0.25)."
+    dataset: "Shared FP1 flight-disjoint candidate benchmark + all 3 complete chronological p2_val flights (3,902 frames incl. 502 negs)."
+    expected_learning_outcome: "Candidate, frame, and episode metrics separately; recall lost per cascade stage; unique FA events vs FA frames."
+    evaluation_metrics: ["candidate_roc_auc", "stage_recall_loss", "recall_at_matched_fa_rate", "episode_recall", "unique_false_alert_events", "e2e_p95_ms"]
+    stopping_criteria: "All 5 individual verifiers + 2 cascades + 1 parallel fusion scored across all 3 complete val flights."
+
+  - exp_id: "R2_specialized_dense_native_res_vs_256x320"
+    lane: "gpu"
+    depends_on: ["R1_end_to_end_verification_cascades_and_fusion"]
+    cpus: 8
+    ram_gb: 64.0
+    gpus: 1
+    est_hours: 2.00
+    est_usd: 8.94
+    hypothesis: "Preserving native WiSARD thermal resolution (512x640) in TrueHaeGhostDetector and a low-op-count SmallStandardHeatmapDetector improves tiny (<16px) human detection over downsampled 256x320 inputs."
+    control: "256x320 TrueHaeGhostDetector (passed 8-frame overfit gate: mAP50=0.8271) and preserved Wave 4B YOLO11s-P2 baseline."
+    dataset: "Full WiSARD P2 v2 train (16,505 frames) -> val_3902 (early stop on val)."
+    expected_learning_outcome: "Native 512x640 vs 256x320 tiny-target delta + Ghost vs low-op Standard dense heatmap accuracy-latency trade-off."
+    evaluation_metrics: ["val_mAP50", "val_R_at_0.10", "recall_lt_16px", "val_NegFP_per_frame", "e2e_frame_ms"]
+    stopping_criteria: "All 3 specialized dense arms pass 8-frame overfit gate and train to val convergence (max 20 full epochs)."
+
+  - exp_id: "R3_isolated_cross_domain_generalization"
+    lane: "gpu"
+    depends_on: ["R1_end_to_end_verification_cascades_and_fusion"]
+    cpus: 8
+    ram_gb: 64.0
+    gpus: 1
+    est_hours: 2.00
+    est_usd: 8.94
+    hypothesis: "Isolating scale augmentation (0.3-1.7x), thermal contrast/polarity augmentation, and additional training datasets (WiSARD+FPIR+HIT-UAV) separately identifies the true causal drivers of cross-domain failure rather than confounding all changes."
+    control: "Preserved Wave 4B WiSARD-only raw YOLO11s-P2 (0.0% BIRDSAI diagnostic recall) and raw 3-source YOLO11s-1280."
+    dataset: "Single-factor arms on WiSARD P2 v2 + FPIR + HIT-UAV; diagnostic readout on BIRDSAI (marked already-inspected external diagnostic); independent confirmation reserved on Protocol 3 MtErie & Baker rotation."
+    expected_learning_outcome: "Causal attribution of cross-domain generalization lift per isolated intervention."
+    evaluation_metrics: ["val_mAP50", "birdsai_diag_human_recall", "birdsai_diag_animal_fp", "birdsai_diag_bg_fp", "p3_mterie_confirm_mAP50"]
+    stopping_criteria: "Each single-factor arm trained 20 full epochs with val early stopping."
+
+  - exp_id: "R4_capacity_sweep_and_dinov2_distillation"
+    lane: "gpu"
+    depends_on: ["R1_end_to_end_verification_cascades_and_fusion"]
+    cpus: 8
+    ram_gb: 48.0
+    gpus: 1
+    est_hours: 1.00
+    est_usd: 4.47
+    hypothesis: "Distilling DINOv2-base (0.9383 AUC teacher) into fast low-op-count scratch CNNs (Standard-35K & ResNet-120K) closes the unseen-flight generalization gap while preserving <2ms CPU/GPU verification latency."
+    control: "Un-distilled scratch CNNs across 1K-1M capacity sweep on identical FP1 flight-disjoint candidate crops."
+    dataset: "Shared FP1 flight-disjoint candidate-centered benchmark (NVMe memmap cache)."
+    expected_learning_outcome: "1K-1M capacity curve + measured distillation gain from DINOv2-base into <2ms students."
+    evaluation_metrics: ["candidate_roc_auc", "candidate_pr_auc", "recall_at_5pct_fpr", "recall_at_1pct_fpr", "batch20_ms"]
+    stopping_criteria: "Capacity curve (1K-1M) + top-2 distilled students evaluated on identical val candidates."
+
+  - exp_id: "R5_wilderness_ssl_matched_comparison"
+    lane: "gpu"
+    depends_on: ["R2_specialized_dense_native_res_vs_256x320"]
+    cpus: 8
+    ram_gb: 64.0
+    gpus: 1
+    est_hours: 1.00
+    est_usd: 4.47
+    hypothesis: "10 full epochs of unlabeled wilderness background-reconstruction SSL (WiSARD + FPIR train) improves unseen-flight generalization and false-alarm suppression over matched-architecture scratch training."
+    control: "Matched-architecture scratch baseline from R2 trained with identical data, resolution, and fine-tuning epochs."
+    dataset: "Unlabeled WiSARD P2 + FPIR train frames for SSL; WiSARD P2 v2 train/val for fine-tuning."
+    expected_learning_outcome: "Clean matched-architecture causal test of domain-specific SSL vs scratch."
+    evaluation_metrics: ["ssl_recon_mse", "val_mAP50", "val_R_at_0.10", "val_NegFP_per_frame", "Carnation_0024_mAP50"]
+    stopping_criteria: "10 full SSL epochs + 20 full fine-tuning epochs completed; val early stopping logged."
+
+  - exp_id: "R6_rgbt_late_fusion_and_selective_vlm"
+    lane: "gpu"
+    depends_on: ["R1_end_to_end_verification_cascades_and_fusion"]
+    cpus: 8
+    ram_gb: 64.0
+    gpus: 1
+    est_hours: 0.50
+    est_usd: 2.24
+    hypothesis: "Late cross-modal RGB+Thermal association on paired WiSARD flights improves detection without pixel alignment, and selective Qwen2.5-VL-3B investigation on escalated uncertain candidates improves high-clutter precision."
+    control: "Dedicated G4 RGB-only, dedicated Thermal-only, and DINOv2-base verifier on identical escalated crops."
+    dataset: "Paired WiSARD RGB+Thermal flights + 120 balanced uncertain p2_val candidate crops."
+    expected_learning_outcome: "Paired fusion lift + selective VLM ROC-AUC, latency, and escalation cost."
+    evaluation_metrics: ["rgb_mAP50", "thermal_mAP50", "late_fusion_mAP50", "vlm_roc_auc", "vlm_p95_ms"]
+    stopping_criteria: "Paired fusion and selective VLM benchmarked; mark failed cleanly if VLM download/OOM fails."
+
+  - exp_id: "R7_independent_eval_and_complete_pipeline_opt"
+    lane: "gpu"
+    depends_on: ["R2_specialized_dense_native_res_vs_256x320", "R3_isolated_cross_domain_generalization", "R4_capacity_sweep_and_dinov2_distillation", "R5_wilderness_ssl_matched_comparison", "R6_rgbt_late_fusion_and_selective_vlm"]
+    cpus: 8
+    ram_gb: 48.0
+    gpus: 1
+    est_hours: 1.00
+    est_usd: 4.47
+    hypothesis: "Profiling the COMPLETE end-to-end pipeline (decode + preprocess + candidate gen + batched verification + tracking + postprocess) across PyTorch FP32/FP16 & ONNX CPU/GPU establishes the true minimum-compute Pareto frontier on independent confirmation flights."
+    control: "Full-frame YOLO11s-P2 baseline end-to-end pipeline."
+    dataset: "Independent confirmation holdouts (Protocol 3 MtErie + Baker rotation) + complete-pipeline latency/power harness."
+    expected_learning_outcome: "Verified accuracy-latency-memory-power Pareto frontier and per-flight failure analysis."
+    evaluation_metrics: ["confirm_episode_recall", "confirm_unique_fa_events", "complete_pipeline_p50_p95_p99_ms", "peak_vram_mb", "gpu_power_w"]
+    stopping_criteria: "All winning pipelines profiled end-to-end and confirmed once on independent holdouts."
+
+concurrent_cpu_lane:
+  max_cpus: 12
+  nice_level: 10
+  workloads:
+    - "14+ math feature extraction & classical classifiers (LogReg, RF, HistGB, MLP) on shared NVMe memmap"
+    - "Tiny 1K-50K scratch CNN screening across 16/32/64px & Raw/RobustNorm/Math-channel"
+    - "Training-only hard-negative mining & clutter clustering"
+    - "BIRDSAI diagnostic human-vs-animal crop discrimination & thermal contrast/size analysis"
+    - "Chronological temporal replay parameter sweeps & adaptive stride analysis"
+    - "ONNX Runtime CPU FP32/INT8 latency & thread-contention profiling"
