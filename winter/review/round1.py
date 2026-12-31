@@ -62,7 +62,7 @@ if VARIANT == "b":
 def invert(site, seed=0):
     """Add inverted copies of a share of the training images, with the same labels."""
     data = BL.RUNS / site / "data"
-    names = (data / "train.txt").read_text().split()
+    names = (data / "train.txt").read_text().splitlines()  # file names contain spaces
     rng = random.Random(seed)
     extra = []
     for n in rng.sample(names, int(len(names) * INVERT_SHARE)):
