@@ -94,7 +94,10 @@ def fold(site):
     run = BL.RUNS / site
     parts, tr = BL.fold(site), BL.tracks()
     P = {k: json.loads((run / f"preds_{k}.json").read_text()) for k in ("val", "test")}
-    test, val = parts["test"], parts["val"]
+    test = parts["test"]
+    val = [r for r in parts["val"] if r["path"] in P["val"]]  # a variant may leave unsure frames out of validation
+    missing = [r["path"] for r in test if r["path"] not in P["test"]]
+    assert not missing, f"{len(missing)} test frames have no predictions"
     people = [r for r in test if r["status"] != "empty"]
     T = {iou: tables(test, P["test"], tr, iou) for iou in (.5, .3)}
     V = tables(val, P["val"], tr, .3)
