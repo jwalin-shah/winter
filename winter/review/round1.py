@@ -94,7 +94,7 @@ def train(site, epochs=60):
     from ultralytics import YOLO
     t = time.time()
     YOLO(BL.MODEL).train(data=str(BL.RUNS / site / "data.yaml"), epochs=epochs, patience=15, imgsz=BL.SIZE, batch=32,
-                         workers=int(os.environ.get("LOADERS", 16)), cache="ram", device=0, seed=0, hsv_h=0, hsv_s=0,
+                         workers=int(os.environ.get("LOADERS", 16)), cache=os.environ.get("CACHE", "ram") if os.environ.get("CACHE") != "none" else False, device=0, seed=0, hsv_h=0, hsv_s=0,
                          hsv_v=HSV_V if VARIANT == "b" else .4, project=str(BL.RUNS / site), name="train", exist_ok=True, plots=False)
     n = sum(1 for _ in open(BL.RUNS / site / "train" / "results.csv")) - 1
     r = {"minutes": round((time.time() - t) / 60, 1), "epochs_run": n, "variant": VARIANT}
