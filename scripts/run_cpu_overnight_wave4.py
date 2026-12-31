@@ -204,7 +204,8 @@ def lane_g3_cross_dataset_math_audit() -> Dict[str, Any]:
             by_fr = defaultdict(list)
             for line in cp.read_text().splitlines():
                 p = line.strip().split(",")
-                if len(p) >= 7 and int(p[6]) == 0:
+                # BIRDSAI MOT CSV col 6 (class): 1 = human, 0 = animal
+                if len(p) >= 7 and int(p[6]) == 1:
                     by_fr[int(p[0])].append([float(p[2]), float(p[3]), float(p[2]) + float(p[4]), float(p[3]) + float(p[5])])
             for idx, ip in enumerate(sorted(sdir.glob("*.jpg"))[:100]):
                 b_list.append((str(ip), by_fr.get(idx, [])))

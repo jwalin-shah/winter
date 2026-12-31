@@ -306,8 +306,9 @@ def _eval_birdsai_diag(best_pt: str, smoke: bool = False) -> Dict[str, Any]:
             out = ym.predict(str(ip), imgsz=640 if smoke else 1280, conf=0.15, verbose=False, device=0)[0]
             pboxes = out.boxes.xyxy.cpu().numpy().tolist() if len(out.boxes) else []
             gt_l = by_fr.get(idx, [])
-            hb_l = [b for b, sp in gt_l if sp == 0]
-            ab_l = [b for b, sp in gt_l if sp != 0]
+            # BIRDSAI MOT CSV col 6 (class): 1 = human (species=0), 0 = animal (species in {-1,1,2,3,4})
+            hb_l = [b for b, cls_id in gt_l if cls_id == 1]
+            ab_l = [b for b, cls_id in gt_l if cls_id == 0]
             h_gt += len(hb_l)
             for hb in hb_l:
                 if any(hb[0] <= 0.5 * (pb[0] + pb[2]) <= hb[2] and hb[1] <= 0.5 * (pb[1] + pb[3]) <= hb[3] for pb in pboxes):

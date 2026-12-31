@@ -525,7 +525,8 @@ def track_c15_cross_dataset_norm(bench: Dict[str, Any], smoke: bool = False) -> 
                     patch = g[y0 : min(oh, y0 + 64), x0 : min(ow, x0 + 64)]
                     if patch.size:
                         b_crops.append(cv2.resize(patch, (64, 64)))
-                        b_y.append(1 if sp == 0 else 0)
+                        # BIRDSAI MOT CSV col 6 (class): 1 = human, 0 = animal
+                        b_y.append(1 if sp == 1 else 0)
 
     b_arr = np.stack(b_crops) if b_crops else None
     b_yt = np.array(b_y, dtype=np.int64) if b_y else None

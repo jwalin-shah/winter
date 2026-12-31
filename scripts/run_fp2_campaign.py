@@ -413,7 +413,7 @@ def stage_s2_birdsai_and_cross_domain(raw_by_id: Dict[str, Any], p2_doc: Dict[st
             p = line.strip().split(",")
             if len(p) >= 7:
                 sz = (float(p[4]) * float(p[5])) ** 0.5
-                if int(p[6]) == 0: h_szs.append(sz)
+                if int(p[6]) == 1: h_szs.append(sz)
                 else: a_szs.append(sz)
 
     forensics = {
@@ -468,8 +468,9 @@ def stage_s2_birdsai_and_cross_domain(raw_by_id: Dict[str, Any], p2_doc: Dict[st
             out = eval_m.predict(str(ip), imgsz=1280, conf=0.15, verbose=False, device=0)[0]
             pboxes = out.boxes.xyxy.cpu().numpy().tolist() if len(out.boxes) else []
             gt_l = by_fr.get(idx, [])
-            hb_l = [b for b, sp in gt_l if sp == 0]
-            ab_l = [b for b, sp in gt_l if sp != 0]
+            # BIRDSAI MOT CSV col 6 (class): 1 = human, 0 = animal
+            hb_l = [b for b, cls_id in gt_l if cls_id == 1]
+            ab_l = [b for b, cls_id in gt_l if cls_id == 0]
             h_gt += len(hb_l)
             for hb in hb_l:
                 if any(hb[0] <= 0.5 * (pb[0] + pb[2]) <= hb[2] and hb[1] <= 0.5 * (pb[1] + pb[3]) <= hb[3] for pb in pboxes):

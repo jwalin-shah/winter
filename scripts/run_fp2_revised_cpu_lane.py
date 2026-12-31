@@ -106,9 +106,10 @@ def main() -> None:
                 if crop.size == 0:
                     continue
                 f = extract_14_math_features(cv2.resize(crop, (32, 32)))
-                if sp == 0 and len(h_feats) < 400:
+                # BIRDSAI MOT CSV col 6 (class): 1 = human, 0 = animal
+                if sp == 1 and len(h_feats) < 400:
                     h_feats.append(f)
-                elif sp != 0 and len(a_feats) < 400:
+                elif sp == 0 and len(a_feats) < 400:
                     a_feats.append(f)
     if len(h_feats) >= 40 and len(a_feats) >= 40:
         X = np.vstack([h_feats, a_feats])

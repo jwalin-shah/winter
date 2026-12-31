@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
-"""WINTER Approved Targeted Pass: DINOv3 (Base/Large/7B) + Super-Ensemble KD + SAM 3 / SAM 3.1.
+"""WINTER Approved Targeted Pass (v2 — Fixed Benchmark + Hard Cutoff + Corrected BIRDSAI).
 
-Chained cleanly behind PID 227337 (V2 RT-DETR-L FP32). Uses /mnt/scratch/hf_cache/token.
+Fixes audited issues before running:
+  1. Uses `shared_cand_bench_v2` (50% same-frame non-human DoG peaks >=24px from GT + 50% empty-frame
+     peaks) instead of `v1` (which drew negatives only from empty frames and allowed scene recognition).
+  2. Stores all v2 embeddings/probs under `U1_teacher_screening/bench_v2` (isolated from v1).
+  3. Enforces an explicit `--max-minutes` wall-clock cutoff (default: 45 min).
+  4. Re-scores top full-frame YOLO11l/x-P2 checkpoints on BIRDSAI using the verified class mapping
+     (`col6 == 1` = human, `col6 == 0` = animal).
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import time
@@ -17,8 +24,12 @@ os.environ["TRANSFORMERS_CACHE"] = "/mnt/scratch/hf_cache/hub"
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_ROOT = Path("/mnt/scratch/winter_data/wisard/extracted")
 CACHE_DIR = Path("/mnt/scratch/winter_cache")
-U1_DIR = Path("/mnt/scratch/winter_fp4_overnight_out/U1_teacher_screening")
-OUT_ROOT = Path("/mnt/scratch/winter_fp4_overnight_out/dinov3_sam3_pass")
+U1_V2_DIR = Path("/mnt/scratch/winter_fp4_overnight_out/U1_teacher_screening/bench_v2")
+OUT_ROOT = Path("/mnt/scratch/winter_fp4_overnight_out/dinov3_sam3_pass_v2")
+
+
+def _time_left_s(t0: float, max_minutes: float) -> float:
+    return max_minutes * 60.0 - (time.time() - t0)
 
 
 def _low_fpr(y_true, probs) -> Dict[str, float]:
@@ -42,25 +53,30 @@ def _low_fpr(y_true, probs) -> Dict[str, float]:
     }
 
 
-def run_dinov3_suite(raw_by_id, p2_doc) -> Dict[str, Any]:
+def run_dinov3_suite_v2(raw_by_id, p2_doc, t0_global: float, max_minutes: float) -> Dict[str, Any]:
     import cv2
     import numpy as np
     import torch
     from PIL import Image
     from sklearn.linear_model import LogisticRegression
     from transformers import AutoImageProcessor, AutoModel
-    from scripts.run_first_principles_campaign import build_or_load_shared_candidate_benchmark
+    from scripts.run_first_principles_campaign import build_or_load_shared_candidate_benchmark_v2
 
-    bench = build_or_load_shared_candidate_benchmark(raw_by_id, p2_doc, smoke=False)
+    bench = build_or_load_shared_candidate_benchmark_v2(raw_by_id, p2_doc, smoke=False)
     tr_p, tr_y, va_p, va_y = bench["tr_patches"], bench["tr_labels"], bench["va_patches"], bench["va_labels"]
-    U1_DIR.mkdir(parents=True, exist_ok=True)
+    U1_V2_DIR.mkdir(parents=True, exist_ok=True)
 
-    out = {}
+    out: Dict[str, Any] = {"benchmark_meta": bench["meta"], "models": {}}
+    # Include DINOv2-Giant & SigLIP2-SO400M alongside DINOv3-B/L/7B on the clean v2 benchmark
     for tag, repo, bs in [
+        ("dinov2_giant", "facebook/dinov2-giant", 64),
         ("dinov3_base", "facebook/dinov3-vitb16-pretrain-lvd1689m", 64),
         ("dinov3_large", "facebook/dinov3-vitl16-pretrain-lvd1689m", 64),
         ("dinov3_7b", "facebook/dinov3-vit7b16-pretrain-lvd1689m", 16),
     ]:
+        if _time_left_s(t0_global, max_minutes) < 120.0:
+            out["models"][tag] = {"repo": repo, "status": "skipped_time_cutoff"}
+            continue
         try:
             t0 = time.perf_counter()
             proc = AutoImageProcessor.from_pretrained(repo)
@@ -84,40 +100,44 @@ def run_dinov3_suite(raw_by_id, p2_doc) -> Dict[str, Any]:
 
             Etr, _ = _emb(tr_p)
             Eva, ms_va = _emb(va_p)
-            np.save(U1_DIR / f"{tag}_tr_emb.npy", Etr.astype(np.float16))
-            np.save(U1_DIR / f"{tag}_va_emb.npy", Eva.astype(np.float16))
+            np.save(U1_V2_DIR / f"{tag}_tr_emb.npy", Etr.astype(np.float16))
+            np.save(U1_V2_DIR / f"{tag}_va_emb.npy", Eva.astype(np.float16))
             clf = LogisticRegression(max_iter=500).fit(Etr, tr_y)
             pr = clf.predict_proba(Eva)[:, 1]
-            np.save(U1_DIR / f"{tag}_tr_probs.npy", clf.predict_proba(Etr).astype(np.float32))
-            np.save(U1_DIR / f"{tag}_va_probs.npy", clf.predict_proba(Eva).astype(np.float32))
-            out[tag] = {"repo": repo, "ms_per_crop_bf16": ms_va, "wall_s": round(time.perf_counter() - t0, 1), **_low_fpr(va_y, pr)}
+            np.save(U1_V2_DIR / f"{tag}_tr_probs.npy", clf.predict_proba(Etr).astype(np.float32))
+            np.save(U1_V2_DIR / f"{tag}_va_probs.npy", clf.predict_proba(Eva).astype(np.float32))
+            out["models"][tag] = {"repo": repo, "ms_per_crop_bf16": ms_va, "wall_s": round(time.perf_counter() - t0, 1), **_low_fpr(va_y, pr)}
             del model
             torch.cuda.empty_cache()
         except Exception as e:
-            out[tag] = {"repo": repo, "status": "failed", "error": str(e)[:400]}
+            out["models"][tag] = {"repo": repo, "status": "failed", "error": str(e)[:400]}
     return out
 
 
-def run_ultimate_super_kd(raw_by_id, p2_doc) -> Dict[str, Any]:
+def run_ultimate_super_kd_v2(raw_by_id, p2_doc, t0_global: float, max_minutes: float) -> Dict[str, Any]:
     import numpy as np
     import torch
     import torch.nn.functional as F
     from sklearn.linear_model import LogisticRegression
-    from scripts.run_first_principles_campaign import build_or_load_shared_candidate_benchmark
+    from scripts.run_first_principles_campaign import build_or_load_shared_candidate_benchmark_v2
     from winter.models.hae_true_arch import build_crop_verifier
 
-    bench = build_or_load_shared_candidate_benchmark(raw_by_id, p2_doc, smoke=False)
+    if _time_left_s(t0_global, max_minutes) < 120.0:
+        return {"status": "skipped_time_cutoff"}
+
+    bench = build_or_load_shared_candidate_benchmark_v2(raw_by_id, p2_doc, smoke=False)
     tr_p, tr_y, va_p, va_y = bench["tr_patches"], bench["tr_labels"], bench["va_patches"], bench["va_labels"]
     hn_p = np.load(CACHE_DIR / "p2_train_hard_neg_bank_v1.npz")["patches"] if (CACHE_DIR / "p2_train_hard_neg_bank_v1.npz").exists() else None
 
-    pfiles = sorted(U1_DIR.glob("*_tr_probs.npy"))
+    pfiles = sorted(U1_V2_DIR.glob("*_tr_probs.npy"))
     t_names = [p.name.replace("_tr_probs.npy", "") for p in pfiles]
+    if not pfiles:
+        return {"status": "no_v2_teacher_probs"}
     t_probs = np.mean([np.load(p) for p in pfiles], axis=0).astype(np.float32)
 
-    # Also score meta-stack across ALL available teachers (including DINOv3-B/L/7B!)
     tr_cols, va_cols, valid_t = [], [], []
     for tn in t_names:
-        tp, vp = U1_DIR / f"{tn}_tr_emb.npy", U1_DIR / f"{tn}_va_emb.npy"
+        tp, vp = U1_V2_DIR / f"{tn}_tr_emb.npy", U1_V2_DIR / f"{tn}_va_emb.npy"
         if tp.exists() and vp.exists():
             clf = LogisticRegression(max_iter=500).fit(np.load(tp).astype(np.float32), tr_y)
             tr_cols.append(clf.predict_proba(np.load(tp).astype(np.float32))[:, 1])
@@ -134,7 +154,6 @@ def run_ultimate_super_kd(raw_by_id, p2_doc) -> Dict[str, Any]:
             "meta_weights": {k: round(float(w), 4) for k, w in zip(valid_t, meta.coef_[0])},
         }
 
-    # Distill ultimate DINOv3+DINOv2+SigLIP2 ensemble + 12K HN bank + +-4px jitter into ResNet-w24 (76.8K), ResNet-w32 (136K), Depthwise-4.8K
     rng = np.random.default_rng(42)
     if hn_p is not None and len(hn_p) > 0:
         sub = hn_p[rng.choice(len(hn_p), min(3000, len(hn_p)), replace=False)]
@@ -170,13 +189,13 @@ def run_ultimate_super_kd(raw_by_id, p2_doc) -> Dict[str, Any]:
         m.eval()
         with torch.no_grad():
             pr = torch.softmax(m(vx), dim=-1)[:, 1].cpu().numpy()
-        ck = OUT_ROOT / f"ultimate_dinov3_kd_{arch}_w{w}.pt"
+        ck = OUT_ROOT / f"ultimate_dinov3_v2_kd_{arch}_w{w}.pt"
         torch.save(m.state_dict(), ck)
         students[f"{arch}_w{w}"] = {"params": sum(p.numel() for p in m.parameters()), "ckpt": str(ck), **_low_fpr(va_y, pr)}
     return {"all_teacher_stack": meta_res, "students": students}
 
 
-def run_sam3_benchmark(raw_by_id, p2_doc) -> Dict[str, Any]:
+def run_sam3_benchmark(raw_by_id, p2_doc, t0_global: float, max_minutes: float) -> Dict[str, Any]:
     import numpy as np
     import torch
     from PIL import Image
@@ -185,6 +204,9 @@ def run_sam3_benchmark(raw_by_id, p2_doc) -> Dict[str, Any]:
     val_ids = p2_doc["splits"]["val"][::26][:150]
     out = {}
     for tag, repo in [("sam3", "facebook/sam3"), ("sam3_1", "facebook/sam3.1")]:
+        if _time_left_s(t0_global, max_minutes) < 90.0:
+            out[tag] = {"repo": repo, "status": "skipped_time_cutoff"}
+            continue
         try:
             proc = AutoProcessor.from_pretrained(repo)
             mod = AutoModel.from_pretrained(repo, torch_dtype=torch.bfloat16).cuda().eval()
@@ -225,22 +247,57 @@ def run_sam3_benchmark(raw_by_id, p2_doc) -> Dict[str, Any]:
     return out
 
 
+def run_corrected_birdsai_reeval(t0_global: float, max_minutes: float) -> Dict[str, Any]:
+    """Re-score our top full-frame YOLO11l/x-P2 checkpoints on BIRDSAI with verified class==1=human."""
+    from scripts.run_fp3_campaign import _eval_birdsai_diag
+
+    if _time_left_s(t0_global, max_minutes) < 60.0:
+        return {"status": "skipped_time_cutoff"}
+
+    ckpts = {
+        "yolo11l_p2_1280_p2": "/mnt/scratch/winter_fp4_overnight_out/meta_ext/yolo11l_p2_1280_p2/weights/best.pt",
+        "yolo11x_p2_1280_p2": "/mnt/scratch/winter_fp4_overnight_out/meta_ext/yolo11x_p2_1280_p2/weights/best.pt",
+        "yolo11l_p2_1280_p3": "/mnt/scratch/winter_fp4_overnight_out/meta_ext/yolo11l_p2_1280_p3/weights/best.pt",
+    }
+    res: Dict[str, Any] = {"label_mapping_verified": "col6_class==1 is human (species=0), col6_class==0 is animal"}
+    for name, pt in ckpts.items():
+        if Path(pt).exists():
+            res[name] = _eval_birdsai_diag(pt, smoke=False)
+        else:
+            res[name] = {"status": "missing_ckpt", "path": pt}
+    return res
+
+
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--max-minutes", type=float, default=45.0, help="Hard wall-clock cutoff in minutes.")
+    args = ap.parse_args()
+
     from scripts.run_integrated_campaign import load_wisard_by_id
 
     OUT_ROOT.mkdir(parents=True, exist_ok=True)
     p2_doc = json.loads((REPO_ROOT / "splits/wisard_p2_flight_grouped_v2.json").read_text())
     raw_by_id = load_wisard_by_id()
     t0 = time.time()
-    out_p = OUT_ROOT / "dinov3_sam3_pass_report.json"
-    rep: Dict[str, Any] = {"started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "stages": {}, "failed": {}}
+    out_p = OUT_ROOT / "dinov3_sam3_pass_v2_report.json"
+    rep: Dict[str, Any] = {
+        "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "max_minutes": args.max_minutes,
+        "benchmark_version": "shared_cand_bench_v2_no_scene_shortcut",
+        "stages": {},
+        "failed": {},
+    }
 
     for sname, fn in [
-        ("dinov3_b_l_7b_crop_bench", lambda: run_dinov3_suite(raw_by_id, p2_doc)),
-        ("ultimate_dinov3_super_kd", lambda: run_ultimate_super_kd(raw_by_id, p2_doc)),
-        ("sam3_and_sam31_text_seg_bench", lambda: run_sam3_benchmark(raw_by_id, p2_doc)),
+        ("corrected_birdsai_reeval", lambda: run_corrected_birdsai_reeval(t0, args.max_minutes)),
+        ("dinov3_b_l_7b_crop_bench_v2", lambda: run_dinov3_suite_v2(raw_by_id, p2_doc, t0, args.max_minutes)),
+        ("ultimate_dinov3_super_kd_v2", lambda: run_ultimate_super_kd_v2(raw_by_id, p2_doc, t0, args.max_minutes)),
+        ("sam3_and_sam31_text_seg_bench", lambda: run_sam3_benchmark(raw_by_id, p2_doc, t0, args.max_minutes)),
     ]:
-        print(f"\n=== [DINOV3+SAM3 PASS] {sname} ===", flush=True)
+        if _time_left_s(t0, args.max_minutes) <= 30.0:
+            rep["stages"][sname] = {"status": "skipped_time_cutoff"}
+            break
+        print(f"\n=== [DINOV3+SAM3 PASS v2] {sname} (left={_time_left_s(t0, args.max_minutes)/60:.1f}m) ===", flush=True)
         try:
             rep["stages"][sname] = fn()
         except Exception as e:

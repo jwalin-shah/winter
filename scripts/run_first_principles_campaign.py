@@ -229,6 +229,97 @@ def build_or_load_shared_candidate_benchmark(raw_by_id: Dict[str, Any], p2_doc: 
     return {"tr_patches": tr_p, "tr_labels": np.array(tr_y), "va_patches": va_p, "va_labels": np.array(va_y), "meta": meta}
 
 
+def build_or_load_shared_candidate_benchmark_v2(raw_by_id: Dict[str, Any], p2_doc: Dict[str, Any], smoke: bool = False) -> Dict[str, Any]:
+    """Flight-disjoint DoG candidate benchmark v2 WITHOUT scene-recognition shortcut.
+
+    Draws 50% of negative crops from SAME-FRAME non-human DoG peaks on human-positive frames
+    (min center distance >= 24px from any GT box) and 50% from negative-only frames, preventing
+    models from cheating by recognizing empty-frame scenes/flights.
+    """
+    import cv2
+    import numpy as np
+    from winter.data.shared_interface import MemmapFeatureCache
+    from scripts.run_integrated_cpu_research_v2 import multiscale_bright_dark_anomalies
+
+    cache_name = "shared_cand_bench_smoke_v2" if smoke else "shared_cand_bench_v2"
+    mm_tr = MemmapFeatureCache(CACHE_DIR, f"{cache_name}_train_patches")
+    mm_va = MemmapFeatureCache(CACHE_DIR, f"{cache_name}_val_patches")
+    meta_p = CACHE_DIR / f"{cache_name}_meta.json"
+    if mm_tr.exists() and mm_va.exists() and meta_p.exists():
+        meta = json.loads(meta_p.read_text())
+        _, tr_arr, _ = mm_tr.open_readonly()
+        _, va_arr, _ = mm_va.open_readonly()
+        return {
+            "tr_patches": np.asarray(tr_arr),
+            "tr_labels": np.array(meta["tr_labels"]),
+            "va_patches": np.asarray(va_arr),
+            "va_labels": np.array(meta["va_labels"]),
+            "meta": meta,
+        }
+
+    wisard_root = DATA_ROOT / "wisard/extracted"
+    rng = np.random.default_rng(42)
+
+    def _far_from_gt(cx: int, cy: int, boxes: List[List[float]], margin: float = 24.0) -> bool:
+        for b in boxes:
+            if (b[0] - margin) <= cx <= (b[2] + margin) and (b[1] - margin) <= cy <= (b[3] + margin):
+                return False
+        return True
+
+    def _collect_v2(sids: List[str], max_pos: int, max_neg_same: int, max_neg_empty: int) -> Tuple[np.ndarray, List[int], Dict[str, int]]:
+        patches, labels = [], []
+        npos, nneg_same, nneg_empty = 0, 0, 0
+        sids = list(sids)
+        rng.shuffle(sids)
+        for sid in sids:
+            if npos >= max_pos and nneg_same >= max_neg_same and nneg_empty >= max_neg_empty:
+                break
+            r = raw_by_id[sid]
+            g = cv2.imread(str(wisard_root / r.file_path), cv2.IMREAD_GRAYSCALE)
+            if g is None:
+                continue
+            hh, ww = g.shape[:2]
+            peaks = multiscale_bright_dark_anomalies(g, top_k=12, min_dist=14, include_dark=False)
+            has_gt = bool(r.boxes_xyxy)
+            for cx, cy, _, _, _ in peaks:
+                is_hit = any(b[0] <= cx <= b[2] and b[1] <= cy <= b[3] for b in r.boxes_xyxy)
+                x1, y1, x2, y2 = max(0, cx - 32), max(0, cy - 32), min(ww, cx + 32), min(hh, cy + 32)
+                if is_hit and npos < max_pos:
+                    p = g[y1:y2, x1:x2]
+                    if p.size:
+                        patches.append(cv2.resize(p, (64, 64), interpolation=cv2.INTER_LINEAR))
+                        labels.append(1)
+                        npos += 1
+                elif has_gt and (not is_hit) and _far_from_gt(cx, cy, r.boxes_xyxy, 24.0) and nneg_same < max_neg_same:
+                    p = g[y1:y2, x1:x2]
+                    if p.size:
+                        patches.append(cv2.resize(p, (64, 64), interpolation=cv2.INTER_LINEAR))
+                        labels.append(0)
+                        nneg_same += 1
+                elif (not has_gt) and nneg_empty < max_neg_empty:
+                    p = g[y1:y2, x1:x2]
+                    if p.size:
+                        patches.append(cv2.resize(p, (64, 64), interpolation=cv2.INTER_LINEAR))
+                        labels.append(0)
+                        nneg_empty += 1
+        return np.asarray(patches, dtype=np.uint8), labels, {"pos": npos, "neg_same_frame": nneg_same, "neg_empty_frame": nneg_empty}
+
+    tr_p, tr_y, tr_c = _collect_v2(p2_doc["splits"]["train"], 24 if smoke else 2000, 12 if smoke else 1000, 12 if smoke else 1000)
+    va_p, va_y, va_c = _collect_v2(p2_doc["splits"]["val"], 16 if smoke else 1000, 8 if smoke else 500, 8 if smoke else 500)
+    mm_tr.write([f"tr_{i}" for i in range(len(tr_y))], tr_p)
+    mm_va.write([f"va_{i}" for i in range(len(va_y))], va_p)
+    meta = {
+        "version": "v2_same_frame_and_empty_frame_negatives",
+        "tr_labels": tr_y,
+        "va_labels": va_y,
+        "tr_counts": tr_c,
+        "va_counts": va_c,
+        "candidate_source": "actual_multiscale_DoG_peaks_64x64_with_50pct_same_frame_negatives",
+    }
+    meta_p.write_text(json.dumps(meta))
+    return {"tr_patches": tr_p, "tr_labels": np.array(tr_y), "va_patches": va_p, "va_labels": np.array(va_y), "meta": meta}
+
+
 def stage_fp1_unified_crop_benchmark(raw_by_id: Dict[str, Any], p2_doc: Dict[str, Any], smoke: bool = False) -> Dict[str, Any]:
     import cv2
     import numpy as np
@@ -600,8 +691,9 @@ def stage_fp5_pareto_and_parsed_birdsai(raw_by_id: Dict[str, Any], p2_doc: Dict[
             lats.append((time.perf_counter() - t0) * 1000.0)
             pboxes = out.boxes.xyxy.cpu().numpy().tolist() if len(out.boxes) else []
             gt_list = by_fr.get(idx, [])
-            h_boxes = [b for b, sp in gt_list if sp == 0]
-            a_boxes = [b for b, sp in gt_list if sp != 0]
+            # BIRDSAI MOT CSV col 6 (class): 1 = human, 0 = animal
+            h_boxes = [b for b, cls_id in gt_list if cls_id == 1]
+            a_boxes = [b for b, cls_id in gt_list if cls_id == 0]
             human_gt += len(h_boxes)
             for hb in h_boxes:
                 if any(hb[0] <= 0.5 * (pb[0] + pb[2]) <= hb[2] and hb[1] <= 0.5 * (pb[1] + pb[3]) <= hb[3] for pb in pboxes):
