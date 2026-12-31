@@ -635,14 +635,58 @@ def stage_f4_four_systems(raw_by_id: Dict[str, Any], p2_doc: Dict[str, Any], f3_
             s3_f.append({"sample_id": r.sample_id, "gt_boxes": r.boxes_xyxy, "pred_boxes": pb3, "pred_scores": fused3})
             s4_f.append({"sample_id": r.sample_id, "gt_boxes": r.boxes_xyxy, "pred_boxes": pb3, "pred_scores": ps3, "_gray": g})
 
+        def _box_center_recall(frames_list):
+            tot_g, hit_g = 0, 0
+            for fr in frames_list:
+                pboxes = fr["pred_boxes"]
+                for x1, y1, x2, y2 in fr["gt_boxes"]:
+                    tot_g += 1
+                    if any(x1 <= 0.5 * (pb[0] + pb[2]) <= x2 and y1 <= 0.5 * (pb[1] + pb[3]) <= y2 for pb in pboxes):
+                        hit_g += 1
+            return round(hit_g / max(1, tot_g), 4)
+
+        def _det_recall_at_thr(frames_list, thr=0.35):
+            tot_g, hit_g = 0, 0
+            for fr in frames_list:
+                pboxes = [pb for pb, sc in zip(fr["pred_boxes"], fr["pred_scores"]) if sc >= thr]
+                for x1, y1, x2, y2 in fr["gt_boxes"]:
+                    tot_g += 1
+                    if any(x1 <= 0.5 * (pb[0] + pb[2]) <= x2 and y1 <= 0.5 * (pb[1] + pb[3]) <= y2 for pb in pboxes):
+                        hit_g += 1
+            return round(hit_g / max(1, tot_g), 4)
+
         def _selective_v(fr, box, sc):
             return _score_crops(fr["_gray"], [box])[0]
 
         systems_out[fl] = {
-            "sys1_conventional_yolo": {"e2e_p50_ms": round(float(np.percentile(l1, 50)), 2), **replay_flight_sequence(s1_f, cfg_std)},
-            "sys2_optimized_math_cascade": {"e2e_p50_ms": round(float(np.percentile(l2, 50)), 2), **replay_flight_sequence(s2_f, cfg_std)},
-            "sys3_learned_lightweight_cascade": {"e2e_p50_ms": round(float(np.percentile(l3, 50)), 2), **replay_flight_sequence(s3_f, cfg_std)},
-            "sys4_adaptive_temporal_hybrid": {"e2e_p50_ms": round(float(np.percentile(l4, 50)), 2), **replay_flight_sequence(s4_f, cfg_hyb, verifier_fn=_selective_v)},
+            "sys1_conventional_yolo": {
+                "e2e_p50_ms": round(float(np.percentile(l1, 50)), 2),
+                "e2e_p95_ms": round(float(np.percentile(l1, 95)), 2),
+                "candidate_recall": _box_center_recall(s1_f),
+                "detection_recall_at_0.35": _det_recall_at_thr(s1_f, 0.35),
+                **replay_flight_sequence(s1_f, cfg_std),
+            },
+            "sys2_optimized_math_cascade": {
+                "e2e_p50_ms": round(float(np.percentile(l2, 50)), 2),
+                "e2e_p95_ms": round(float(np.percentile(l2, 95)), 2),
+                "candidate_recall": _box_center_recall(s2_f),
+                "detection_recall_at_0.35": _det_recall_at_thr(s2_f, 0.35),
+                **replay_flight_sequence(s2_f, cfg_std),
+            },
+            "sys3_learned_lightweight_cascade": {
+                "e2e_p50_ms": round(float(np.percentile(l3, 50)), 2),
+                "e2e_p95_ms": round(float(np.percentile(l3, 95)), 2),
+                "candidate_recall": _box_center_recall(s3_f),
+                "detection_recall_at_0.35": _det_recall_at_thr(s3_f, 0.35),
+                **replay_flight_sequence(s3_f, cfg_std),
+            },
+            "sys4_adaptive_temporal_hybrid": {
+                "e2e_p50_ms": round(float(np.percentile(l4, 50)), 2),
+                "e2e_p95_ms": round(float(np.percentile(l4, 95)), 2),
+                "candidate_recall": _box_center_recall(s4_f),
+                "detection_recall_at_0.35": _det_recall_at_thr(s4_f, 0.35),
+                **replay_flight_sequence(s4_f, cfg_hyb, verifier_fn=_selective_v),
+            },
         }
     return {"status": "completed", "per_flight_systems": systems_out}
 
@@ -686,37 +730,40 @@ def stage_f6_paired_rgbt_fusion(raw_by_id: Dict[str, Any], p2_doc: Dict[str, Any
     wisard_root = DATA_ROOT / "wisard/extracted"
     rgb_doc = json.loads((REPO_ROOT / "splits/wisard_rgb_flight_grouped_v2.json").read_text())
 
+    def _norm_flight(fl: str) -> str:
+        return fl.replace("_IR_", "_PAIR_").replace("_VIS_", "_PAIR_").replace("_IR", "_PAIR").replace("_VIS", "_PAIR")
+
+    def _frame_num(fp: str) -> int:
+        import re
+        nums = re.findall(r"(\d+)", Path(fp).stem)
+        return int(nums[-1]) if nums else -1
+
     def _pair_split(sp: str):
         ir_idx = {}
         for s in p2_doc["splits"][sp]:
             r = raw_by_id[s]
-            stem = Path(r.file_path).stem.split("_")[-1]
-            key = (r.flight_id.replace("_IR_", "_X_").replace("IR", ""), stem)
-            ir_idx[key] = r
+            ir_idx[(_norm_flight(r.flight_id), _frame_num(r.file_path))] = r
         pairs = []
         for s in rgb_doc["splits"][sp]:
             if s not in raw_by_id:
                 continue
             r_rgb = raw_by_id[s]
-            stem = Path(r_rgb.file_path).stem.split("_")[-1]
-            key = (r_rgb.flight_id.replace("_VIS_", "_X_").replace("VIS", ""), stem)
+            key = (_norm_flight(r_rgb.flight_id), _frame_num(r_rgb.file_path))
             if key in ir_idx:
                 pairs.append((ir_idx[key], r_rgb))
         return pairs
 
-    tr_pairs = _pair_split("train")[: (40 if smoke else 1500)]
-    va_pairs = _pair_split("val")[: (24 if smoke else 600)]
-    if len(tr_pairs) < 10 or len(va_pairs) < 10:
-        # Fallback: frame-index pairing within same-location flight groups if stems differ
-        tr_ir = [raw_by_id[s] for s in p2_doc["splits"]["train"][: (40 if smoke else 800)]]
-        tr_rgb = [raw_by_id[s] for s in rgb_doc["splits"]["train"][: (40 if smoke else 800)] if s in raw_by_id]
-        va_ir = [raw_by_id[s] for s in p2_doc["splits"]["val"][: (24 if smoke else 400)]]
-        va_rgb = [raw_by_id[s] for s in rgb_doc["splits"]["val"][: (24 if smoke else 400)] if s in raw_by_id]
-        tr_pairs = list(zip(tr_ir, tr_rgb))
-        va_pairs = list(zip(va_ir, va_rgb))
-        pairing_mode = "flight_split_fallback_unpaired_diagnostic"
-    else:
-        pairing_mode = "exact_flight_and_frame_stem_paired"
+    tr_pairs_all = _pair_split("train")
+    va_pairs_all = _pair_split("val")
+    if len(tr_pairs_all) < 10 or len(va_pairs_all) < 10:
+        return {
+            "status": "blocked_no_exact_pairs",
+            "exact_train_pairs": len(tr_pairs_all),
+            "exact_val_pairs": len(va_pairs_all),
+        }
+    tr_pairs = tr_pairs_all[: (40 if smoke else None)]
+    va_pairs = va_pairs_all[: (24 if smoke else None)]
+    pairing_mode = "exact_flight_and_frame_index_paired_no_fallback"
 
     def _extract_crops(pairs):
         ir_x, rgb_x, ys = [], [], []

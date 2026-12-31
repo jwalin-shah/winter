@@ -75,6 +75,16 @@ def test_spatial_fa_association_cooldown_and_fp3_gate():
     assert r_raw["spatially_associated_fa_events"] == 1
     assert r_cool["unique_false_alert_events"] == 1
 
+    # Verify cooldown NEVER suppresses a newly discovered human appearing immediately after a false alert!
+    mixed = [
+        {"sample_id": "m0", "gt_boxes": [], "pred_boxes": [[40, 40, 60, 60]], "pred_scores": [0.8]},
+        {"sample_id": "m1", "gt_boxes": [], "pred_boxes": [[40, 40, 60, 60]], "pred_scores": [0.8]},  # triggers FA + cooldown
+        {"sample_id": "m2", "gt_boxes": [[200, 200, 230, 230]], "pred_boxes": [[202, 202, 228, 228]], "pred_scores": [0.8]},
+        {"sample_id": "m3", "gt_boxes": [[200, 200, 230, 230]], "pred_boxes": [[202, 202, 228, 228]], "pred_scores": [0.8]},
+    ]
+    r_mix = replay_flight_sequence(mixed, ReplayConfig(min_hits_to_alarm=2, direct_alarm_conf=0.5, cooldown_frames=30))
+    assert r_mix["episodes_detected"] == 1 and r_mix["episode_recall"] == 1.0 and r_mix["median_ttfd_frames"] == 1.0
+
     proc_fp3 = subprocess.run([sys.executable, str(REPO_ROOT / "scripts/run_fp3_campaign.py")], capture_output=True, text=True)
     assert proc_fp3.returncode == 2
     assert "REFUSING TO LAUNCH" in proc_fp3.stderr

@@ -169,9 +169,12 @@ def run_onnx_new_arch_bench() -> Dict[str, Any]:
             t0 = time.perf_counter()
             sess.run(None, {"x": x_np})
             ts.append((time.perf_counter() - t0) * 1000.0)
+        data_p = Path(str(p) + ".data")
+        total_kb = (p.stat().st_size + (data_p.stat().st_size if data_p.exists() else 0)) / 1024.0
         results[name] = {
             "params": sum(par.numel() for par in m.parameters()),
-            "onnx_kb": round(p.stat().st_size / 1024.0, 1),
+            "onnx_graph_kb": round(p.stat().st_size / 1024.0, 1),
+            "onnx_total_incl_weights_kb": round(total_kb, 1),
             "cpu_t8_p50_ms": round(float(np.percentile(ts, 50)), 2),
             "cpu_t8_p95_ms": round(float(np.percentile(ts, 95)), 2),
         }
