@@ -29,6 +29,10 @@ from winter.clean import baseline as BL
 VARIANT = os.environ.get("VARIANT", "a")
 REVIEW = Path(os.environ.get("REVIEW_OUT", "/mnt/scratch/winter_review_v1"))
 INVERT_SHARE, HSV_V = 1 / 3, .6
+# Round 2+: input size, fixed epochs (no early stopping on one validation site) and scoring the final weights.
+BL.SIZE = int(os.environ.get("IMGSZ", BL.SIZE))
+EPOCHS, PATIENCE, SEED = int(os.environ.get("EPOCHS", 60)), int(os.environ.get("PATIENCE", 15)), int(os.environ.get("SEED", 0))
+FINAL_WEIGHTS = os.environ.get("SCORE_WEIGHTS") == "last"
 
 
 def suspects():
@@ -90,14 +94,20 @@ def prep(site):
     return info
 
 
-def train(site, epochs=60):
+def train(site, epochs=None):
     from ultralytics import YOLO
+    import shutil
     t = time.time()
-    YOLO(BL.MODEL).train(data=str(BL.RUNS / site / "data.yaml"), epochs=epochs, patience=15, imgsz=BL.SIZE, batch=32,
-                         workers=int(os.environ.get("LOADERS", 16)), cache=os.environ.get("CACHE", "ram") if os.environ.get("CACHE") != "none" else False, device=0, seed=0, hsv_h=0, hsv_s=0,
+    YOLO(BL.MODEL).train(data=str(BL.RUNS / site / "data.yaml"), epochs=epochs or EPOCHS, patience=PATIENCE, imgsz=BL.SIZE, batch=int(os.environ.get("BATCH", 32)),
+                         workers=int(os.environ.get("LOADERS", 16)), cache=os.environ.get("CACHE", "ram") if os.environ.get("CACHE") != "none" else False, device=0, seed=SEED, hsv_h=0, hsv_s=0,
                          hsv_v=HSV_V if VARIANT == "b" else .4, project=str(BL.RUNS / site), name="train", exist_ok=True, plots=False)
     n = sum(1 for _ in open(BL.RUNS / site / "train" / "results.csv")) - 1
-    r = {"minutes": round((time.time() - t) / 60, 1), "epochs_run": n, "variant": VARIANT}
+    w = BL.RUNS / site / "train" / "weights"
+    if FINAL_WEIGHTS:  # BL.score reads best.pt; keep the validation pick as best_val.pt and score the final epoch
+        shutil.move(w / "best.pt", w / "best_val.pt")
+        shutil.copy(w / "last.pt", w / "best.pt")
+    r = {"minutes": round((time.time() - t) / 60, 1), "epochs_run": n, "variant": VARIANT, "imgsz": BL.SIZE, "seed": SEED,
+         "scored_weights": "last" if FINAL_WEIGHTS else "best on validation"}
     (BL.RUNS / site / "train.json").write_text(json.dumps(r))
     return r
 
