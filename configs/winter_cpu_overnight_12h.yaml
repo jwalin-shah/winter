@@ -1,0 +1,33 @@
+campaign: winter_cpu_overnight_12h
+version: "1.0"
+max_wall_hours: 12.0
+resource_policy:
+  total_host_vcpus: 24
+  initial_research_workers: 16
+  gpu_feeding_reserve_vcpus: 6
+  system_reserve_vcpus: 2
+  per_worker_threads: 1  # prevents nested OMP/BLAS/MKL thread oversubscription
+  min_available_ram_gib: 35.0
+  target_cpu_utilization_pct: [85, 95]
+  cuda_visible_devices: ""
+  shared_memmap_cache_dir: "/mnt/scratch/winter_cpu_overnight_cache"
+  output_root: "/mnt/scratch/winter_cpu_overnight_out"
+  dynamic_throttle_rule: "Before each lane, check /proc/meminfo MemAvailable >= 35 GiB and nvidia-smi GPU util; drop workers 16 -> 8 if RAM < 45 GiB or GPU dataloader contention detected."
+
+duplication_guard:
+  excludes_completed_c1_c16: true
+  frozen_p2_test_untouched: true
+  consumes_only_completed_gpu_shards: true
+
+lanes:
+  - {id: CPU-01, name: physical_statistical_all_24036_wisard_humans}
+  - {id: CPU-02, name: fft_multiscale_zscore_integral_temporal_candidates}
+  - {id: CPU-03, name: feature_selection_redundancy_pca_mi}
+  - {id: CPU-04, name: classical_ml_ceiling_realistic_candidates}
+  - {id: CPU-05, name: tiny_nas_100_to_25k_multiseed_scaling}
+  - {id: CPU-06, name: controlled_jitter_context_clutter_ablation}
+  - {id: CPU-07, name: bayesian_optical_flow_hmm_temporal_perception}
+  - {id: CPU-08, name: teacher_complementarity_disagreement_ensemble}
+  - {id: CPU-09, name: wisard_enriched_annotation_and_hn_audit}
+  - {id: CPU-10, name: five_fold_flight_cv_bootstrap_ci_replication}
+  - {id: CPU-11, name: offline_mission_replay_adaptive_budgets_frontier}
