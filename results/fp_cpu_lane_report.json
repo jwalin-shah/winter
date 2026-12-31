@@ -1,0 +1,53 @@
+{
+  "started_utc": "2026-12-31T00:52:56Z",
+  "status": "completed",
+  "univariate_flight_disjoint_candidate_aucs": {
+    "radial_slope": 0.7408,
+    "center_border_snr": 0.732,
+    "log_peak": 0.6881,
+    "p95_minus_p50": 0.6821,
+    "mean": 0.6491,
+    "compactness": 0.6247,
+    "hu1": 0.6214,
+    "hu0": 0.5958,
+    "std": 0.5824,
+    "hog_aniso": 0.5757,
+    "entropy_16bin": 0.571,
+    "fft_hi_ratio": 0.5697,
+    "grad_mean": 0.5594,
+    "laplacian_var": 0.5575
+  },
+  "cpu_latency_pareto": {
+    "standard_35k_20cands_cpu": {
+      "params": 31778,
+      "p50_ms": 1.68,
+      "p95_ms": 1.74,
+      "p99_ms": 1.76
+    },
+    "ghost_10k_20cands_cpu": {
+      "params": 3922,
+      "p50_ms": 2.82,
+      "p95_ms": 2.97,
+      "p99_ms": 3.01
+    },
+    "depthwise_15k_20cands_cpu": {
+      "params": 7938,
+      "p50_ms": 2.24,
+      "p95_ms": 2.28,
+      "p99_ms": 2.3
+    },
+    "resnet_120k_20cands_cpu": {
+      "params": 136162,
+      "p50_ms": 3.31,
+      "p95_ms": 3.36,
+      "p99_ms": 3.38
+    },
+    "true_hae_ghost_256x320_cpu": {
+      "params": 87781,
+      "p50_ms": 6.55,
+      "p95_ms": 6.63,
+      "p99_ms": 6.65
+    }
+  },
+  "elapsed_minutes": 1.87
+}
