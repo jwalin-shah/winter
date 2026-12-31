@@ -156,11 +156,14 @@ def track_c1_ultrasmall_math(raw_by_id: Dict[str, Any], p2_doc: Dict[str, Any], 
 # C2: Math-32 Classical ML Tournament on shared_cand_bench_v1
 # ---------------------------------------------------------------------------
 def _extract_math32(patches: np.ndarray) -> np.ndarray:
-    """32-dim physics/morphology feature vector per 32x32 thermal crop (radial rings, PSR, moments, gradients)."""
+    """32-dim physics/morphology feature vector per thermal crop (radial rings, PSR, moments, gradients)."""
     feats = []
-    yy, xx = np.ogrid[:32, :32]
-    rr = np.sqrt((yy - 15.5) ** 2 + (xx - 15.5) ** 2)
-    r_masks = [(rr <= 3), (rr > 3) & (rr <= 6), (rr > 6) & (rr <= 10), (rr > 10) & (rr <= 15)]
+    H, W = patches.shape[1], patches.shape[2]
+    cy, cx = (H - 1) / 2.0, (W - 1) / 2.0
+    yy, xx = np.ogrid[:H, :W]
+    rr = np.sqrt((yy - cy) ** 2 + (xx - cx) ** 2)
+    rmax = min(H, W) / 2.0
+    r_masks = [(rr <= 0.2 * rmax), (rr > 0.2 * rmax) & (rr <= 0.4 * rmax), (rr > 0.4 * rmax) & (rr <= 0.65 * rmax), (rr > 0.65 * rmax) & (rr <= rmax)]
     for p in patches:
         f = p.astype(np.float32)
         bg_mu, bg_sd = float(f[r_masks[3]].mean()), float(f[r_masks[3]].std()) + 1e-4
@@ -403,15 +406,17 @@ def track_c4_cached_teacher(raw_by_id: Dict[str, Any], p2_doc: Dict[str, Any], s
 
     dino_res = {}
     cache_p = CACHE_DIR / "dinov2_base_wisard_p2_crops_v1.memmap"
-    if cache_p.exists():
-        emb, meta = MemmapFeatureCache.load(CACHE_DIR, "dinov2_base_wisard_p2_crops_v1")
-        y = np.array(meta["labels"], dtype=np.int64)
+    meta_p = CACHE_DIR / "dinov2_base_wisard_p2_crops_v1.meta.json"
+    if cache_p.exists() and meta_p.exists():
+        meta = json.loads(meta_p.read_text())
+        emb = np.array(np.memmap(cache_p, dtype=np.dtype(meta["dtype"]), mode="r", shape=tuple(meta["shape"])))
+        y = np.array(meta.get("labels", []), dtype=np.int64)
         fls = np.array(meta.get("flight_ids", ["f0"] * len(y)))
         uniq_fl = sorted(set(fls.tolist()))
         val_fl = set(uniq_fl[-max(1, len(uniq_fl) // 5) :])
         va_m = np.array([f in val_fl for f in fls])
         tr_m = ~va_m
-        if tr_m.sum() > 20 and va_m.sum() > 20 and len(set(y[va_m].tolist())) == 2:
+        if len(y) == len(emb) and tr_m.sum() > 20 and va_m.sum() > 20 and len(set(y[va_m].tolist())) == 2:
             for pname, clf in [
                 ("logreg_linear", LogisticRegression(max_iter=500)),
                 ("mlp_2layer", MLPClassifier(hidden_layer_sizes=(128, 64), max_iter=200, random_state=42)),
