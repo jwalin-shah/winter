@@ -1,0 +1,386 @@
+{
+  "campaign": "winter_cpu_overnight_wave4",
+  "started_utc": "2026-12-31T08:17:51Z",
+  "lane_statuses": {
+    "G1_50run_12k_hard_neg_bank_training": "completed",
+    "G2_full_29flight_egomotion_db": "completed",
+    "G3_cross_dataset_math_audit": "completed",
+    "G4_cpu_dense_ckpt_audit": "completed"
+  },
+  "lanes": {
+    "G1_50run_12k_hard_neg_bank_training": {
+      "status": "completed",
+      "hn_bank_available": true,
+      "total_runs": 50,
+      "results": {
+        "depthwise_w24__base": {
+          "n_seeds": 5,
+          "roc_auc_mean_std": [
+            0.7663,
+            0.0117
+          ],
+          "r_at_1pct_fpr_mean_std": [
+            0.0406,
+            0.0134
+          ],
+          "r_at_0_5pct_fpr_mean_std": [
+            0.0292,
+            0.0078
+          ]
+        },
+        "depthwise_w24__with_12k_hn": {
+          "n_seeds": 5,
+          "roc_auc_mean_std": [
+            0.7447,
+            0.0119
+          ],
+          "r_at_1pct_fpr_mean_std": [
+            0.0646,
+            0.017
+          ],
+          "r_at_0_5pct_fpr_mean_std": [
+            0.0388,
+            0.0079
+          ]
+        },
+        "resnet_w24__base": {
+          "n_seeds": 5,
+          "roc_auc_mean_std": [
+            0.8073,
+            0.0151
+          ],
+          "r_at_1pct_fpr_mean_std": [
+            0.0594,
+            0.0215
+          ],
+          "r_at_0_5pct_fpr_mean_std": [
+            0.0384,
+            0.0117
+          ]
+        },
+        "resnet_w24__with_12k_hn": {
+          "n_seeds": 5,
+          "roc_auc_mean_std": [
+            0.8046,
+            0.0098
+          ],
+          "r_at_1pct_fpr_mean_std": [
+            0.0978,
+            0.025
+          ],
+          "r_at_0_5pct_fpr_mean_std": [
+            0.057,
+            0.008
+          ]
+        },
+        "resnet_w32__base": {
+          "n_seeds": 5,
+          "roc_auc_mean_std": [
+            0.8025,
+            0.0047
+          ],
+          "r_at_1pct_fpr_mean_std": [
+            0.0558,
+            0.0109
+          ],
+          "r_at_0_5pct_fpr_mean_std": [
+            0.0362,
+            0.0099
+          ]
+        },
+        "resnet_w32__with_12k_hn": {
+          "n_seeds": 5,
+          "roc_auc_mean_std": [
+            0.8077,
+            0.0066
+          ],
+          "r_at_1pct_fpr_mean_std": [
+            0.0928,
+            0.0117
+          ],
+          "r_at_0_5pct_fpr_mean_std": [
+            0.0586,
+            0.0195
+          ]
+        },
+        "standard_w16__base": {
+          "n_seeds": 5,
+          "roc_auc_mean_std": [
+            0.7541,
+            0.0098
+          ],
+          "r_at_1pct_fpr_mean_std": [
+            0.0276,
+            0.0068
+          ],
+          "r_at_0_5pct_fpr_mean_std": [
+            0.0154,
+            0.0014
+          ]
+        },
+        "standard_w16__with_12k_hn": {
+          "n_seeds": 5,
+          "roc_auc_mean_std": [
+            0.7609,
+            0.0119
+          ],
+          "r_at_1pct_fpr_mean_std": [
+            0.0838,
+            0.0333
+          ],
+          "r_at_0_5pct_fpr_mean_std": [
+            0.058,
+            0.0246
+          ]
+        },
+        "standard_w24__base": {
+          "n_seeds": 5,
+          "roc_auc_mean_std": [
+            0.7626,
+            0.007
+          ],
+          "r_at_1pct_fpr_mean_std": [
+            0.0282,
+            0.0074
+          ],
+          "r_at_0_5pct_fpr_mean_std": [
+            0.0152,
+            0.0019
+          ]
+        },
+        "standard_w24__with_12k_hn": {
+          "n_seeds": 5,
+          "roc_auc_mean_std": [
+            0.7731,
+            0.0061
+          ],
+          "r_at_1pct_fpr_mean_std": [
+            0.0874,
+            0.0267
+          ],
+          "r_at_0_5pct_fpr_mean_std": [
+            0.0536,
+            0.026
+          ]
+        }
+      }
+    },
+    "G2_full_29flight_egomotion_db": {
+      "status": "completed",
+      "n_flights": 29,
+      "total_frames": 20407,
+      "db_path": "/mnt/scratch/winter_cache/wisard_p2_29flight_egomotion_v1.json",
+      "per_flight_summary": {
+        "200704_Baker_FLIR_IR_1": {
+          "n_frames": 912,
+          "mean_shift_px": 0.65,
+          "p95_shift_px": 2.58
+        },
+        "200704_Baker_FLIR_IR_2": {
+          "n_frames": 1081,
+          "mean_shift_px": 0.77,
+          "p95_shift_px": 1.9
+        },
+        "200910_Carnation_FLIR_IR_1": {
+          "n_frames": 183,
+          "mean_shift_px": 1.43,
+          "p95_shift_px": 3.07
+        },
+        "200910_Carnation_FLIR_IR_2": {
+          "n_frames": 450,
+          "mean_shift_px": 1.35,
+          "p95_shift_px": 3.19
+        },
+        "200910_Carnation_FLIR_IR_3": {
+          "n_frames": 452,
+          "mean_shift_px": 2.95,
+          "p95_shift_px": 13.1
+        },
+        "200910_Carnation_FLIR_IR_4": {
+          "n_frames": 452,
+          "mean_shift_px": 2.01,
+          "p95_shift_px": 4.11
+        },
+        "200910_Carnation_FLIR_IR_5": {
+          "n_frames": 452,
+          "mean_shift_px": 1.74,
+          "p95_shift_px": 3.26
+        },
+        "200910_Carnation_FLIR_IR_6": {
+          "n_frames": 452,
+          "mean_shift_px": 0.83,
+          "p95_shift_px": 2.54
+        },
+        "200910_Carnation_FLIR_IR_7": {
+          "n_frames": 408,
+          "mean_shift_px": 0.92,
+          "p95_shift_px": 3.45
+        },
+        "200929_Karen_FLIR_IR_6": {
+          "n_frames": 451,
+          "mean_shift_px": 2.23,
+          "p95_shift_px": 6.33
+        },
+        "210327_Airfield_FLIR_IR_1": {
+          "n_frames": 983,
+          "mean_shift_px": 15.48,
+          "p95_shift_px": 72.2
+        },
+        "210327_Airfield_FLIR_IR_2": {
+          "n_frames": 922,
+          "mean_shift_px": 21.47,
+          "p95_shift_px": 115.38
+        },
+        "210327_Airfield_FLIR_IR_3": {
+          "n_frames": 1062,
+          "mean_shift_px": 14.57,
+          "p95_shift_px": 76.26
+        },
+        "210327_Airfield_FLIR_IR_4": {
+          "n_frames": 1061,
+          "mean_shift_px": 19.01,
+          "p95_shift_px": 60.76
+        },
+        "210327_Airfield_FLIR_IR_5": {
+          "n_frames": 313,
+          "mean_shift_px": 26.14,
+          "p95_shift_px": 97.28
+        },
+        "210327_Airfield_FLIR_IR_6": {
+          "n_frames": 1059,
+          "mean_shift_px": 13.72,
+          "p95_shift_px": 49.9
+        },
+        "210327_Airfield_FLIR_IR_7": {
+          "n_frames": 1059,
+          "mean_shift_px": 18.88,
+          "p95_shift_px": 66.5
+        },
+        "210327_Airfield_FLIR_IR_8": {
+          "n_frames": 415,
+          "mean_shift_px": 23.38,
+          "p95_shift_px": 83.14
+        },
+        "210417_MtErie_Enterprise_IR_0004": {
+          "n_frames": 264,
+          "mean_shift_px": 25.91,
+          "p95_shift_px": 122.67
+        },
+        "210417_MtErie_Enterprise_IR_0006": {
+          "n_frames": 272,
+          "mean_shift_px": 15.95,
+          "p95_shift_px": 60.77
+        },
+        "210417_MtErie_Enterprise_IR_0008": {
+          "n_frames": 172,
+          "mean_shift_px": 9.88,
+          "p95_shift_px": 32.37
+        },
+        "210529_Carnation_Enterprise_IR_0024": {
+          "n_frames": 740,
+          "mean_shift_px": 3.25,
+          "p95_shift_px": 16.19
+        },
+        "210924_FHL_Enterprise_IR_0135": {
+          "n_frames": 273,
+          "mean_shift_px": 19.64,
+          "p95_shift_px": 33.51
+        },
+        "210924_FHL_Enterprise_IR_0402": {
+          "n_frames": 896,
+          "mean_shift_px": 13.32,
+          "p95_shift_px": 50.3
+        },
+        "210924_FHL_Enterprise_IR_0406": {
+          "n_frames": 943,
+          "mean_shift_px": 17.3,
+          "p95_shift_px": 69.27
+        },
+        "210924_FHL_Enterprise_IR_0565": {
+          "n_frames": 982,
+          "mean_shift_px": 16.55,
+          "p95_shift_px": 71.01
+        },
+        "210924_FHL_Enterprise_IR_0567": {
+          "n_frames": 909,
+          "mean_shift_px": 7.5,
+          "p95_shift_px": 44.39
+        },
+        "220109_Baker_Enterprise_IR_1": {
+          "n_frames": 2180,
+          "mean_shift_px": 7.44,
+          "p95_shift_px": 30.47
+        },
+        "220109_Baker_Enterprise_IR_2": {
+          "n_frames": 609,
+          "mean_shift_px": 5.51,
+          "p95_shift_px": 22.0
+        }
+      }
+    },
+    "G3_cross_dataset_math_audit": {
+      "status": "completed",
+      "cross_dataset_math_recall": {
+        "birdsai_diag_600fr": {
+          "half_res_box_approx": {
+            "tot_gt": 1973,
+            "overall_recall": 0.4729,
+            "lt16_recall": 0.2224
+          },
+          "local_zscore_full_res": {
+            "tot_gt": 1973,
+            "overall_recall": 0.3533,
+            "lt16_recall": 0.5672
+          },
+          "union_box_z": {
+            "tot_gt": 1973,
+            "overall_recall": 0.7613,
+            "lt16_recall": 0.7052
+          }
+        }
+      }
+    },
+    "G4_cpu_dense_ckpt_audit": {
+      "status": "completed",
+      "dense_cpu_audit": {
+        "r2_true_hae_ghost_512": {
+          "params": 87781,
+          "cpu_t8_p50_ms": 9.41,
+          "val_mAP50_sub780": 0.1884,
+          "val_recall_lt_16": 0.0798,
+          "val_NegFP": 0.396
+        },
+        "r2_small_std_512": {
+          "params": 86789,
+          "cpu_t8_p50_ms": 4.08,
+          "val_mAP50_sub780": 0.154,
+          "val_recall_lt_16": 0.1197,
+          "val_NegFP": 0.4158
+        },
+        "f2_shallow_s4_w24": {
+          "params": 48509,
+          "cpu_t8_p50_ms": 4.24,
+          "val_mAP50_sub780": 0.1397,
+          "val_recall_lt_16": 0.1479,
+          "val_NegFP": 0.604
+        },
+        "f2_shallow_s4_w48": {
+          "params": 192629,
+          "cpu_t8_p50_ms": 11.88,
+          "val_mAP50_sub780": 0.1474,
+          "val_recall_lt_16": 0.1291,
+          "val_NegFP": 0.4158
+        },
+        "f2_shallow_s2_w24": {
+          "params": 48509,
+          "cpu_t8_p50_ms": 16.43,
+          "val_mAP50_sub780": 0.1183,
+          "val_recall_lt_16": 0.1315,
+          "val_NegFP": 0.3069
+        }
+      }
+    }
+  },
+  "failed": {},
+  "elapsed_minutes": 12.39
+}

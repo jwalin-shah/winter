@@ -1,0 +1,401 @@
+{
+  "campaign": "winter_cpu_overnight_deep_wave2",
+  "started_utc": "2026-12-31T08:03:57Z",
+  "lane_statuses": {
+    "D1_five_fold_flight_disjoint_cv_29flights": "completed",
+    "D2_candidate_pareto_surface_3902frames": "completed",
+    "D3_30run_low_fpr_optimization_grid": "completed",
+    "D4_54policy_appearance_mission_replay_frontier": "completed",
+    "D5_teacher_complementarity_matrix": "completed"
+  },
+  "lanes": {
+    "D1_five_fold_flight_disjoint_cv_29flights": {
+      "status": "completed",
+      "n_dev_flights": 29,
+      "total_crops": 11098,
+      "pos_crops": 3848,
+      "models": {
+        "ExtraTrees-250": {
+          "n_folds": 5,
+          "roc_auc_mean_std": [
+            0.9033,
+            0.0385
+          ],
+          "r_at_5pct_fpr_mean_std": [
+            0.5466,
+            0.1145
+          ],
+          "r_at_1pct_fpr_mean_std": [
+            0.3526,
+            0.1355
+          ],
+          "r_at_0_5pct_fpr_mean_std": [
+            0.2646,
+            0.1427
+          ]
+        },
+        "RandomForest-250": {
+          "n_folds": 5,
+          "roc_auc_mean_std": [
+            0.9079,
+            0.0335
+          ],
+          "r_at_5pct_fpr_mean_std": [
+            0.5631,
+            0.094
+          ],
+          "r_at_1pct_fpr_mean_std": [
+            0.3223,
+            0.1339
+          ],
+          "r_at_0_5pct_fpr_mean_std": [
+            0.2543,
+            0.1497
+          ]
+        },
+        "HistGB-200": {
+          "n_folds": 5,
+          "roc_auc_mean_std": [
+            0.9101,
+            0.0459
+          ],
+          "r_at_5pct_fpr_mean_std": [
+            0.597,
+            0.1472
+          ],
+          "r_at_1pct_fpr_mean_std": [
+            0.3188,
+            0.1332
+          ],
+          "r_at_0_5pct_fpr_mean_std": [
+            0.2444,
+            0.1517
+          ]
+        }
+      }
+    },
+    "D2_candidate_pareto_surface_3902frames": {
+      "status": "completed",
+      "n_frames": 3902,
+      "surface": {
+        "box_k10": {
+          "overall_recall": 0.7615,
+          "lt16_recall": 0.1191
+        },
+        "localz_k10": {
+          "overall_recall": 0.4942,
+          "lt16_recall": 0.092
+        },
+        "union_k10": {
+          "overall_recall": 0.7165,
+          "lt16_recall": 0.1197
+        },
+        "box_k20": {
+          "overall_recall": 0.7868,
+          "lt16_recall": 0.1359
+        },
+        "localz_k20": {
+          "overall_recall": 0.6179,
+          "lt16_recall": 0.1868
+        },
+        "union_k20": {
+          "overall_recall": 0.7944,
+          "lt16_recall": 0.1955
+        },
+        "box_k40": {
+          "overall_recall": 0.7962,
+          "lt16_recall": 0.1538
+        },
+        "localz_k40": {
+          "overall_recall": 0.7051,
+          "lt16_recall": 0.3603
+        },
+        "union_k40": {
+          "overall_recall": 0.8261,
+          "lt16_recall": 0.2955
+        },
+        "box_k80": {
+          "overall_recall": 0.8026,
+          "lt16_recall": 0.1689
+        },
+        "localz_k80": {
+          "overall_recall": 0.782,
+          "lt16_recall": 0.6061
+        },
+        "union_k80": {
+          "overall_recall": 0.8675,
+          "lt16_recall": 0.4702
+        },
+        "router_30": {
+          "overall_recall": 0.7334,
+          "lt16_recall": 0.3626
+        },
+        "router_38": {
+          "overall_recall": 0.7914,
+          "lt16_recall": 0.3933
+        },
+        "router_45": {
+          "overall_recall": 0.8229,
+          "lt16_recall": 0.4037
+        },
+        "router_52": {
+          "overall_recall": 0.8361,
+          "lt16_recall": 0.4263
+        },
+        "router_60": {
+          "overall_recall": 0.8524,
+          "lt16_recall": 0.4436
+        }
+      }
+    },
+    "D3_30run_low_fpr_optimization_grid": {
+      "status": "completed",
+      "total_runs": 30,
+      "low_fpr_grid": {
+        "ce_w1_jit0": {
+          "n_seeds": 5,
+          "roc_auc_mean_std": [
+            0.8457,
+            0.003
+          ],
+          "r_at_5pct_fpr_mean_std": [
+            0.3494,
+            0.0204
+          ],
+          "r_at_1pct_fpr_mean_std": [
+            0.109,
+            0.024
+          ],
+          "r_at_0_5pct_fpr_mean_std": [
+            0.0888,
+            0.025
+          ]
+        },
+        "ce_w2_jit0": {
+          "n_seeds": 5,
+          "roc_auc_mean_std": [
+            0.8405,
+            0.0024
+          ],
+          "r_at_5pct_fpr_mean_std": [
+            0.316,
+            0.0126
+          ],
+          "r_at_1pct_fpr_mean_std": [
+            0.0966,
+            0.0231
+          ],
+          "r_at_0_5pct_fpr_mean_std": [
+            0.0786,
+            0.0239
+          ]
+        },
+        "ce_w4_jit0": {
+          "n_seeds": 5,
+          "roc_auc_mean_std": [
+            0.8369,
+            0.0029
+          ],
+          "r_at_5pct_fpr_mean_std": [
+            0.3078,
+            0.0201
+          ],
+          "r_at_1pct_fpr_mean_std": [
+            0.0934,
+            0.0212
+          ],
+          "r_at_0_5pct_fpr_mean_std": [
+            0.0746,
+            0.0265
+          ]
+        },
+        "focal2_w1_jit0": {
+          "n_seeds": 5,
+          "roc_auc_mean_std": [
+            0.8463,
+            0.0029
+          ],
+          "r_at_5pct_fpr_mean_std": [
+            0.356,
+            0.0136
+          ],
+          "r_at_1pct_fpr_mean_std": [
+            0.1028,
+            0.0208
+          ],
+          "r_at_0_5pct_fpr_mean_std": [
+            0.0776,
+            0.0268
+          ]
+        },
+        "ce_w2_jit4": {
+          "n_seeds": 5,
+          "roc_auc_mean_std": [
+            0.8359,
+            0.0014
+          ],
+          "r_at_5pct_fpr_mean_std": [
+            0.2924,
+            0.016
+          ],
+          "r_at_1pct_fpr_mean_std": [
+            0.0906,
+            0.0139
+          ],
+          "r_at_0_5pct_fpr_mean_std": [
+            0.07,
+            0.0187
+          ]
+        },
+        "focal2_w2_jit4": {
+          "n_seeds": 5,
+          "roc_auc_mean_std": [
+            0.8375,
+            0.0021
+          ],
+          "r_at_5pct_fpr_mean_std": [
+            0.3122,
+            0.009
+          ],
+          "r_at_1pct_fpr_mean_std": [
+            0.087,
+            0.0166
+          ],
+          "r_at_0_5pct_fpr_mean_std": [
+            0.0648,
+            0.0141
+          ]
+        }
+      }
+    },
+    "D4_54policy_appearance_mission_replay_frontier": {
+      "status": "completed",
+      "n_policies_evaluated": 54,
+      "top_12_pareto_policies": {
+        "h2_c40_e3_cd0": {
+          "overall_ep_recall": 0.8261,
+          "det_ep": "19/23",
+          "total_spatial_fa": 138,
+          "total_unique_fa": 33,
+          "fhl_spatial_fa": 87
+        },
+        "h2_c40_e3_cd20": {
+          "overall_ep_recall": 0.8261,
+          "det_ep": "19/23",
+          "total_spatial_fa": 138,
+          "total_unique_fa": 22,
+          "fhl_spatial_fa": 87
+        },
+        "h2_c40_e10_cd0": {
+          "overall_ep_recall": 0.8261,
+          "det_ep": "19/23",
+          "total_spatial_fa": 139,
+          "total_unique_fa": 36,
+          "fhl_spatial_fa": 87
+        },
+        "h2_c40_e10_cd20": {
+          "overall_ep_recall": 0.8261,
+          "det_ep": "19/23",
+          "total_spatial_fa": 139,
+          "total_unique_fa": 23,
+          "fhl_spatial_fa": 87
+        },
+        "h2_c40_e6_cd0": {
+          "overall_ep_recall": 0.8261,
+          "det_ep": "19/23",
+          "total_spatial_fa": 144,
+          "total_unique_fa": 34,
+          "fhl_spatial_fa": 93
+        },
+        "h2_c40_e6_cd20": {
+          "overall_ep_recall": 0.8261,
+          "det_ep": "19/23",
+          "total_spatial_fa": 144,
+          "total_unique_fa": 23,
+          "fhl_spatial_fa": 93
+        },
+        "h2_c70_e3_cd0": {
+          "overall_ep_recall": 0.7826,
+          "det_ep": "18/23",
+          "total_spatial_fa": 39,
+          "total_unique_fa": 19,
+          "fhl_spatial_fa": 12
+        },
+        "h2_c70_e3_cd20": {
+          "overall_ep_recall": 0.7826,
+          "det_ep": "18/23",
+          "total_spatial_fa": 39,
+          "total_unique_fa": 12,
+          "fhl_spatial_fa": 12
+        },
+        "h2_c70_e6_cd0": {
+          "overall_ep_recall": 0.7826,
+          "det_ep": "18/23",
+          "total_spatial_fa": 39,
+          "total_unique_fa": 29,
+          "fhl_spatial_fa": 13
+        },
+        "h2_c70_e6_cd20": {
+          "overall_ep_recall": 0.7826,
+          "det_ep": "18/23",
+          "total_spatial_fa": 39,
+          "total_unique_fa": 14,
+          "fhl_spatial_fa": 13
+        },
+        "h2_c70_e10_cd0": {
+          "overall_ep_recall": 0.7826,
+          "det_ep": "18/23",
+          "total_spatial_fa": 51,
+          "total_unique_fa": 34,
+          "fhl_spatial_fa": 21
+        },
+        "h2_c70_e10_cd20": {
+          "overall_ep_recall": 0.7826,
+          "det_ep": "18/23",
+          "total_spatial_fa": 51,
+          "total_unique_fa": 20,
+          "fhl_spatial_fa": 21
+        }
+      }
+    },
+    "D5_teacher_complementarity_matrix": {
+      "status": "completed",
+      "teachers_found": [
+        "dinov2_giant",
+        "dinov2_large"
+      ],
+      "individual": {
+        "dinov2_giant": {
+          "roc_auc": 0.9353,
+          "pr_auc": 0.928,
+          "r_at_5pct_fpr": 0.644,
+          "r_at_1pct_fpr": 0.331,
+          "r_at_0_5pct_fpr": 0.181,
+          "brier": 0.1053
+        },
+        "dinov2_large": {
+          "roc_auc": 0.9185,
+          "pr_auc": 0.9068,
+          "r_at_5pct_fpr": 0.613,
+          "r_at_1pct_fpr": 0.265,
+          "r_at_0_5pct_fpr": 0.103,
+          "brier": 0.1185
+        }
+      },
+      "pairwise_error_correlation": {
+        "dinov2_giant__vs__dinov2_large": 0.5939
+      },
+      "equal_ensemble": {
+        "roc_auc": 0.9343,
+        "pr_auc": 0.926,
+        "r_at_5pct_fpr": 0.626,
+        "r_at_1pct_fpr": 0.338,
+        "r_at_0_5pct_fpr": 0.137,
+        "brier": 0.1078
+      }
+    }
+  },
+  "failed": {},
+  "elapsed_minutes": 3.95,
+  "avail_ram_gib": 193.1
+}

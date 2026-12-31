@@ -1,0 +1,89 @@
+{
+  "started_utc": "2026-12-31T08:18:42Z",
+  "stages": {
+    "dinov3_b_l_7b_and_siglip2": {
+      "siglip2_so400m_fixed": {
+        "repo": "google/siglip2-so400m-patch14-384",
+        "ms_per_crop_bf16": 30.265,
+        "wall_s": 184.0,
+        "roc_auc": 0.9207,
+        "pr_auc": 0.9126,
+        "r_at_5pct_fpr": 0.587,
+        "r_at_1pct_fpr": 0.28,
+        "r_at_0_5pct_fpr": 0.192,
+        "brier": 0.1142
+      },
+      "dinov3_base": {
+        "repo": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+        "status": "failed",
+        "error": "You are trying to access a gated repo.\nMake sure to have access to it at https://huggingface.co/facebook/dinov3-vitb16-pretrain-lvd1689m.\n401 Client Error. (Request ID: Root=1-6b3610a7-2a7e776e645d4ff900f70ec6;75c1c57e-9158-4d54-80e4-c822bd9cc44e)\n\nCannot access gated repo for url https://huggingface.co/facebook/dinov3-vitb16-pretrain-lvd1689m/resolve/5931719e67bbdb9737e363e781fb0c67687896bc/proce"
+      },
+      "dinov3_large": {
+        "repo": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+        "status": "failed",
+        "error": "You are trying to access a gated repo.\nMake sure to have access to it at https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m.\n401 Client Error. (Request ID: Root=1-6b3610a7-3bd60c4e3f61ef7567c33b7c;3bce8648-561b-4a45-93ee-9f2283329cf8)\n\nCannot access gated repo for url https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m/resolve/ea8dc2863c51be0a264bab82070e3e8836b02d51/proce"
+      },
+      "dinov3_7b": {
+        "repo": "facebook/dinov3-vit7b16-pretrain-lvd1689m",
+        "status": "failed",
+        "error": "You are trying to access a gated repo.\nMake sure to have access to it at https://huggingface.co/facebook/dinov3-vit7b16-pretrain-lvd1689m.\n401 Client Error. (Request ID: Root=1-6b3610a7-2fa7ffc27d8de8af6e34d736;21e3088a-14f0-40c3-8441-f1b9dfb8cc57)\n\nCannot access gated repo for url https://huggingface.co/facebook/dinov3-vit7b16-pretrain-lvd1689m/resolve/b80367753773648a6793235ab9c65cdbb029506f/pro"
+      }
+    },
+    "super_ensemble_kd": {
+      "teachers_in_super_ensemble": [
+        "dinov2_giant",
+        "dinov2_large",
+        "siglip2_so400m_fixed"
+      ],
+      "super_ens_kd_depthwise": {
+        "params": 4802,
+        "ckpt": "/mnt/scratch/winter_fp4_overnight_out/meta_unlocked_ext/super_ens_kd_depthwise.pt",
+        "roc_auc": 0.803,
+        "pr_auc": 0.7537,
+        "r_at_5pct_fpr": 0.188,
+        "r_at_1pct_fpr": 0.052,
+        "r_at_0_5pct_fpr": 0.038,
+        "brier": 0.1916
+      },
+      "super_ens_kd_standard": {
+        "params": 31778,
+        "ckpt": "/mnt/scratch/winter_fp4_overnight_out/meta_unlocked_ext/super_ens_kd_standard.pt",
+        "roc_auc": 0.8121,
+        "pr_auc": 0.7478,
+        "r_at_5pct_fpr": 0.197,
+        "r_at_1pct_fpr": 0.015,
+        "r_at_0_5pct_fpr": 0.008,
+        "brier": 0.1875
+      },
+      "super_ens_kd_resnet": {
+        "params": 136162,
+        "ckpt": "/mnt/scratch/winter_fp4_overnight_out/meta_unlocked_ext/super_ens_kd_resnet.pt",
+        "roc_auc": 0.8758,
+        "pr_auc": 0.8589,
+        "r_at_5pct_fpr": 0.421,
+        "r_at_1pct_fpr": 0.202,
+        "r_at_0_5pct_fpr": 0.089,
+        "brier": 0.1463
+      }
+    },
+    "sam3_and_sam31_bench": {
+      "sam3_1": {
+        "repo": "facebook/sam3.1",
+        "status": "fallback_next",
+        "error": "You are trying to access a gated repo.\nMake sure to have access to it at https://huggingface.co/facebook/sam3.1.\n401 Client Error. (Request ID: Root=1-6b3610b0-2dd4bae9553059675631d6ee;373bb067-dbd8-440f-acce-f2a48265c5b5)\n\nCannot access gated repo f"
+      },
+      "sam3": {
+        "repo": "facebook/sam3",
+        "status": "fallback_next",
+        "error": "You are trying to access a gated repo.\nMake sure to have access to it at https://huggingface.co/facebook/sam3.\n401 Client Error. (Request ID: Root=1-6b3610b1-0d721d0076004ee04af7df27;c9c70763-e938-4e51-850a-0d1058ef7591)\n\nCannot access gated repo for"
+      },
+      "sam2_1_large": {
+        "repo": "facebook/sam2.1-hiera-large",
+        "status": "fallback_next",
+        "error": "Sam2VideoModel.forward() missing 1 required positional argument: 'inference_session'"
+      }
+    }
+  },
+  "failed": {},
+  "elapsed_hours": 0.0583
+}
