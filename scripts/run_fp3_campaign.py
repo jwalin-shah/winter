@@ -31,7 +31,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG = REPO_ROOT / "configs/winter_fp3_queue.yaml"
 DATA_ROOT = Path("/mnt/scratch/winter_data")
 OUT_ROOT = Path("/mnt/scratch/winter_fp3_out")
-YOLO_CEILING_CKPT = Path("/mnt/scratch/winter_wave4b_out/runs/w4b_job2_yolo11s_full_p2_1280/weights/best.pt")
+YOLO_CEILING_CKPT = Path("/mnt/scratch/winter_wave4b_out/runs/w4b_wisard_p2_yolo11s_full_p2_coco_1280_ep25/weights/best.pt")
 R3_P2_YAML = Path("/mnt/scratch/winter_wave4_out/yolo_wisard_p2/dataset.yaml")
 R3_MULTISRC_YAML = Path("/mnt/scratch/winter_wave4b_out/yolo_3source_v2/dataset.yaml")
 
