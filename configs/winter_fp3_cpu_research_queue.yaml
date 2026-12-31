@@ -1,0 +1,120 @@
+campaign: winter_fp3_cpu_research
+version: "1.0"
+parent_campaign: winter_fp3_consolidated_perception
+resource_policy:
+  initial_cpu_threads: 8
+  max_cpu_threads_if_gpu_unaffected: 12
+  gpu_throughput_guard_max_drop_pct: 3.0
+  ram_budget_gib: 24.0
+  available_host_ram_gib: 203.0
+  host_vcpus: 24
+  use_memmap_and_ram_caches: true
+  prevent_thread_oversubscription: true
+  env:
+    OMP_NUM_THREADS: "8"
+    OPENBLAS_NUM_THREADS: "8"
+    MKL_NUM_THREADS: "8"
+    TORCH_NUM_THREADS: "8"
+
+scientific_guardrails:
+  preserve_flight_disjoint_splits: true
+  forbid_tuning_on_inspected_test_sets: true
+  forbid_claiming_independent_generalization_from_inspected_sets: true
+  screening_strategy: "short_screen_then_promote_top_candidates"
+
+tracks:
+  - id: C1_ultrasmall_math_candidate_sweep
+    priority: 1
+    est_cpu_minutes: 14
+    ram_gib: 4.0
+    already_completed_do_not_repeat:
+      - "baseline_full DoG (15.99ms, 78.86%), full_res_box_approx (6.32ms, 78.47%), half_res_dog (2.14ms, 78.69%), half_res_box_approx (0.81ms, 78.68%) on all 3,902 p2_val frames"
+    research_question: "Can sub-pixel / fine-sigma full-res LoG, morphological top-hat, local z-score, and adaptive-percentile peak finders recover Carnation_0024's <16px humans (currently 4.71% recall at half_res_box_approx) without exceeding 5 ms on CPU?"
+    hypothesis: "Full-resolution sigma=(0.8, 1.6) white/black top-hat + local z-score peak detection recovers >45% of <16px Carnation targets under 4 ms on CPU."
+    baseline: "half_res_box_approx (0.81ms, 78.68% overall, 4.71% on Carnation <16px)"
+    controlled_variables: "Identical 3,902 p2_val frames, top_k in {20, 40, 60}, identical HUD mask (y >= 0.94*H)"
+    metrics: [overall_recall, carnation_lt16_recall, fhl_recall, baker_recall, neg_cand_rate, cpu_p50_ms]
+
+  - id: C2_classical_ml_tournament_matched_candidates
+    priority: 2
+    est_cpu_minutes: 10
+    ram_gib: 2.0
+    already_completed_do_not_repeat:
+      - "Math-14 RF/HistGB/LogReg and Math-20 LogReg/LinearSVM/RF/ExtraTrees/HistGB/MLP on shared_cand_bench_v1 (ExtraTrees 0.8551 AUC)"
+    research_question: "Do calibrated LightGBM/XGBoost/RBF-SVM + radial-symmetry & local-contrast-ratio features (Math-32) beat ExtraTrees (0.8551 AUC, 36.9% R@5%FPR) on the exact shared_cand_bench_v1 candidates?"
+    hypothesis: "Adding multi-ring radial thermal contrast + peak-to-sidelobe ratio (Math-32) with LightGBM/calibrated-RF improves R@5%FPR >45% at <0.5ms CPU inference."
+    baseline: "Math-20 ExtraTrees (0.8551 ROC-AUC, 0.8482 PR-AUC, 36.9% R@5%FPR)"
+    controlled_variables: "Identical shared_cand_bench_v1 flight-disjoint train/val memmap patches"
+    metrics: [roc_auc, pr_auc, r_at_5pct_fpr, r_at_1pct_fpr, brier_score, cpu_batch20_ms]
+
+  - id: C3_tiny_nas_1k_to_250k_cpu_screen
+    priority: 3
+    est_cpu_minutes: 18
+    ram_gib: 4.0
+    already_completed_do_not_repeat:
+      - "R4 GPU sweep of std_1.5k, std_8k, std_32k, res_136k, res_950k (scratch & DINOv2-distilled)"
+    research_question: "Which 1K-250K architectures (ConvNeXt-micro, SE-ResNet-micro, InvertedResidual-micro, Dual-Branch Math+CNN, Depthwise-3x3/5x5) maximize accuracy per millisecond on CPU?"
+    hypothesis: "A 25K-80K Dual-Branch (3-conv spatial + Math-20 feature fusion) or SE-Standard CNN beats pure 136K ResNet scratch (0.7833) on CPU."
+    baseline: "R4 Std-32K scratch (0.7926) & ResNet-136K scratch (0.7833)"
+    controlled_variables: "Identical shared_cand_bench_v1 patches, 12-ep screening -> 35-ep promotion for top 3, 8 CPU threads"
+    metrics: [params, conv_bn_ops, roc_auc, r_at_5pct_fpr, onnx_total_kb, cpu_t8_ms]
+
+  - id: C4_cached_teacher_distillation_and_frozen_probes
+    priority: 4
+    est_cpu_minutes: 12
+    ram_gib: 4.0
+    already_completed_do_not_repeat:
+      - "Linear LogReg probe on DINOv2-base (0.9383 AUC) and SigLIP-base (0.9055 AUC); R4 KL+CE distillation into Std-32K (0.8198) and ResNet-136K (0.8434)"
+    research_question: "Using already-cached DINOv2/YOLO teacher outputs on CPU only, do nonlinear probes (2-layer MLP, RBF-SVM, cosine prototype) + feature-alignment distillation (L2/cosine + KL + GT CE) close the remaining gap from 0.8434 toward 0.9383?"
+    hypothesis: "Adding intermediate cosine feature alignment + temperature sweep (T=2,4,6) to GT+KL distillation lifts 32K-136K students by +2-4pp AUC on CPU."
+    baseline: "R4 ResNet-136K distilled (0.8434 AUC) & Std-32K distilled (0.8198 AUC)"
+    controlled_variables: "Cached dinov2_base_wisard_p2_crops_v1.memmap & shared_cand_bench_v1, GT supervision always retained"
+    metrics: [roc_auc, pr_auc, r_at_5pct_fpr, distillation_gain_over_scratch]
+
+  - id: C5_temporal_tracking_kalman_gru_verifier
+    priority: 5
+    est_cpu_minutes: 16
+    ram_gib: 4.0
+    already_completed_do_not_repeat:
+      - "Centroid nearest-neighbor tracking + cooldown/EMA sweep on FHL_0565 (hits3_cooldown20_ema05: 13 unique FA, 269 spatial FA, 14/17 episode recall)"
+    research_question: "Does a constant-velocity Kalman filter + tiny 10K-param GRU track-level classifier (operating on 5-frame score/position/size/velocity trajectories) sharply reduce FHL_0565 false-alert tracks without hurting human TTFD?"
+    hypothesis: "True humans exhibit coherent motion/scale persistence while thermal clutter flickers; a Kalman+GRU track verifier cuts FHL_0565 spatially associated FA events by >50% at >=82% episode recall."
+    baseline: "Centroid tracker hits3_cooldown20_ema05 (14/17 recall, 1.0fr TTFD, 13 unique FA, 269 spatial FA)"
+    controlled_variables: "Complete chronological p2_val flights (Carnation_0024, FHL_0565, Baker_1), strict flight-disjoint track training"
+    metrics: [episode_recall, median_ttfd_frames, false_alarm_frames, unique_fa_events, spatially_associated_fa_events, track_precision]
+
+  - id: C6_comprehensive_failure_analysis
+    priority: 6
+    est_cpu_minutes: 10
+    ram_gib: 3.0
+    already_completed_do_not_repeat:
+      - "Wave 5 FP diagnostics on FHL_0404 and FP5 BIRDSAI intensity/size histogram"
+    research_question: "What exact physical/visual regimes cause misses and false alarms across all p2_val flights, target-size bins (<16px, 16-32px, >=32px), and external datasets (FPIR, HIT-UAV, BIRDSAI diagnostic)?"
+    hypothesis: "Quantifying SNR, local thermal contrast, target area, and clutter entropy per failure mode separates sensor-limited misses from model-solvable errors."
+    baseline: "Aggregate flight-level mAP50 and BIRDSAI 0-4.56% recall"
+    controlled_variables: "Validation and diagnostic sets only (no tuning on frozen test sets)"
+    metrics: [miss_taxonomy_by_size_and_snr, fp_taxonomy_by_flight, recoverable_vs_sensor_limited_fraction]
+
+  - id: C7_adaptive_perception_and_math_neural_fusion
+    priority: 7
+    est_cpu_minutes: 12
+    ram_gib: 4.0
+    already_completed_do_not_repeat:
+      - "R1 static parallel fusion (69.4% R@5%FPR) and RF14->DINOv2 cascade"
+    research_question: "Does fusing fine-scale math candidates (C1) with lightweight dense neural proposals (F2/F3 ONNX) + uncertainty-gated escalation beat either candidate source alone on complete p2_val flights?"
+    hypothesis: "Union of fine-scale top-hat/DoG + ShallowStride4 proposals lifts Carnation <16px recall while keeping CPU latency <5 ms/frame."
+    baseline: "Pure math cascade (0.81ms, 13.8% Carnation recall) vs pure ShallowStride4 ONNX (2.45ms)"
+    controlled_variables: "Identical 3,902 p2_val frames, end-to-end measured CPU latency"
+    metrics: [fused_candidate_recall, carnation_lt16_recall, episode_recall, e2e_cpu_p50_ms]
+
+  - id: C8_consolidated_pareto_frontier
+    priority: 8
+    est_cpu_minutes: 6
+    ram_gib: 2.0
+    already_completed_do_not_repeat:
+      - "Isolated FP2 ONNX and GPU operator latency tables"
+    research_question: "What is the complete end-to-end Pareto frontier across accuracy (AUC/mAP50/episode recall), actual e2e latency (CPU & GPU), total serialized size (incl. external weights), RAM, and training compute?"
+    hypothesis: "Consolidating all Wave 4B/5, FP1, FP2, FP3 GPU, and FP3-CPU-Research runs reveals the minimum viable perception architecture at every latency tier (1ms, 5ms, 15ms, 80ms)."
+    baseline: "YOLO11s-P2-1280 ceiling vs R1 82ms DINOv2 cascade"
+    controlled_variables: "Unified schema, exact provenance tags, separate validation vs diagnostic reporting"
+    metrics: [pareto_optimal_systems_json, markdown_summary_table]

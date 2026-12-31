@@ -1,30 +1,30 @@
 {
-  "started_utc": "2026-12-31T05:35:51Z",
+  "started_utc": "2026-12-31T05:49:23Z",
   "status": "completed",
   "dog_optimization_bench": {
     "baseline_full": {
-      "n_frames": 300,
-      "p50_ms": 14.75,
-      "p95_ms": 16.41,
-      "center_hit_recall_at_20": 0.9986
+      "n_frames": 3902,
+      "p50_ms": 15.99,
+      "p95_ms": 16.97,
+      "center_hit_recall_at_20": 0.7886
     },
     "full_res_box_approx": {
-      "n_frames": 300,
-      "p50_ms": 5.52,
-      "p95_ms": 6.15,
-      "center_hit_recall_at_20": 0.9959
+      "n_frames": 3902,
+      "p50_ms": 6.32,
+      "p95_ms": 6.74,
+      "center_hit_recall_at_20": 0.7847
     },
     "half_res_dog": {
-      "n_frames": 300,
-      "p50_ms": 1.98,
-      "p95_ms": 2.26,
-      "center_hit_recall_at_20": 0.9986
+      "n_frames": 3902,
+      "p50_ms": 2.14,
+      "p95_ms": 2.33,
+      "center_hit_recall_at_20": 0.7869
     },
     "half_res_box_approx": {
-      "n_frames": 300,
-      "p50_ms": 0.75,
+      "n_frames": 3902,
+      "p50_ms": 0.81,
       "p95_ms": 0.87,
-      "center_hit_recall_at_20": 0.9986
+      "center_hit_recall_at_20": 0.7868
     }
   },
   "fhl0565_fragmentation_study": {
@@ -124,22 +124,25 @@
   "onnx_new_dense_archs_cpu_t8": {
     "shallow_stride4_w24_512x640": {
       "params": 48509,
-      "onnx_kb": 30.4,
-      "cpu_t8_p50_ms": 3.67,
-      "cpu_t8_p95_ms": 3.93
+      "onnx_graph_kb": 30.4,
+      "onnx_total_incl_weights_kb": 218.4,
+      "cpu_t8_p50_ms": 2.45,
+      "cpu_t8_p95_ms": 2.51
     },
     "shallow_stride4_w48_512x640": {
       "params": 192629,
-      "onnx_kb": 30.6,
-      "cpu_t8_p50_ms": 4.49,
-      "cpu_t8_p95_ms": 4.59
+      "onnx_graph_kb": 30.6,
+      "onnx_total_incl_weights_kb": 780.0,
+      "cpu_t8_p50_ms": 4.48,
+      "cpu_t8_p95_ms": 4.53
     },
     "shallow_stride2_w24_512x640": {
       "params": 48509,
-      "onnx_kb": 30.4,
-      "cpu_t8_p50_ms": 7.69,
-      "cpu_t8_p95_ms": 8.06
+      "onnx_graph_kb": 30.4,
+      "onnx_total_incl_weights_kb": 218.4,
+      "cpu_t8_p50_ms": 8.13,
+      "cpu_t8_p95_ms": 8.61
     }
   },
-  "elapsed_minutes": 0.34
+  "elapsed_minutes": 1.83
 }
