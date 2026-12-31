@@ -1,0 +1,30 @@
+campaign: winter_fp4_overnight_u0_u10
+version: "4.2-overnight-12h"
+max_incremental_gpu_hours: 12.00
+gpu_hourly_rate_usd: 4.47
+max_incremental_usd: 53.64
+overall_watchdog_cap_usd: 429.12
+overall_teardown_deadline_utc: "2027-01-02T18:00:00Z"
+hf_cache_dir: "/mnt/scratch/hf_cache"
+output_root: "/mnt/scratch/winter_fp4_overnight_out"
+enriched_corpus_root: "/mnt/scratch/winter_wisard_enriched_v1"
+starts_after_pid: 205556
+gated_meta_repos:
+  - "facebook/dinov3-vitb16-pretrain-lvd1689m"
+  - "facebook/dinov3-vitl16-pretrain-lvd1689m"
+  - "facebook/dinov3-vit7b16-pretrain-lvd1689m"
+  - "facebook/sam3"
+  - "facebook/sam3.1"
+
+stages:
+  - {id: U0_gpu_engine_profile_and_parity, est_h: 0.25, phase: core}
+  - {id: U1_unified_foundation_teacher_screening, est_h: 0.75, phase: core}
+  - {id: U2_domain_supervised_teacher_ceilings_p2_and_p3, est_h: 1.25, phase: core}
+  - {id: U3_wisard_enriched_v1_single_pass_cache, est_h: 1.50, phase: core}
+  - {id: U4_real_candidate_verification_and_supervision_ablation, est_h: 1.25, phase: core}
+  - {id: U5_data_scaling_thermal_ssl_and_temporal_substitution, est_h: 1.00, phase: core}
+  - {id: U6_integrated_human_discovery_pipeline, est_h: 1.00, phase: core}
+  - {id: U7_promote_strongest_teachers_and_detectors, est_h: 1.50, phase: dynamic_extension}
+  - {id: U8_enriched_seg_feature_and_privileged_rgbt_ablations, est_h: 1.25, phase: dynamic_extension}
+  - {id: U9_real_candidate_jitter_hnm_low_fpr_optimization, est_h: 1.00, phase: dynamic_extension}
+  - {id: U10_multiseed_replication_p3_generalization_and_archive, est_h: 1.25, phase: dynamic_extension}
