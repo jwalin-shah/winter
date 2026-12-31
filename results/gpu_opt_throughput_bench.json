@@ -1,0 +1,52 @@
+[
+  {
+    "name": "baseline_fp32_bs16",
+    "batch_size": 16,
+    "bf16": false,
+    "channels_last": false,
+    "compiled": false,
+    "samples_per_sec": 2416.2,
+    "ms_per_step": 6.62,
+    "peak_vram_mb": 731.4
+  },
+  {
+    "name": "bf16_bs16",
+    "batch_size": 16,
+    "bf16": true,
+    "channels_last": false,
+    "compiled": false,
+    "samples_per_sec": 3345.0,
+    "ms_per_step": 4.78,
+    "peak_vram_mb": 458.4
+  },
+  {
+    "name": "bf16_bs32",
+    "batch_size": 32,
+    "bf16": true,
+    "channels_last": false,
+    "compiled": false,
+    "samples_per_sec": 3233.6,
+    "ms_per_step": 9.9,
+    "peak_vram_mb": 916.1
+  },
+  {
+    "name": "bf16_nhwc_bs32",
+    "batch_size": 32,
+    "bf16": true,
+    "channels_last": true,
+    "compiled": false,
+    "samples_per_sec": 7663.1,
+    "ms_per_step": 4.18,
+    "peak_vram_mb": 876.0
+  },
+  {
+    "name": "bf16_nhwc_compile_bs32",
+    "batch_size": 32,
+    "bf16": true,
+    "channels_last": true,
+    "compiled": true,
+    "samples_per_sec": 8572.6,
+    "ms_per_step": 3.73,
+    "peak_vram_mb": 734.3
+  }
+]
