@@ -185,3 +185,40 @@ def build_crop_verifier(arch: str, width: int, in_ch: int = 1) -> nn.Module:
 
         return _MS(in_ch, width)
     raise ValueError(f"Unknown arch: {arch}")
+
+
+class SmallStandardHeatmapDetector(nn.Module):
+    """Low-op-count Standard Conv stride-4 dense heatmap & LTRB box detector (beats Ghost on launch overhead)."""
+
+    def __init__(self, in_ch: int = 1, base_ch: int = 32):
+        super().__init__()
+        self.s2d = SpaceToDepth(2)  # H/2, W/2, 4*in_ch
+        self.enc1 = nn.Sequential(
+            nn.Conv2d(in_ch * 4, base_ch, 3, stride=2, padding=1, bias=False),  # H/4
+            nn.BatchNorm2d(base_ch), nn.SiLU(inplace=True),
+            nn.Conv2d(base_ch, base_ch, 3, stride=1, padding=1, bias=False),
+            nn.BatchNorm2d(base_ch), nn.SiLU(inplace=True),
+        )
+        self.enc2 = nn.Sequential(
+            nn.Conv2d(base_ch, base_ch * 2, 3, stride=2, padding=1, bias=False),  # H/8
+            nn.BatchNorm2d(base_ch * 2), nn.SiLU(inplace=True),
+            nn.Conv2d(base_ch * 2, base_ch * 2, 3, stride=1, padding=1, bias=False),
+            nn.BatchNorm2d(base_ch * 2), nn.SiLU(inplace=True),
+        )
+        self.lat2 = nn.Conv2d(base_ch * 2, base_ch, 1)
+        self.fuse = nn.Sequential(
+            nn.Conv2d(base_ch * 2, base_ch, 3, padding=1, bias=False),
+            nn.BatchNorm2d(base_ch), nn.SiLU(inplace=True),
+        )
+        self.hm_head = nn.Conv2d(base_ch, 1, 1)
+        self.box_head = nn.Conv2d(base_ch, 4, 1)
+
+    def encode_features(self, x: torch.Tensor) -> torch.Tensor:
+        p2 = self.enc1(self.s2d(x))
+        p3 = self.enc2(p2)
+        u3 = F.interpolate(self.lat2(p3), size=p2.shape[-2:], mode="bilinear", align_corners=False)
+        return self.fuse(torch.cat([p2, u3], dim=1))
+
+    def forward(self, x: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
+        feat = self.encode_features(x)
+        return self.hm_head(feat), F.softplus(self.box_head(feat))
