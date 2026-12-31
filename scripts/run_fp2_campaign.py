@@ -238,10 +238,11 @@ def stage_s1_true_hae_ghost_full(raw_by_id: Dict[str, Any], p2_doc: Dict[str, An
             sx1, sy1 = x1 * W_O / ow, y1 * H_O / oh
             sx2, sy2 = x2 * W_O / ow, y2 * H_O / oh
             cx, cy = 0.5 * (sx1 + sx2), 0.5 * (sy1 + sy2)
-            # Smooth Gaussian splat (sigma=1.5) for CenterNet focal loss
+            # Smooth Gaussian splat (sigma=1.5) + exact 1.0 peak at integer center for CenterNet focal loss
             gauss = np.exp(-((xx - cx) ** 2 + (yy - cy) ** 2) / (2.0 * 1.5 ** 2))
             hm = np.maximum(hm, gauss.astype(np.float32))
             ix, iy = int(np.clip(round(cx), 0, W_O - 1)), int(np.clip(round(cy), 0, H_O - 1))
+            hm[iy, ix] = 1.0
             ltrb[0, iy, ix] = max(0.5, cx - sx1)
             ltrb[1, iy, ix] = max(0.5, cy - sy1)
             ltrb[2, iy, ix] = max(0.5, sx2 - cx)
@@ -296,6 +297,7 @@ def stage_s1_true_hae_ghost_full(raw_by_id: Dict[str, Any], p2_doc: Dict[str, An
     ov_pm = torch.from_numpy(np.stack([i[3] for i in ov_items])).cuda()
 
     m_ov = TrueHaeGhostDetector(1, 32).cuda()
+    nn.init.constant_(m_ov.hm_head.bias, -2.19)
     opt_ov = torch.optim.AdamW(m_ov.parameters(), lr=5e-3)
     losses_ov = []
     for _ in range(150):
@@ -351,6 +353,7 @@ def stage_s1_true_hae_ghost_full(raw_by_id: Dict[str, Any], p2_doc: Dict[str, An
         return {"mAP50": m["mAP50"], "R_at_0.10": m["recall_at_fixed_fppf"]["recall_at_0.1_fppf"], "NegFP": m["negative_only_frames"]["fp_per_negative_frame"]}
 
     def _train_20ep(model: TrueHaeGhostDetector, tag: str, do_ssl: bool = False):
+        nn.init.constant_(model.hm_head.bias, -2.19)
         t_s = time.time()
         rng = np.random.default_rng(42)
         if do_ssl:
