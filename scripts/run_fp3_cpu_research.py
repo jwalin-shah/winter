@@ -414,7 +414,7 @@ def track_c4_cached_teacher(raw_by_id: Dict[str, Any], p2_doc: Dict[str, Any], s
         fls = np.array(meta.get("flight_ids", ["f0"] * len(y)))
         uniq_fl = sorted(set(fls.tolist()))
         val_fl = set(uniq_fl[-max(1, len(uniq_fl) // 5) :])
-        va_m = np.array([f in val_fl for f in fls])
+        va_m = np.array([f in val_fl for f in fls], dtype=bool)
         tr_m = ~va_m
         if len(y) == len(emb) and tr_m.sum() > 20 and va_m.sum() > 20 and len(set(y[va_m].tolist())) == 2:
             for pname, clf in [
