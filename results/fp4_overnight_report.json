@@ -1,0 +1,95 @@
+{
+  "campaign": "winter_fp4_overnight_u0_u10",
+  "mode": "live_12h_overnight",
+  "started_utc": "2026-12-31T07:56:22Z",
+  "max_gpu_hours": 12.0,
+  "stage_statuses": {
+    "U0_gpu_engine_profile_and_parity": "completed",
+    "U1_unified_foundation_teacher_screening": "completed",
+    "U2_domain_supervised_teacher_ceilings_p2_and_p3": "failed"
+  },
+  "stages": {
+    "U0_gpu_engine_profile_and_parity": {
+      "status": "completed",
+      "vram_cache_stats": {
+        "n_frames": 1024,
+        "shape_hw": [
+          512,
+          640
+        ],
+        "device": "cuda",
+        "vram_mb": 320.0,
+        "decode_seconds": 0.98
+      },
+      "bs64": {
+        "batch_size": 64,
+        "samples_per_sec": 8006.3,
+        "peak_vram_mb": 1672.8
+      },
+      "bs128": {
+        "batch_size": 128,
+        "samples_per_sec": 7594.6,
+        "peak_vram_mb": 2965.3
+      },
+      "parallel_3stream_wall_s": 0.6,
+      "parallel_3stream_agg_samples_per_sec": 8833.7
+    },
+    "U1_unified_foundation_teacher_screening": {
+      "status": "completed",
+      "gated_access_checked": {
+        "facebook/dinov3-vitb16-pretrain-lvd1689m": false,
+        "facebook/dinov3-vitl16-pretrain-lvd1689m": false,
+        "facebook/sam3": false,
+        "facebook/sam3.1": false
+      },
+      "crop_teachers": {
+        "dinov2_large": {
+          "repo": "facebook/dinov2-large",
+          "ms_per_crop_bf16": 0.969,
+          "wall_s": 9.7,
+          "roc_auc": 0.9185,
+          "pr_auc": 0.9068,
+          "r_at_5pct_fpr": 0.613,
+          "r_at_1pct_fpr": 0.265,
+          "r_at_0_5pct_fpr": 0.103,
+          "brier": 0.1185
+        },
+        "dinov2_giant": {
+          "repo": "facebook/dinov2-giant",
+          "ms_per_crop_bf16": 1.966,
+          "wall_s": 17.2,
+          "roc_auc": 0.9353,
+          "pr_auc": 0.928,
+          "r_at_5pct_fpr": 0.644,
+          "r_at_1pct_fpr": 0.332,
+          "r_at_0_5pct_fpr": 0.181,
+          "brier": 0.1053
+        },
+        "siglip2_so400m": {
+          "repo": "google/siglip2-so400m-patch14-384",
+          "status": "failed",
+          "error": "'BaseModelOutputWithPooling' object has no attribute 'float'"
+        }
+      },
+      "zero_shot_detectors": {
+        "grounding_dino_base_native": {
+          "n_frames": 150,
+          "p50_ms": 80.34,
+          "center_hit_recall": 0.5541,
+          "neg_frame_total_fp": 24
+        },
+        "grounding_dino_base_tiled2x2": {
+          "n_frames": 150,
+          "p50_ms": 315.0,
+          "center_hit_recall": 0.586,
+          "neg_frame_total_fp": 37
+        }
+      }
+    }
+  },
+  "failed": {
+    "U2_domain_supervised_teacher_ceilings_p2_and_p3": "'l'"
+  },
+  "actual_elapsed_gpu_hours": 0.0367,
+  "actual_est_usd": 0.16
+}
