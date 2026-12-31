@@ -1,0 +1,48 @@
+{
+  "started_utc": "2026-12-30T20:42:01Z",
+  "complete_val_flight_anomaly_burden": {
+    "210529_Carnation_Enterprise_IR_0024": {
+      "frames": 740,
+      "neg_frames": 4,
+      "total_cands": 14800,
+      "neg_cands": 80,
+      "gt_humans": 1714,
+      "center_hits_20": 371,
+      "mean_cands_per_frame": 20.0,
+      "mean_cands_per_neg_frame": 20.0,
+      "center_hit_recall_at_20": 0.2165
+    },
+    "210924_FHL_Enterprise_IR_0565": {
+      "frames": 982,
+      "neg_frames": 270,
+      "total_cands": 19640,
+      "neg_cands": 5400,
+      "gt_humans": 1166,
+      "center_hits_20": 1073,
+      "mean_cands_per_frame": 20.0,
+      "mean_cands_per_neg_frame": 20.0,
+      "center_hit_recall_at_20": 0.9202
+    },
+    "220109_Baker_Enterprise_IR_1": {
+      "frames": 2180,
+      "neg_frames": 228,
+      "total_cands": 43600,
+      "neg_cands": 4560,
+      "gt_humans": 5261,
+      "center_hits_20": 5248,
+      "mean_cands_per_frame": 20.0,
+      "mean_cands_per_neg_frame": 20.0,
+      "center_hit_recall_at_20": 0.9975
+    }
+  },
+  "classical_jittered_hard_neg_aucs": {
+    "logreg": 0.779,
+    "random_forest": 0.937,
+    "hist_gb": 0.954
+  },
+  "flight_disjoint_scratch_cnn_jittered_vs_hard_neg_aucs": {
+    "tiny_cnn_25k_scratch": 0.9104,
+    "eff_dw_cnn_25k_scratch": 0.8387
+  },
+  "elapsed_minutes": 1.97
+}
