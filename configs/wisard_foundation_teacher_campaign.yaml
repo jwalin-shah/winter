@@ -1,0 +1,127 @@
+campaign: winter_foundation_teacher_and_wisard_enriched
+version: "1.0"
+primary_dataset: "WiSARD (flight-disjoint p2_train 16,505 IR / 13,253 RGB + p2_val 3,902 IR / 4,234 RGB; frozen p2_test untouched)"
+schema: "winter/data/wisard_enriched_schema.py (wisard_enriched_v1.0)"
+immutability_policy: "Original GT annotations are never modified; all pseudo-labels carry provenance and verification_status=unverified_proposal."
+
+teacher_inventory:
+  open_immediate_h200_ready:
+    - id: "facebook/dinov2-base"
+      status: "cached_and_evaluated_crops (0.9383 AUC)"
+      license: "apache-2.0"
+      h200_vram_gb: 1.5
+      tasks: [candidate_classification, dense_patch_embeddings]
+    - id: "facebook/dinov2-large"
+      status: "open_ready"
+      license: "apache-2.0"
+      h200_vram_gb: 3.0
+      tasks: [candidate_classification, dense_patch_embeddings]
+    - id: "facebook/dinov2-giant"
+      status: "open_ready"
+      license: "apache-2.0"
+      h200_vram_gb: 6.5
+      tasks: [candidate_classification, dense_patch_embeddings]
+    - id: "google/siglip2-so400m-patch14-384"
+      status: "open_ready"
+      license: "apache-2.0"
+      h200_vram_gb: 3.5
+      tasks: [candidate_classification, zero_shot_text_scoring, rgbt_alignment]
+    - id: "google/siglip2-large-patch16-384"
+      status: "open_ready"
+      license: "apache-2.0"
+      h200_vram_gb: 3.0
+      tasks: [candidate_classification, zero_shot_text_scoring]
+    - id: "IDEA-Research/grounding-dino-base"
+      status: "open_ready"
+      license: "apache-2.0"
+      h200_vram_gb: 3.0
+      tasks: [full_image_detection, tiled_2x2_detection, missing_human_proposals]
+    - id: "google/owlv2-large-patch14-ensemble"
+      status: "open_ready"
+      license: "apache-2.0"
+      h200_vram_gb: 4.0
+      tasks: [full_image_detection, tiled_2x2_detection, open_vocab_proposals]
+    - id: "facebook/sam2.1-hiera-large"
+      status: "open_ready (fallback for gated SAM 3 / 3.1)"
+      license: "apache-2.0"
+      h200_vram_gb: 4.5
+      tasks: [segmentation_masks, temporal_mask_tracking, box_refinement]
+    - id: "YOLO11l/x-P2 (Ultralytics COCO full-backbone)"
+      status: "open_ready (YOLO11s-P2 0.6292 val already trained)"
+      license: "agpl-3.0"
+      h200_vram_gb: 48.0
+      tasks: [full_image_detection, hard_negatives, dense_logit_distillation]
+    - id: "PekingU/rtdetr_v2_r101vd"
+      status: "open_ready (run in FP32 to avoid Wave 5 FP16 NaN)"
+      license: "apache-2.0"
+      h200_vram_gb: 14.0
+      tasks: [full_image_detection, transformer_teacher_ensemble]
+    - id: "ustc-community/dfine-xlarge-obj2coco"
+      status: "open_ready"
+      license: "apache-2.0"
+      h200_vram_gb: 10.0
+      tasks: [full_image_detection, box_refinement]
+    - id: "allenai/Molmo-7B-D-0924"
+      status: "open_ready"
+      license: "apache-2.0"
+      h200_vram_gb: 18.0
+      tasks: [pointing_missing_humans, pose_occlusion_proposals, selective_vlm]
+    - id: "allenai/Molmo2-8B"
+      status: "open_ready"
+      license: "apache-2.0"
+      h200_vram_gb: 20.0
+      tasks: [pointing_missing_humans, pose_occlusion_proposals, temporal_vlm]
+    - id: "Qwen/Qwen3-VL-8B-Instruct"
+      status: "open_ready"
+      license: "apache-2.0"
+      h200_vram_gb: 20.0
+      tasks: [candidate_classification, pose_occlusion_proposals, rgbt_reasoning]
+    - id: "HAE-S-IR & HAE-N-IR-EXT-KDF"
+      status: "cached (/mnt/scratch/winter_external/hae/)"
+      license: "mit/open-research"
+      h200_vram_gb: 1.0
+      tasks: [thermal_specific_detection, hud_masked_baseline]
+
+  gated_requires_meta_hf_access_and_token:
+    - id: "facebook/dinov3-vitb16-pretrain-lvd1689m"
+      gated: "manual"
+      h200_vram_gb: 2.0
+    - id: "facebook/dinov3-vitl16-pretrain-lvd1689m"
+      gated: "manual"
+      h200_vram_gb: 4.0
+    - id: "facebook/dinov3-vit7b16-pretrain-lvd1689m"
+      gated: "manual"
+      h200_vram_gb: 16.0
+    - id: "facebook/sam3"
+      gated: "manual"
+      h200_vram_gb: 6.0
+    - id: "facebook/sam3.1"
+      gated: "manual"
+      h200_vram_gb: 6.0
+
+storage_requirements_full_wisard_enriched:
+  available_nvme_scratch_tb: 4.3
+  estimated_total_gb: 48.0
+  breakdown_gb:
+    original_gt_and_jsonl_annotations_20407_ir_17487_rgb: 1.2
+    dense_patch_embeddings_fp16_memmap_dinov2_siglip2: 28.0
+    segmentation_masks_rle_sam2_sam3: 3.5
+    detector_logits_boxes_and_hard_negatives: 2.3
+    hf_teacher_weights_cache_open_plus_gated: 130.0  # on /mnt/scratch/hf_cache (4.3 TB free)
+
+proposed_execution_phases:
+  - phase: "Phase 1 — Flight-Disjoint Dev Screening (300 stratified p2_val frames + 2,000 cand crops)"
+    est_gpu_hours: 0.75
+    est_usd: 3.35
+    goal: "Measure actual throughput (ms/frame), R@1%FPR, full-image vs 2x2 tiled recall, and mask IoU across all open teachers (plus DINOv3/SAM3 if HF_TOKEN granted); prune weak teachers before full-corpus run."
+  - phase: "Phase 2 — Full-Corpus WiSARD-Enriched Generation (16,505 IR train + 13,253 RGB train + dev)"
+    est_gpu_hours: 2.25
+    est_usd: 10.06
+    goal: "Run only top-screened teachers to build versioned WiSARD-Enriched v1.0 JSONL + FP16 memmaps (strictly excluding frozen p2_test)."
+  - phase: "Phase 3 — Privileged RGB-T, Multi-Teacher, Feature & Segmentation-Assisted Distillation"
+    est_gpu_hours: 2.50
+    est_usd: 11.18
+    goal: "Train lightweight thermal-only students using (a) privileged RGB+IR teacher features on exact 1,620/2,180 pairs, (b) multi-teacher ensemble logits, (c) dense spatial feature alignment, and (d) SAM mask auxiliary supervision."
+  total_proposed_gpu_hours: 5.50
+  total_proposed_est_usd: 24.59
+  status: "PREPARED_AWAITING_FP3_COMPLETION_AND_EXPLICIT_AUTHORIZATION"
