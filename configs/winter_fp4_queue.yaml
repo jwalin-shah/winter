@@ -1,0 +1,80 @@
+campaign: winter_fp4_wisard_controlled_intelligence
+version: "4.0"
+primary_environment: "WiSARD (flight-disjoint p2_train 26 flights / p2_val 3 flights + 3-fold dev CV; frozen p2_test 3,677 frames untouched)"
+external_transfer_only: ["ForestPersonsIR", "HIT-UAV", "BIRDSAI (diagnostic)"]
+hardware_engine: "winter/training/fast_gpu_engine.py (VRAMDatasetCache 6.7 GiB uint8 + BF16 + NHWC + torch.compile + ParallelGPUExperimentRunner)"
+priority_metrics: [r_at_1pct_fpr, r_at_0_5pct_fpr, episode_recall, spatially_associated_fa_events, median_ttfd_frames, e2e_latency_ms, total_artifact_kb]
+
+teacher_inventory_audit:
+  already_cached_on_h200:
+    - name: "facebook/dinov2-base"
+      status: "cached_and_evaluated_on_crops (0.9383 AUC, 64.8% R@5%FPR)"
+      missing: "native-res dense patch-token map, tiled full-frame, RGB & paired RGB-T crops"
+    - name: "google/siglip-base-patch16-384"
+      status: "cached_and_evaluated_on_crops (0.9055 AUC, 53.4% R@5%FPR)"
+      missing: "RGB & paired RGB-T crops, zero-shot text-prompted thermal scoring"
+    - name: "Qwen/Qwen2.5-VL-3B-Instruct"
+      status: "cached_and_evaluated_120_crops (0.7853 AUC, 63.1ms/crop)"
+      missing: "selective escalation on uncertain tracks only, paired RGB-T prompt"
+    - name: "YOLO11s-P2-1280 (COCO full-backbone)"
+      status: "trained_and_evaluated (0.6292 val mAP50, 0.3837 test mAP50)"
+      missing: "cached dense teacher logits/boxes on full p2_train+p2_val for multi-teacher KD"
+    - name: "HAE-S-IR & HAE-N-IR-EXT-KDF"
+      status: "weights_cached (/mnt/scratch/winter_external/hae/), HIT-UAV repro done (0.6935 / 0.5266)"
+      missing: "clean WiSARD p2_val teacher cache after HUD masking"
+  missing_teachers_to_benchmark_in_T0:
+    - name: "openai/clip-vit-large-patch14-336"
+      role: "Contrastive vision-language teacher (crops + tiled RGB/IR)"
+    - name: "facebook/dinov2-large"
+      role: "Higher-capacity self-supervised ViT teacher (dense patch + CLS)"
+    - name: "IDEA-Research/grounding-dino-tiny"
+      role: "Open-vocabulary zero-shot detector (native-res + 2x2 tiled)"
+    - name: "facebook/sam2.1-hiera-small"
+      role: "Mask/proposal teacher (box-prompted & auto-mask on thermal + RGB)"
+    - name: "RT-DETR-L (FP32 fixed, AMP disabled on empty frames)"
+      role: "Transformer detector teacher (fixes Wave 5 FP16 NaN)"
+    - name: "allenai/Molmo-7B-D-0924 (4-bit/BF16 selective VLM)"
+      role: "Pointing & human-verification VLM teacher (selective crops + full-frame pointing)"
+
+execution_order_and_compute_estimates:
+  - stage: T0_comprehensive_teacher_benchmark_and_cache
+    est_gpu_hours: 1.50
+    est_usd: 6.71
+    scope: "Benchmark all 10 teachers under matched WiSARD protocols (native-res, 2x2 tiled, candidate crops, RGB, thermal, exact 1,620/2,180 RGB-T pairs); persist versioned Teacher Evidence Cache (predictions, logits, embeddings, boxes, masks) strictly split by train/dev/test."
+    answers_questions: [Q4, Q9]
+
+  - stage: Q1_Q2_Q3_physical_limits_capacity_and_math_substitution
+    est_gpu_hours: 1.25
+    est_usd: 5.59
+    scope: "VRAM-resident parallel sweep (100 -> 10M params, 3-fold flight-disjoint dev CV) comparing pure neural vs Dual-Branch Math+CNN vs controlled physical perturbations (size, delta-T, noise, bg_std)."
+    existing_coverage: "R4 (1K-1M), C3/C10/C11 (100-25K), C14 causal math injection"
+    missing_evidence: "Full-frame dense capacity scaling (50K -> 10M) & causal neural sensitivity curves"
+    answers_questions: [Q1, Q2, Q3]
+
+  - stage: Q4_Q5_multiteacher_and_progressive_distillation
+    est_gpu_hours: 1.25
+    est_usd: 5.59
+    scope: "Distill T0 Teacher Evidence Cache (DINOv2-L + SigLIP + CLIP + YOLO11s-P2 + SAM2 masks) via single-teacher, multi-teacher ensemble, and progressive chains into <5ms dense & crop models (GT always retained)."
+    existing_coverage: "R4 DINOv2->32K/136K (+6.0pp), F3 YOLO->dense, C10 CPU progressive KD"
+    missing_evidence: "Multi-teacher dense+mask distillation & cross-teacher transfer ranking"
+    answers_questions: [Q4, Q5]
+
+  - stage: Q6_Q7_data_scaling_diversity_and_thermal_ssl
+    est_gpu_hours: 1.25
+    est_usd: 5.59
+    scope: "Matched-compute data scaling (quantity, flight diversity, label-noise/quality) + Masked/Contrastive/JEPA-style thermal SSL on VRAM-resident WiSARD frames (excluding pixel-MSE already falsified in R5)."
+    existing_coverage: "Wave 5 B3 (1/10/100% diversity vs difficult), R5 MSE negative (-7.0pp), F5 NT-Xent"
+    missing_evidence: "Controlled quality/diversity factorial & multi-seed SSL vs scratch on 3-fold dev CV"
+    answers_questions: [Q6, Q7]
+
+  - stage: Q8_Q9_Q10_temporal_rgbt_and_adaptive_mission_pipeline
+    est_gpu_hours: 1.50
+    est_usd: 6.71
+    scope: "Multi-frame evidence accumulation (1, 3, 5, 10 frames) substituting for parameter count; exact paired RGB-T (1,620 train / 2,180 val) early/mid/late fusion; matched-compute adaptive mission pipeline vs conventional YOLO11s-P2."
+    existing_coverage: "F4 4-system replay, F6 exact RGB-T late fusion, C5/C13 Kalman+GRU"
+    missing_evidence: "Matched-FLOPs multi-frame tiny-CNN vs single-frame large-YOLO & full RGB-T feature fusion"
+    answers_questions: [Q8, Q9, Q10]
+
+total_proposed_fp4_gpu_hours: 6.75
+total_proposed_fp4_est_usd: 30.17
+status: "PREPARED_AWAITING_AUTHORIZATION_DO_NOT_LAUNCH_UNTIL_FP3_DONE_AND_APPROVED"
