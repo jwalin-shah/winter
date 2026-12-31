@@ -300,7 +300,7 @@ def stage_s1_true_hae_ghost_full(raw_by_id: Dict[str, Any], p2_doc: Dict[str, An
     nn.init.constant_(m_ov.hm_head.bias, -2.19)
     opt_ov = torch.optim.AdamW(m_ov.parameters(), lr=5e-3)
     losses_ov = []
-    for _ in range(150):
+    for _ in range(300):
         hl, bp = m_ov(ov_x)
         loss = _focal_and_box_loss(hl, bp, ov_hm, ov_lb, ov_pm)
         opt_ov.zero_grad(); loss.backward(); opt_ov.step()

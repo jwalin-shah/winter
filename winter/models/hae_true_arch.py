@@ -119,7 +119,7 @@ class TrueHaeGhostDetector(nn.Module):
 
     def forward(self, x: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
         feat = self.encode_features(x)
-        return self.hm_head(feat), F.relu(self.box_head(feat))
+        return self.hm_head(feat), F.softplus(self.box_head(feat))
 
 
 def build_crop_verifier(arch: str, width: int, in_ch: int = 1) -> nn.Module:
