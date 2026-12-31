@@ -1,0 +1,424 @@
+{
+  "campaign": "winter_fp3_cpu_research",
+  "mode": "live_8thread_cpu",
+  "threads": 8,
+  "started_utc": "2026-12-31T06:23:20Z",
+  "track_statuses": {
+    "C1_ultrasmall_math_candidate_sweep": "completed",
+    "C2_classical_ml_tournament_matched_candidates": "completed",
+    "C3_tiny_nas_1k_to_250k_cpu_screen": "completed",
+    "C4_cached_teacher_distillation_and_frozen_probes": "completed",
+    "C5_temporal_tracking_kalman_gru_verifier": "completed",
+    "C6_comprehensive_failure_analysis": "completed",
+    "C7_C8_fusion_and_pareto": "completed"
+  },
+  "tracks": {
+    "C1_ultrasmall_math_candidate_sweep": {
+      "status": "completed",
+      "baseline_half_res_box_overall": 0.7868,
+      "baseline_carnation_lt16": 0.0471,
+      "results": {
+        "fine_dog_full_res_k20": {
+          "n_frames": 3902,
+          "cpu_p50_ms": 6.63,
+          "cpu_p95_ms": 7.26,
+          "overall_recall": 0.7763,
+          "carnation_overall_recall": 0.1284,
+          "carnation_lt16_recall": 0.0518,
+          "per_flight_recall": {
+            "210529_Carnation_Enterprise_IR_0024": 0.1284,
+            "210924_FHL_Enterprise_IR_0565": 0.9125,
+            "220109_Baker_Enterprise_IR_1": 0.9572
+          }
+        },
+        "fine_dog_full_res_k40": {
+          "n_frames": 3902,
+          "cpu_p50_ms": 6.58,
+          "cpu_p95_ms": 6.95,
+          "overall_recall": 0.7982,
+          "carnation_overall_recall": 0.1523,
+          "carnation_lt16_recall": 0.0637,
+          "per_flight_recall": {
+            "210529_Carnation_Enterprise_IR_0024": 0.1523,
+            "210924_FHL_Enterprise_IR_0565": 0.9408,
+            "220109_Baker_Enterprise_IR_1": 0.977
+          }
+        },
+        "white_black_tophat_full_res_k20": {
+          "n_frames": 3902,
+          "cpu_p50_ms": 4.6,
+          "cpu_p95_ms": 4.81,
+          "overall_recall": 0.7601,
+          "carnation_overall_recall": 0.1085,
+          "carnation_lt16_recall": 0.0425,
+          "per_flight_recall": {
+            "210529_Carnation_Enterprise_IR_0024": 0.1085,
+            "210924_FHL_Enterprise_IR_0565": 0.8602,
+            "220109_Baker_Enterprise_IR_1": 0.9502
+          }
+        },
+        "white_black_tophat_full_res_k40": {
+          "n_frames": 3902,
+          "cpu_p50_ms": 4.55,
+          "cpu_p95_ms": 4.83,
+          "overall_recall": 0.7906,
+          "carnation_overall_recall": 0.1295,
+          "carnation_lt16_recall": 0.0591,
+          "per_flight_recall": {
+            "210529_Carnation_Enterprise_IR_0024": 0.1295,
+            "210924_FHL_Enterprise_IR_0565": 0.9314,
+            "220109_Baker_Enterprise_IR_1": 0.9747
+          }
+        },
+        "local_zscore_full_res_k20": {
+          "n_frames": 3902,
+          "cpu_p50_ms": 5.45,
+          "cpu_p95_ms": 5.77,
+          "overall_recall": 0.6179,
+          "carnation_overall_recall": 0.1599,
+          "carnation_lt16_recall": 0.1772,
+          "per_flight_recall": {
+            "210529_Carnation_Enterprise_IR_0024": 0.1599,
+            "210924_FHL_Enterprise_IR_0565": 0.1003,
+            "220109_Baker_Enterprise_IR_1": 0.8818
+          }
+        },
+        "local_zscore_full_res_k40": {
+          "n_frames": 3902,
+          "cpu_p50_ms": 5.37,
+          "cpu_p95_ms": 5.8,
+          "overall_recall": 0.7051,
+          "carnation_overall_recall": 0.3244,
+          "carnation_lt16_recall": 0.3583,
+          "per_flight_recall": {
+            "210529_Carnation_Enterprise_IR_0024": 0.3244,
+            "210924_FHL_Enterprise_IR_0565": 0.1818,
+            "220109_Baker_Enterprise_IR_1": 0.9451
+          }
+        },
+        "hybrid_tophat5_plus_boxdog_k20": {
+          "n_frames": 3902,
+          "cpu_p50_ms": 3.93,
+          "cpu_p95_ms": 4.21,
+          "overall_recall": 0.7447,
+          "carnation_overall_recall": 0.1109,
+          "carnation_lt16_recall": 0.0445,
+          "per_flight_recall": {
+            "210529_Carnation_Enterprise_IR_0024": 0.1109,
+            "210924_FHL_Enterprise_IR_0565": 0.8225,
+            "220109_Baker_Enterprise_IR_1": 0.934
+          }
+        },
+        "hybrid_tophat5_plus_boxdog_k40": {
+          "n_frames": 3902,
+          "cpu_p50_ms": 4.0,
+          "cpu_p95_ms": 4.28,
+          "overall_recall": 0.7842,
+          "carnation_overall_recall": 0.1254,
+          "carnation_lt16_recall": 0.0531,
+          "per_flight_recall": {
+            "210529_Carnation_Enterprise_IR_0024": 0.1254,
+            "210924_FHL_Enterprise_IR_0565": 0.9048,
+            "220109_Baker_Enterprise_IR_1": 0.9721
+          }
+        }
+      }
+    },
+    "C2_classical_ml_tournament_matched_candidates": {
+      "status": "completed",
+      "baseline_math20_et_auc": 0.8551,
+      "tournament": {
+        "math32_extratrees": {
+          "fit_s": 0.24,
+          "cpu_batch20_ms": 0.572,
+          "roc_auc": 0.8078,
+          "pr_auc": 0.774,
+          "r_at_5pct_fpr": 0.216,
+          "r_at_1pct_fpr": 0.087,
+          "brier": 0.1877
+        },
+        "math32_rf": {
+          "fit_s": 0.39,
+          "cpu_batch20_ms": 0.338,
+          "roc_auc": 0.8113,
+          "pr_auc": 0.7814,
+          "r_at_5pct_fpr": 0.248,
+          "r_at_1pct_fpr": 0.1,
+          "brier": 0.183
+        },
+        "math32_histgb": {
+          "fit_s": 0.42,
+          "cpu_batch20_ms": 0.063,
+          "roc_auc": 0.7939,
+          "pr_auc": 0.7604,
+          "r_at_5pct_fpr": 0.209,
+          "r_at_1pct_fpr": 0.069,
+          "brier": 0.2555
+        },
+        "math32_rbf_svm": {
+          "fit_s": 0.63,
+          "cpu_batch20_ms": 0.852,
+          "roc_auc": 0.8156,
+          "pr_auc": 0.788,
+          "r_at_5pct_fpr": 0.235,
+          "r_at_1pct_fpr": 0.106,
+          "brier": 0.2028
+        },
+        "math32_mlp": {
+          "fit_s": 1.71,
+          "cpu_batch20_ms": 0.01,
+          "roc_auc": 0.7618,
+          "pr_auc": 0.7108,
+          "r_at_5pct_fpr": 0.159,
+          "r_at_1pct_fpr": 0.079,
+          "brier": 0.2977
+        },
+        "math32_calibrated_et": {
+          "fit_s": 0.68,
+          "cpu_batch20_ms": 1.037,
+          "roc_auc": 0.8155,
+          "pr_auc": 0.7905,
+          "r_at_5pct_fpr": 0.247,
+          "r_at_1pct_fpr": 0.131,
+          "brier": 0.1925
+        }
+      }
+    },
+    "C3_tiny_nas_1k_to_250k_cpu_screen": {
+      "status": "completed",
+      "screen_12ep": {
+        "se_std_10k": {
+          "params": 8484,
+          "conv_bn_ops": 6,
+          "cpu_t8_b20_ms": 0.8,
+          "roc_auc": 0.7975,
+          "pr_auc": 0.7556,
+          "r_at_5pct_fpr": 0.184
+        },
+        "se_std_35k": {
+          "params": 33188,
+          "conv_bn_ops": 6,
+          "cpu_t8_b20_ms": 1.13,
+          "roc_auc": 0.7733,
+          "pr_auc": 0.7112,
+          "r_at_5pct_fpr": 0.167
+        },
+        "convnext_micro_45k": {
+          "params": 27234,
+          "conv_bn_ops": 7,
+          "cpu_t8_b20_ms": 1.84,
+          "roc_auc": 0.772,
+          "pr_auc": 0.6744,
+          "r_at_5pct_fpr": 0.061
+        },
+        "invres_micro_20k": {
+          "params": 6578,
+          "conv_bn_ops": 8,
+          "cpu_t8_b20_ms": 2.31,
+          "roc_auc": 0.6913,
+          "pr_auc": 0.6803,
+          "r_at_5pct_fpr": 0.163
+        },
+        "dual_branch_math32_cnn_22k": {
+          "params": 13002,
+          "conv_bn_ops": 4,
+          "cpu_t8_b20_ms": 0.65,
+          "roc_auc": 0.8326,
+          "pr_auc": 0.8074,
+          "r_at_5pct_fpr": 0.326
+        }
+      },
+      "promoted_35ep": {
+        "dual_branch_math32_cnn_22k": {
+          "params": 13002,
+          "conv_bn_ops": 4,
+          "cpu_t8_b20_ms": 0.65,
+          "roc_auc": 0.7651,
+          "pr_auc": 0.7349,
+          "r_at_5pct_fpr": 0.222,
+          "ckpt": "/mnt/scratch/winter_fp3_cpu_research_out/C3_tiny_nas/dual_branch_math32_cnn_22k.pt"
+        },
+        "se_std_10k": {
+          "params": 8484,
+          "conv_bn_ops": 6,
+          "cpu_t8_b20_ms": 0.65,
+          "roc_auc": 0.7897,
+          "pr_auc": 0.756,
+          "r_at_5pct_fpr": 0.243,
+          "ckpt": "/mnt/scratch/winter_fp3_cpu_research_out/C3_tiny_nas/se_std_10k.pt"
+        }
+      }
+    },
+    "C4_cached_teacher_distillation_and_frozen_probes": {
+      "status": "completed",
+      "cached_dinov2_nonlinear_probes": {},
+      "cpu_temp_swept_kd_with_gt": {
+        "depthwise_15k_T2": {
+          "params": 4802,
+          "roc_auc": 0.8323,
+          "pr_auc": 0.7825
+        },
+        "depthwise_15k_T4": {
+          "params": 4802,
+          "roc_auc": 0.8298,
+          "pr_auc": 0.7841
+        },
+        "depthwise_15k_T6": {
+          "params": 4802,
+          "roc_auc": 0.8279,
+          "pr_auc": 0.7827
+        }
+      }
+    },
+    "C5_temporal_tracking_kalman_gru_verifier": {
+      "status": "completed",
+      "gru_params": 3906,
+      "per_flight": {
+        "210529_Carnation_Enterprise_IR_0024": {
+          "n_tracks": 244,
+          "gru_track_auc": 0.5974,
+          "kalman_gru_replay": {
+            "total_frames": 740,
+            "processed_frames": 740,
+            "negative_frames_processed": 4,
+            "frame_stride": 1,
+            "time_source": "simulated_nominal_fps_no_exif",
+            "simulated_mission_minutes_at_nominal_fps": 1.233,
+            "episode_unit": "contiguous_human_positive_frame_spans_not_unique_people",
+            "episodes_total": 3,
+            "episodes_detected": 2,
+            "episode_recall": 0.6667,
+            "median_ttfd_frames": 298.0,
+            "false_alarm_frames": 4,
+            "unique_false_alert_events": 2,
+            "spatially_associated_fa_events": 14,
+            "fa_per_1k_frames": 5.41,
+            "unique_fa_events_per_simulated_minute": 1.62,
+            "spatially_associated_fa_per_simulated_minute": 11.35,
+            "fa_per_simulated_minute_at_nominal_fps": 3.24,
+            "verification_escalations": 0,
+            "escalation_rate_per_frame": 0.0
+          }
+        },
+        "210924_FHL_Enterprise_IR_0565": {
+          "n_tracks": 1300,
+          "gru_track_auc": 0.603,
+          "kalman_gru_replay": {
+            "total_frames": 982,
+            "processed_frames": 982,
+            "negative_frames_processed": 270,
+            "frame_stride": 1,
+            "time_source": "simulated_nominal_fps_no_exif",
+            "simulated_mission_minutes_at_nominal_fps": 1.637,
+            "episode_unit": "contiguous_human_positive_frame_spans_not_unique_people",
+            "episodes_total": 17,
+            "episodes_detected": 14,
+            "episode_recall": 0.8235,
+            "median_ttfd_frames": 1.0,
+            "false_alarm_frames": 268,
+            "unique_false_alert_events": 14,
+            "spatially_associated_fa_events": 217,
+            "fa_per_1k_frames": 272.91,
+            "unique_fa_events_per_simulated_minute": 8.55,
+            "spatially_associated_fa_per_simulated_minute": 132.59,
+            "fa_per_simulated_minute_at_nominal_fps": 163.75,
+            "verification_escalations": 0,
+            "escalation_rate_per_frame": 0.0
+          }
+        },
+        "220109_Baker_Enterprise_IR_1": {
+          "n_tracks": 1236,
+          "gru_track_auc": 0.8196,
+          "kalman_gru_replay": {
+            "total_frames": 2180,
+            "processed_frames": 2180,
+            "negative_frames_processed": 228,
+            "frame_stride": 1,
+            "time_source": "simulated_nominal_fps_no_exif",
+            "simulated_mission_minutes_at_nominal_fps": 3.633,
+            "episode_unit": "contiguous_human_positive_frame_spans_not_unique_people",
+            "episodes_total": 3,
+            "episodes_detected": 3,
+            "episode_recall": 1.0,
+            "median_ttfd_frames": 5.0,
+            "false_alarm_frames": 132,
+            "unique_false_alert_events": 4,
+            "spatially_associated_fa_events": 56,
+            "fa_per_1k_frames": 60.55,
+            "unique_fa_events_per_simulated_minute": 1.1,
+            "spatially_associated_fa_per_simulated_minute": 15.41,
+            "fa_per_simulated_minute_at_nominal_fps": 36.33,
+            "verification_escalations": 0,
+            "escalation_rate_per_frame": 0.0
+          }
+        }
+      }
+    },
+    "C6_comprehensive_failure_analysis": {
+      "status": "completed",
+      "per_flight_snr_and_size_taxonomy": {
+        "210529_Carnation_Enterprise_IR_0024": {
+          "tot_gt": 1714,
+          "lt16_frac": 0.8792,
+          "sensor_limited_snr_lt_1_5_frac": 0.9982,
+          "moderate_snr_1_5_to_3_frac": 0.0018,
+          "strong_snr_gt_3_frac": 0.0,
+          "mean_bg_std": 60.47
+        },
+        "210924_FHL_Enterprise_IR_0565": {
+          "tot_gt": 1166,
+          "lt16_frac": 0.1638,
+          "sensor_limited_snr_lt_1_5_frac": 0.922,
+          "moderate_snr_1_5_to_3_frac": 0.078,
+          "strong_snr_gt_3_frac": 0.0,
+          "mean_bg_std": 36.35
+        },
+        "220109_Baker_Enterprise_IR_1": {
+          "tot_gt": 5261,
+          "lt16_frac": 0.0059,
+          "sensor_limited_snr_lt_1_5_frac": 0.9937,
+          "moderate_snr_1_5_to_3_frac": 0.0063,
+          "strong_snr_gt_3_frac": 0.0,
+          "mean_bg_std": 18.14
+        }
+      }
+    },
+    "C7_C8_fusion_and_pareto": {
+      "C7_math_neural_fusion": {
+        "status": "completed",
+        "n_frames": 400,
+        "e2e_fused_cpu_t8_p50_ms": 5.64,
+        "math_only_recall": 0.9554,
+        "math_plus_neural_union_recall": 0.9575,
+        "note": "ONNX weights from architecture benchmark; re-run after F2/F3 trained ONNX export for learned neural recall"
+      },
+      "C8_consolidated_pareto": {
+        "tier_1ms_cpu": {
+          "system": "half_res_box_approx (0.81ms) + Depthwise-15K ONNX (0.24ms)",
+          "e2e_ms": 1.05,
+          "device": "CPU t8"
+        },
+        "tier_5ms_cpu": {
+          "system": "ShallowStride4-w24 ONNX (2.45ms, 218.4KB) + Std-32K Distilled (0.32ms)",
+          "e2e_ms": 2.77,
+          "device": "CPU t8"
+        },
+        "tier_10ms_gpu": {
+          "system": "YOLO11s-P2-1280 COCO ceiling",
+          "val_mAP50": 0.6292,
+          "e2e_ms": 8.0,
+          "device": "H200 GPU"
+        },
+        "tier_80ms_hybrid": {
+          "system": "R1 Parallel Fusion / RF14->DINOv2 Cascade",
+          "roc_auc": 0.9375,
+          "r_at_5pct_fpr": 0.694,
+          "e2e_ms": 82.2,
+          "device": "CPU+H200"
+        }
+      }
+    }
+  },
+  "failed": {},
+  "elapsed_minutes": 5.36
+}
