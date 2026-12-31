@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-12-31T18:32:56Z",
+  "hard_deadline_utc": "2026-12-31T19:30:00Z",
+  "stages": {
+    "V1_full_corpus_dinov3_embeddings": {
+      "status": "completed",
+      "repo": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+      "splits": {
+        "train": {
+          "n_frames": 16505,
+          "shape": [
+            16505,
+            1024
+          ],
+          "size_mb": 32.24,
+          "minutes": 0.98
+        },
+        "val": {
+          "n_frames": 3902,
+          "shape": [
+            3902,
+            1024
+          ],
+          "size_mb": 7.62,
+          "minutes": 0.21
+        }
+      }
+    }
+  },
+  "failed": {},
+  "elapsed_hours": 0.0235
+}

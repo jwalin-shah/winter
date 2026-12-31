@@ -82,8 +82,50 @@
         "status": "fallback_next",
         "error": "Sam2VideoModel.forward() missing 1 required positional argument: 'inference_session'"
       }
+    },
+    "fixed_yolo11l_p2_p3_and_yolo11x_p2": {
+      "u2_fixed_yolo11l_p2_multisrc_sc": {
+        "gpu_minutes": 156.68,
+        "best_pt": "/mnt/scratch/winter_fp4_overnight_out/meta_unlocked_ext/runs/u2_fixed_yolo11l_p2_multisrc_sc/weights/best.pt",
+        "val_mAP50": 0.7403,
+        "val_R_at_0.10": 0.5927,
+        "val_recall_lt_16": 0.2122,
+        "val_NegFP": 0.6873,
+        "birdsai_inspected_diagnostic": {
+          "frames": 600,
+          "human_gt": 1973,
+          "human_center_hit_recall": 0.0857,
+          "animal_fp": 0,
+          "bg_fp": 148
+        }
+      },
+      "u2_fixed_yolo11l_p3_heldout_loc": {
+        "gpu_minutes": 103.2,
+        "best_pt": "/mnt/scratch/winter_fp4_overnight_out/meta_unlocked_ext/runs/u2_fixed_yolo11l_p3_heldout_loc/weights/best.pt",
+        "val_mAP50": 0.7314,
+        "val_R_at_0.10": 0.6182,
+        "val_recall_lt_16": 0.0352,
+        "val_NegFP": 0.3641,
+        "p3_mterie_locked_test_mAP50": 0.6203,
+        "p3_mterie_locked_test_R_at_0.10": 0.3262
+      },
+      "u7_fixed_yolo11x_p2_multisrc_sc_ep35": {
+        "gpu_minutes": 350.11,
+        "best_pt": "/mnt/scratch/winter_fp4_overnight_out/meta_unlocked_ext/runs/u7_fixed_yolo11x_p2_multisrc_sc_ep35/weights/best.pt",
+        "val_mAP50": 0.7243,
+        "val_R_at_0.10": 0.5605,
+        "val_recall_lt_16": 0.3039,
+        "val_NegFP": 0.6514,
+        "birdsai_inspected_diagnostic": {
+          "frames": 600,
+          "human_gt": 1973,
+          "human_center_hit_recall": 0.0461,
+          "animal_fp": 0,
+          "bg_fp": 106
+        }
+      }
     }
   },
   "failed": {},
-  "elapsed_hours": 0.0583
+  "elapsed_hours": 10.2353
 }
