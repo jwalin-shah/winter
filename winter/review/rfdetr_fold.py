@@ -41,7 +41,7 @@ def layout(site):
         lines = [l for l in (run / "data" / f"{part}.txt").read_text().splitlines() if l]
         if LIMIT:
             lines = lines[:: max(1, len(lines) // LIMIT)][:LIMIT]
-        seen = set()
+        seen, missing_labels = set(), 0
         for l in lines:
             im = Path(l)
             lab = Path(str(im).replace("/data/images/", "/data/labels/", 1)).with_suffix(".txt")
@@ -49,8 +49,11 @@ def layout(site):
             assert name not in seen, name
             seen.add(name)
             (root / split / "images" / name).symlink_to(im.resolve())
+            if not lab.exists():
+                missing_labels += 1
             (root / split / "labels" / name).with_suffix(".txt").write_text(lab.read_text() if lab.exists() else "")
         counts[split] = len(lines)
+        counts[f"{split}_missing_label_files"] = missing_labels  # a missing file trains as an empty frame: should be 0
     # RF-DETR's YOLO reader also wants a test split; reuse validation (the real test never goes through RF-DETR training)
     os.symlink(root / "valid", root / "test")
     (root / "data.yaml").write_text(f"path: {root}\ntrain: train/images\nval: valid/images\ntest: test/images\nnc: 1\nnames: ['human']\n")

@@ -71,7 +71,8 @@ def evaluate(rows, preds, tracks, motion, thr):
             for g in set(gts):
                 if g not in found:
                     found.add(g)
-                    seconds.append(max(0, alert_frame - first_seen[g]) / fps)
+                    if g in people:  # same >=5-frame rule as the people count
+                        seconds.append(max(0, alert_frame - first_seen[g]) / fps)
     return {"threshold": thr, "people": len(people), "found": len(found & people),
             "found_share": round(len(found & people) / len(people), 3) if people else None,
             "false_alerts": false, "hours": round(hours, 3), "false_per_hour": round(false / hours, 2) if hours else None,
@@ -90,11 +91,17 @@ def site_job(args):
         if not p.exists():
             return run, site, None
         preds = json.loads(p.read_text())
-        rows = [r for r in parts[part] if r["path"] in preds]
+        rows = parts[part]
+        if part == "test":
+            missing = [r["path"] for r in rows if r["path"] not in preds]
+            assert not missing, f"{run} {site}: {len(missing)} test frames have no predictions"
+        else:  # a variant may leave unsure frames out of validation, as in score.py
+            rows = [r for r in rows if r["path"] in preds]
         out[part] = [evaluate(rows, preds, tracks, motion, t) for t in THRESHOLDS]
     ok = [c for c in out["val"] if c["false_per_hour"] is not None and c["false_per_hour"] <= MAX_FALSE_PER_HOUR]
     thr = min((c["threshold"] for c in ok), default=THRESHOLDS[-1])
     out["deployable"] = {"rule": f"lowest threshold with <= {MAX_FALSE_PER_HOUR} false alerts/hour on validation",
+                         "budget_met_on_validation": bool(ok),
                          **next(c for c in out["test"] if c["threshold"] == thr)}
     return run, site, out
 
@@ -109,6 +116,7 @@ def main(runs):
     for run, S in res.items():
         d = [v["deployable"] for v in S.values()]
         summary = {"sites": len(S), "confirm_detections": CONFIRM,
+                   "folds_missing_validation_budget": [s for s, v in S.items() if not v["deployable"]["budget_met_on_validation"]],
                    "deployable_people_found": f"{sum(x['found'] for x in d)}/{sum(x['people'] for x in d)}",
                    "deployable_false_per_hour_mean": round(st.mean(x["false_per_hour"] for x in d), 2),
                    "deployable_median_seconds_to_alert": round(st.median([x["median_seconds_to_alert"] for x in d if x["median_seconds_to_alert"] is not None]), 1)}
