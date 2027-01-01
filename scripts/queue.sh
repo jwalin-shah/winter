@@ -6,7 +6,7 @@ set -uo pipefail
 Q=/mnt/scratch/winter_queue; mkdir -p $Q; cd $Q
 export PATH=$PATH:/root/.local/bin PYTHONPATH=/mnt/scratch/winter_review_v1/code
 STOP_AT=${STOP_AT:-2027-01-03T08:00:00Z}
-UV="uv run --no-project --with torch --with torchvision --with numpy --with opencv-python-headless --with pillow --with scikit-learn --with ultralytics --with transformers --with huggingface_hub --with accelerate python3"
+UV="uv run --no-project --with torch --with torchvision --with numpy --with opencv-python-headless --with pillow --with scikit-learn --with ultralytics --with transformers --with huggingface_hub --with accelerate --with rfdetr[train,loggers] python3"
 SITES="Airfield Baker Carnation FHL Karen MtErie"
 touch queue.txt done.txt
 [ -s leaderboard.tsv ] || printf "name\tap50_mean\tap50_worst\tsites\tdeploy_recall\tdeploy_empty_alert\t%s\n" "$(echo $SITES | tr ' ' '\t')" > leaderboard.tsv

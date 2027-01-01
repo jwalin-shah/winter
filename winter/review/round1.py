@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import random
 import sys
 import time
@@ -143,4 +144,9 @@ def train(site, epochs=None):
 
 if __name__ == "__main__":
     step, site = sys.argv[1], sys.argv[2]
+    if BL.MODEL.startswith("rfdetr"):  # MODEL=rfdetr-medium etc.: same fold, RF-DETR adapter, its own dependencies
+        os.environ["RFDETR_SIZE"] = BL.MODEL.split("-", 1)[1]
+        uv = shutil.which("uv") or "/root/.local/bin/uv"
+        os.execv(uv, [uv, "run", "--no-project", "--with", "rfdetr[train,loggers]", "--with", "ultralytics", "--with", "numpy",
+                      "--with", "opencv-python-headless", "--with", "pillow", "python3", "-m", "winter.review.rfdetr_fold", step, site])
     print(json.dumps({"prep": prep, "train": train, "score": BL.score}[step](site)))
