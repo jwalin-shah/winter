@@ -31,6 +31,9 @@ REVIEW = Path(os.environ.get("REVIEW_OUT", "/mnt/scratch/winter_review_v1"))
 INVERT_SHARE, HSV_V = 1 / 3, .6
 # Round 2+: input size, fixed epochs (no early stopping on one validation site) and scoring the final weights.
 BL.SIZE = int(os.environ.get("IMGSZ", BL.SIZE))
+BL.MODEL = os.environ.get("MODEL", BL.MODEL)
+EXTRA = [x for x in os.environ.get("EXTRA", "").split(",") if x]  # extra training datasets, e.g. hituav
+HITUAV = Path(os.environ.get("HITUAV", "/mnt/scratch/winter_data/hit_uav/data"))
 EPOCHS, PATIENCE, SEED = int(os.environ.get("EPOCHS", 60)), int(os.environ.get("PATIENCE", 15)), int(os.environ.get("SEED", 0))
 FINAL_WEIGHTS = os.environ.get("SCORE_WEIGHTS") == "last"
 
@@ -84,11 +87,36 @@ def invert(site, seed=0):
     return len(extra)
 
 
+def add_hituav(site):
+    """HIT-UAV train+valid (never its test split), people only; frames with only cars or bikes stay as negatives."""
+    data = BL.RUNS / site / "data"
+    names, n_person = [], 0
+    for part in ("train", "valid"):
+        for im in sorted((HITUAV / "images" / part).glob("*.jpg")):
+            lab = HITUAV / "labels" / part / (im.stem + ".txt")
+            keep = [l for l in (lab.read_text().splitlines() if lab.exists() else []) if l.split() and l.split()[0] == "0"]
+            dst = data / "images" / "EXTRA" / "hituav" / part / im.name
+            out = (data / "labels" / "EXTRA" / "hituav" / part / im.name).with_suffix(".txt")
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            if not dst.is_symlink():
+                dst.symlink_to(im)
+            out.write_text("".join(l + "\n" for l in keep))
+            n_person += bool(keep)
+            names.append(str(dst))
+    t = data / "train.txt"
+    t.write_text(t.read_text() + "\n".join(names) + "\n")
+    return {"hituav_images": len(names), "hituav_with_people": n_person}
+
+
 def prep(site):
     info = BL.prep(site)
-    if VARIANT == "b":
+    if "hituav" in EXTRA:
+        info.update(add_hituav(site))
+    if VARIANT == "b" or os.environ.get("INVERT") == "1":
         info["inverted_copies"] = invert(site)
         info["hard_empty_available"] = len(HARD)
+    info["model"], info["imgsz"], info["extra"] = BL.MODEL, BL.SIZE, EXTRA
     info["variant"], info["val_site"] = VARIANT, folds.VAL[site] if os.environ.get("ROTATE_VAL") == "1" else "released split"
     (BL.RUNS / site / "prep.json").write_text(json.dumps(info, indent=1))
     return info

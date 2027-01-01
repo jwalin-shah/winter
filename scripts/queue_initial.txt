@@ -1,0 +1,9 @@
+# name                 settings (defaults: yolo11s.pt, 1280 px, 12 epochs, batch 16, seed 0, 1a data, rotated validation)
+q01_s1280_e12
+q02_s1280_e12_seed1     SEED=1
+q03_s1280_e12_hituav    EXTRA=hituav
+q04_s1280_e12_invert    INVERT=1
+q05_m1280_e12           MODEL=yolo11m.pt BATCH=8
+q06_s1600_e12           IMGSZ=1600 BATCH=8
+q07_s1280_e20           EPOCHS=20
+q08_l1280_e12           MODEL=yolo11l.pt BATCH=6
