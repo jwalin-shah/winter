@@ -115,6 +115,7 @@ def prep(site):
         info.update(add_hituav(site))
     if VARIANT == "b" or os.environ.get("INVERT") == "1":
         info["inverted_copies"] = invert(site)
+    if VARIANT == "b":
         info["hard_empty_available"] = len(HARD)
     info["model"], info["imgsz"], info["extra"] = BL.MODEL, BL.SIZE, EXTRA
     info["variant"], info["val_site"] = VARIANT, folds.VAL[site] if os.environ.get("ROTATE_VAL") == "1" else "released split"
