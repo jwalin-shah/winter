@@ -23,6 +23,7 @@ import time
 from pathlib import Path
 
 import cv2
+import numpy as np
 
 from winter.review import folds  # noqa: F401  applies decisions.json and the rotated validation sites
 from winter.clean import baseline as BL
@@ -35,6 +36,8 @@ BL.SIZE = int(os.environ.get("IMGSZ", BL.SIZE))
 BL.MODEL = os.environ.get("MODEL", BL.MODEL)
 EXTRA = [x for x in os.environ.get("EXTRA", "").split(",") if x]  # extra training datasets, e.g. hituav
 HITUAV = Path(os.environ.get("HITUAV", "/mnt/scratch/winter_data/hit_uav/data"))
+FPIR = Path(os.environ.get("FPIR", "/mnt/scratch/winter_data/forestpersons_ir"))
+FPIR_STEP = int(os.environ.get("FPIR_STEP", 5))
 EPOCHS, PATIENCE, SEED = int(os.environ.get("EPOCHS", 60)), int(os.environ.get("PATIENCE", 15)), int(os.environ.get("SEED", 0))
 FINAL_WEIGHTS = os.environ.get("SCORE_WEIGHTS") == "last"
 
@@ -110,8 +113,95 @@ def add_hituav(site):
     return {"hituav_images": len(names), "hituav_with_people": n_person}
 
 
+def add_forestpersons(site):
+    """ForestPersonsIR train+val (never its test split): thermal people in forest, labelled by pose and visibility
+    (100/70/40/20% visible). Every FPIR_STEP-th frame of the sequences on disk; all poses become one class."""
+    data = BL.RUNS / site / "data"
+    names, boxes = [], 0
+    for part in ("train", "val"):
+        d = json.load(open(FPIR / "annotations" / "annotations" / f"{part}.json"))
+        by_img = {}
+        for a in d["annotations"]:
+            by_img.setdefault(a["image_id"], []).append(a["bbox"])
+        for im in sorted(d["images"], key=lambda i: i["file_name"])[::FPIR_STEP]:
+            src = FPIR / "images" / im["file_name"]
+            if not src.exists():
+                continue
+            dst = data / "images" / "EXTRA" / "fpir" / im["file_name"]
+            out = (data / "labels" / "EXTRA" / "fpir" / im["file_name"]).with_suffix(".txt")
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            if not dst.is_symlink():
+                dst.symlink_to(src)
+            W, H = im["width"], im["height"]
+            bb = by_img.get(im["id"], [])
+            out.write_text("".join(f"0 {(x + w / 2) / W:.6f} {(y + h / 2) / H:.6f} {w / W:.6f} {h / H:.6f}\n" for x, y, w, h in bb))
+            boxes += len(bb)
+            names.append(str(dst))
+    t = data / "train.txt"
+    t.write_text(t.read_text() + "\n".join(names) + "\n")
+    return {"fpir_images": len(names), "fpir_boxes": boxes}
+
+
+TILE_GRID, TILE_OVERLAP, TILE_SHARE = int(os.environ.get("TILE_GRID", 2)), .25, float(os.environ.get("TILE_SHARE", .5))
+
+
+def _tile_one(args):
+    """Crop one training frame into overlapping tiles; keep boxes at least half inside a tile, clipped to it."""
+    src, lab, dst_dir, lab_dir = args
+    im = cv2.imread(src)
+    if im is None:
+        return []
+    H, W = im.shape[:2]
+    tw, th = int(W / (TILE_GRID - (TILE_GRID - 1) * TILE_OVERLAP)), int(H / (TILE_GRID - (TILE_GRID - 1) * TILE_OVERLAP))
+    boxes = []
+    for l in (Path(lab).read_text().splitlines() if Path(lab).exists() else []):
+        c, x, y, w, h = map(float, l.split())
+        boxes.append(((x - w / 2) * W, (y - h / 2) * H, (x + w / 2) * W, (y + h / 2) * H))
+    out = []
+    stem = Path(src).stem.replace(" ", "_")
+    for k, (x0, y0) in enumerate((x, y) for y in np.linspace(0, H - th, TILE_GRID).astype(int) for x in np.linspace(0, W - tw, TILE_GRID).astype(int)):
+        keep = []
+        for a, b, c, d in boxes:
+            ia = max(0, min(c, x0 + tw) - max(a, x0)) * max(0, min(d, y0 + th) - max(b, y0))
+            if ia >= .5 * (c - a) * (d - b):
+                a, b, c, d = max(a, x0) - x0, max(b, y0) - y0, min(c, x0 + tw) - x0, min(d, y0 + th) - y0
+                keep.append(f"0 {(a + c) / 2 / tw:.6f} {(b + d) / 2 / th:.6f} {(c - a) / tw:.6f} {(d - b) / th:.6f}\n")
+        name = f"{stem}__t{k}"
+        cv2.imwrite(str(Path(dst_dir) / f"{name}.jpg"), im[y0:y0 + th, x0:x0 + tw], [cv2.IMWRITE_JPEG_QUALITY, 95])
+        (Path(lab_dir) / f"{name}.txt").write_text("".join(keep))
+        out.append(str(Path(dst_dir) / f"{name}.jpg"))
+    return out
+
+
+def add_tiles(site):
+    """TILES=1: a random TILE_SHARE of WiSARD training frames also enter as TILE_GRID x TILE_GRID crops."""
+    from concurrent.futures import ProcessPoolExecutor
+    data = BL.RUNS / site / "data"
+    t = data / "train.txt"
+    own = [l for l in t.read_text().splitlines() if l and "/EXTRA/" not in l and "/INV/" not in l]
+    random.Random(0).shuffle(own)
+    pick = own[: int(len(own) * TILE_SHARE)]
+    jobs = []
+    for l in pick:
+        rel = Path(l).relative_to(data / "images")
+        dst = data / "images" / "TILES" / rel.parent
+        lab = data / "labels" / "TILES" / rel.parent
+        dst.mkdir(parents=True, exist_ok=True)
+        lab.mkdir(parents=True, exist_ok=True)
+        jobs.append((str(Path(l).resolve()), str((data / "labels" / rel).with_suffix(".txt")), str(dst), str(lab)))
+    with ProcessPoolExecutor(os.cpu_count()) as ex:
+        names = [n for r in ex.map(_tile_one, jobs, chunksize=32) for n in r]
+    t.write_text(t.read_text() + "\n".join(names) + "\n")
+    return {"tiled_frames": len(pick), "tiles": len(names)}
+
+
 def prep(site):
     info = BL.prep(site)
+    if os.environ.get("TILES") == "1":
+        info.update(add_tiles(site))
+    if "fpir" in EXTRA:
+        info.update(add_forestpersons(site))
     if "hituav" in EXTRA:
         info.update(add_hituav(site))
     if VARIANT == "b" or os.environ.get("INVERT") == "1":
