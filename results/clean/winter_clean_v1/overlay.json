@@ -1,0 +1,207 @@
+{
+ "200704_Baker_FLIR_IR_1": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 13.74
+ },
+ "200704_Baker_FLIR_IR_2": {
+  "share": 0.0003,
+  "first_row": 492,
+  "median_change": 16.83
+ },
+ "200910_Carnation_FLIR_IR_1": {
+  "share": 0.0004,
+  "first_row": 492,
+  "median_change": 18.35
+ },
+ "200910_Carnation_FLIR_IR_2": {
+  "share": 0.00016,
+  "first_row": 495,
+  "median_change": 15.35
+ },
+ "200910_Carnation_FLIR_IR_3": {
+  "share": 0.00081,
+  "first_row": 492,
+  "median_change": 25.09
+ },
+ "200910_Carnation_FLIR_IR_4": {
+  "share": 0.00066,
+  "first_row": 492,
+  "median_change": 23.35
+ },
+ "200910_Carnation_FLIR_IR_5": {
+  "share": 0.00085,
+  "first_row": 492,
+  "median_change": 28.09
+ },
+ "200910_Carnation_FLIR_IR_6": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 12.35
+ },
+ "200910_Carnation_FLIR_IR_7": {
+  "share": 0.00011,
+  "first_row": 494,
+  "median_change": 14.04
+ },
+ "200929_Karen_FLIR_IR_1": {
+  "share": 0.00084,
+  "first_row": 492,
+  "median_change": 29.0
+ },
+ "200929_Karen_FLIR_IR_2": {
+  "share": 0.00074,
+  "first_row": 492,
+  "median_change": 25.22
+ },
+ "200929_Karen_FLIR_IR_3": {
+  "share": 0.00085,
+  "first_row": 492,
+  "median_change": 28.78
+ },
+ "200929_Karen_FLIR_IR_4": {
+  "share": 3e-05,
+  "first_row": 494,
+  "median_change": 11.22
+ },
+ "200929_Karen_FLIR_IR_5": {
+  "share": 3e-05,
+  "first_row": 497,
+  "median_change": 10.83
+ },
+ "200929_Karen_FLIR_IR_6": {
+  "share": 0.00077,
+  "first_row": 492,
+  "median_change": 23.3
+ },
+ "210327_Airfield_FLIR_IR_1": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 40.13
+ },
+ "210327_Airfield_FLIR_IR_2": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 27.7
+ },
+ "210327_Airfield_FLIR_IR_3": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 34.09
+ },
+ "210327_Airfield_FLIR_IR_4": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 45.43
+ },
+ "210327_Airfield_FLIR_IR_5": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 17.48
+ },
+ "210327_Airfield_FLIR_IR_6": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 35.7
+ },
+ "210327_Airfield_FLIR_IR_7": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 46.39
+ },
+ "210327_Airfield_FLIR_IR_8": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 43.09
+ },
+ "210417_MtErie_Enterprise_IR_0004": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 30.78
+ },
+ "210417_MtErie_Enterprise_IR_0006": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 36.04
+ },
+ "210417_MtErie_Enterprise_IR_0008": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 27.7
+ },
+ "210529_Carnation_Enterprise_IR_0024": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 27.91
+ },
+ "210529_Carnation_Enterprise_IR_0026": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 36.61
+ },
+ "210812_Hannegan_Enterprise_IR_0054": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 33.57
+ },
+ "210812_Hannegan_Enterprise_IR_0056": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 50.7
+ },
+ "210924_FHL_Enterprise_IR_0127": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 51.91
+ },
+ "210924_FHL_Enterprise_IR_0135": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 46.0
+ },
+ "210924_FHL_Enterprise_IR_0402": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 42.39
+ },
+ "210924_FHL_Enterprise_IR_0404": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 39.91
+ },
+ "210924_FHL_Enterprise_IR_0406": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 29.35
+ },
+ "210924_FHL_Enterprise_IR_0408": {
+  "share": 0.01821,
+  "first_row": 0,
+  "median_change": 44.78
+ },
+ "210924_FHL_Enterprise_IR_0410": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 40.52
+ },
+ "210924_FHL_Enterprise_IR_0565": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 39.7
+ },
+ "210924_FHL_Enterprise_IR_0567": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 45.26
+ },
+ "220109_Baker_Enterprise_IR_1": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 22.35
+ },
+ "220109_Baker_Enterprise_IR_2": {
+  "share": 0.0,
+  "first_row": null,
+  "median_change": 9.09
+ }
+}

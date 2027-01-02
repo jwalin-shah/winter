@@ -1,0 +1,59 @@
+{
+ "track_gaps": 683,
+ "gap_frames": 546,
+ "sensor_disagree": 628,
+ "gaps_by_flight": {
+  "200402_Karen_Inspire_VIS": 158,
+  "200402_Carnation_Inspire_VIS": 149,
+  "210529_Carnation_Enterprise_VIS_0025": 67,
+  "200614_SuddenValley_Phantom_VIS_0006": 32,
+  "200614_SuddenValley_Phantom_VIS_0005": 18,
+  "210924_FHL_Enterprise_IR_0402": 16,
+  "210529_Carnation_Enterprise_VIS_0023": 15,
+  "210417_MtErie_Enterprise_IR_0004": 13,
+  "210417_MtErie_Enterprise_VIS_0003": 13,
+  "210924_FHL_Enterprise_IR_0406": 12,
+  "210924_FHL_Enterprise_VIS_0401": 12,
+  "200528_Everson_Mavic_Mini_VIS_0021": 11
+ },
+ "sensor_table": {
+  "210417_MtErie_Enterprise_IR_0004": {
+   "rgb_person/ir_person": 260,
+   "rgb_empty/ir_empty": 3
+  },
+  "210417_MtErie_Enterprise_IR_0006": {
+   "rgb_person/ir_person": 262,
+   "rgb_empty/ir_person": 8
+  },
+  "210417_MtErie_Enterprise_IR_0008": {
+   "rgb_person/ir_person": 164,
+   "rgb_empty/ir_person": 8
+  },
+  "210529_Carnation_Enterprise_IR_0024": {
+   "rgb_person/ir_person": 732,
+   "rgb_empty/ir_person": 2,
+   "rgb_person/ir_empty": 2,
+   "rgb_empty/ir_empty": 2
+  },
+  "210924_FHL_Enterprise_IR_0135": {
+   "rgb_person/ir_person": 75,
+   "rgb_empty/ir_person": 61
+  },
+  "210924_FHL_Enterprise_IR_0402": {
+   "rgb_person/ir_person": 795,
+   "rgb_person/ir_empty": 7,
+   "rgb_empty/ir_empty": 93
+  },
+  "210924_FHL_Enterprise_IR_0406": {
+   "rgb_person/ir_person": 399,
+   "rgb_person/ir_empty": 10,
+   "rgb_empty/ir_person": 394,
+   "rgb_empty/ir_empty": 139
+  },
+  "220109_Baker_Enterprise_IR_1": {
+   "rgb_empty/ir_empty": 90,
+   "rgb_person/ir_person": 1954,
+   "rgb_person/ir_empty": 136
+  }
+ }
+}

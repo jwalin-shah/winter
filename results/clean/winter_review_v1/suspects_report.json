@@ -1,0 +1,62 @@
+{
+ "Airfield": {
+  "threshold": 0.4854,
+  "suspect_detections": 646,
+  "suspect_tracks": 151,
+  "tracks_3plus_frames": 46,
+  "frames_in_those": 517,
+  "with_rgb_pairs": 0,
+  "rgb_label_supported": 0,
+  "on_empty_frames": 370
+ },
+ "Baker": {
+  "threshold": 0.4358,
+  "suspect_detections": 1218,
+  "suspect_tracks": 71,
+  "tracks_3plus_frames": 31,
+  "frames_in_those": 1170,
+  "with_rgb_pairs": 16,
+  "rgb_label_supported": 4,
+  "on_empty_frames": 808
+ },
+ "Carnation": {
+  "threshold": 0.5767,
+  "suspect_detections": 36,
+  "suspect_tracks": 5,
+  "tracks_3plus_frames": 4,
+  "frames_in_those": 35,
+  "with_rgb_pairs": 2,
+  "rgb_label_supported": 0,
+  "on_empty_frames": 0
+ },
+ "FHL": {
+  "threshold": 0.502,
+  "suspect_detections": 620,
+  "suspect_tracks": 111,
+  "tracks_3plus_frames": 46,
+  "frames_in_those": 534,
+  "with_rgb_pairs": 20,
+  "rgb_label_supported": 0,
+  "on_empty_frames": 42
+ },
+ "Karen": {
+  "threshold": 0.5439,
+  "suspect_detections": 33,
+  "suspect_tracks": 12,
+  "tracks_3plus_frames": 4,
+  "frames_in_those": 22,
+  "with_rgb_pairs": 0,
+  "rgb_label_supported": 0,
+  "on_empty_frames": 0
+ },
+ "MtErie": {
+  "threshold": 0.5391,
+  "suspect_detections": 88,
+  "suspect_tracks": 19,
+  "tracks_3plus_frames": 6,
+  "frames_in_those": 70,
+  "with_rgb_pairs": 6,
+  "rgb_label_supported": 2,
+  "on_empty_frames": 0
+ }
+}

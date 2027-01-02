@@ -1,0 +1,2396 @@
+{
+ "summary": {
+  "sites": 6,
+  "confirm_detections": 3,
+  "deployable_people_found": "108/275",
+  "deployable_false_per_hour_mean": 20.25,
+  "deployable_median_seconds_to_alert": 1.0,
+  "test_people_found_at_<=1_false_per_hour": "101/275",
+  "test_people_found_at_<=5_false_per_hour": "116/275",
+  "test_people_found_at_<=20_false_per_hour": "132/275"
+ },
+ "sites": {
+  "Airfield": {
+   "val": [
+    {
+     "threshold": 0.05,
+     "people": 30,
+     "found": 26,
+     "found_share": 0.867,
+     "false_alerts": 155,
+     "hours": 0.328,
+     "false_per_hour": 472.85,
+     "median_seconds_to_alert": 0.6
+    },
+    {
+     "threshold": 0.1,
+     "people": 30,
+     "found": 25,
+     "found_share": 0.833,
+     "false_alerts": 116,
+     "hours": 0.328,
+     "false_per_hour": 353.87,
+     "median_seconds_to_alert": 0.6
+    },
+    {
+     "threshold": 0.15,
+     "people": 30,
+     "found": 24,
+     "found_share": 0.8,
+     "false_alerts": 102,
+     "hours": 0.328,
+     "false_per_hour": 311.16,
+     "median_seconds_to_alert": 0.6
+    },
+    {
+     "threshold": 0.2,
+     "people": 30,
+     "found": 23,
+     "found_share": 0.767,
+     "false_alerts": 90,
+     "hours": 0.328,
+     "false_per_hour": 274.56,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.25,
+     "people": 30,
+     "found": 24,
+     "found_share": 0.8,
+     "false_alerts": 85,
+     "hours": 0.328,
+     "false_per_hour": 259.3,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.3,
+     "people": 30,
+     "found": 24,
+     "found_share": 0.8,
+     "false_alerts": 79,
+     "hours": 0.328,
+     "false_per_hour": 241.0,
+     "median_seconds_to_alert": 0.6
+    },
+    {
+     "threshold": 0.35,
+     "people": 30,
+     "found": 22,
+     "found_share": 0.733,
+     "false_alerts": 62,
+     "hours": 0.328,
+     "false_per_hour": 189.14,
+     "median_seconds_to_alert": 0.8
+    },
+    {
+     "threshold": 0.4,
+     "people": 30,
+     "found": 20,
+     "found_share": 0.667,
+     "false_alerts": 58,
+     "hours": 0.328,
+     "false_per_hour": 176.94,
+     "median_seconds_to_alert": 1.0
+    },
+    {
+     "threshold": 0.45,
+     "people": 30,
+     "found": 21,
+     "found_share": 0.7,
+     "false_alerts": 55,
+     "hours": 0.328,
+     "false_per_hour": 167.78,
+     "median_seconds_to_alert": 1.4
+    },
+    {
+     "threshold": 0.5,
+     "people": 30,
+     "found": 20,
+     "found_share": 0.667,
+     "false_alerts": 54,
+     "hours": 0.328,
+     "false_per_hour": 164.73,
+     "median_seconds_to_alert": 1.8
+    },
+    {
+     "threshold": 0.55,
+     "people": 30,
+     "found": 17,
+     "found_share": 0.567,
+     "false_alerts": 45,
+     "hours": 0.328,
+     "false_per_hour": 137.28,
+     "median_seconds_to_alert": 1.9
+    },
+    {
+     "threshold": 0.6,
+     "people": 30,
+     "found": 19,
+     "found_share": 0.633,
+     "false_alerts": 46,
+     "hours": 0.328,
+     "false_per_hour": 140.33,
+     "median_seconds_to_alert": 1.4
+    },
+    {
+     "threshold": 0.65,
+     "people": 30,
+     "found": 17,
+     "found_share": 0.567,
+     "false_alerts": 38,
+     "hours": 0.328,
+     "false_per_hour": 115.92,
+     "median_seconds_to_alert": 2.1
+    },
+    {
+     "threshold": 0.7,
+     "people": 30,
+     "found": 15,
+     "found_share": 0.5,
+     "false_alerts": 30,
+     "hours": 0.328,
+     "false_per_hour": 91.52,
+     "median_seconds_to_alert": 4.5
+    },
+    {
+     "threshold": 0.75,
+     "people": 30,
+     "found": 13,
+     "found_share": 0.433,
+     "false_alerts": 28,
+     "hours": 0.328,
+     "false_per_hour": 85.42,
+     "median_seconds_to_alert": 5.2
+    },
+    {
+     "threshold": 0.8,
+     "people": 30,
+     "found": 5,
+     "found_share": 0.167,
+     "false_alerts": 12,
+     "hours": 0.328,
+     "false_per_hour": 36.61,
+     "median_seconds_to_alert": 5.6
+    },
+    {
+     "threshold": 0.85,
+     "people": 30,
+     "found": 3,
+     "found_share": 0.1,
+     "false_alerts": 0,
+     "hours": 0.328,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 45.2
+    },
+    {
+     "threshold": 0.9,
+     "people": 30,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.328,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    },
+    {
+     "threshold": 0.95,
+     "people": 30,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.328,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    }
+   ],
+   "test": [
+    {
+     "threshold": 0.05,
+     "people": 29,
+     "found": 25,
+     "found_share": 0.862,
+     "false_alerts": 453,
+     "hours": 0.382,
+     "false_per_hour": 1186.21,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.1,
+     "people": 29,
+     "found": 25,
+     "found_share": 0.862,
+     "false_alerts": 273,
+     "hours": 0.382,
+     "false_per_hour": 714.87,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.15,
+     "people": 29,
+     "found": 25,
+     "found_share": 0.862,
+     "false_alerts": 184,
+     "hours": 0.382,
+     "false_per_hour": 481.82,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.2,
+     "people": 29,
+     "found": 25,
+     "found_share": 0.862,
+     "false_alerts": 136,
+     "hours": 0.382,
+     "false_per_hour": 356.12,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.25,
+     "people": 29,
+     "found": 25,
+     "found_share": 0.862,
+     "false_alerts": 106,
+     "hours": 0.382,
+     "false_per_hour": 277.57,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.3,
+     "people": 29,
+     "found": 25,
+     "found_share": 0.862,
+     "false_alerts": 91,
+     "hours": 0.382,
+     "false_per_hour": 238.29,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.35,
+     "people": 29,
+     "found": 25,
+     "found_share": 0.862,
+     "false_alerts": 70,
+     "hours": 0.382,
+     "false_per_hour": 183.3,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.4,
+     "people": 29,
+     "found": 25,
+     "found_share": 0.862,
+     "false_alerts": 63,
+     "hours": 0.382,
+     "false_per_hour": 164.97,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.45,
+     "people": 29,
+     "found": 25,
+     "found_share": 0.862,
+     "false_alerts": 54,
+     "hours": 0.382,
+     "false_per_hour": 141.4,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.5,
+     "people": 29,
+     "found": 25,
+     "found_share": 0.862,
+     "false_alerts": 45,
+     "hours": 0.382,
+     "false_per_hour": 117.84,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.55,
+     "people": 29,
+     "found": 24,
+     "found_share": 0.828,
+     "false_alerts": 36,
+     "hours": 0.382,
+     "false_per_hour": 94.27,
+     "median_seconds_to_alert": 0.5
+    },
+    {
+     "threshold": 0.6,
+     "people": 29,
+     "found": 24,
+     "found_share": 0.828,
+     "false_alerts": 28,
+     "hours": 0.382,
+     "false_per_hour": 73.32,
+     "median_seconds_to_alert": 0.6
+    },
+    {
+     "threshold": 0.65,
+     "people": 29,
+     "found": 23,
+     "found_share": 0.793,
+     "false_alerts": 20,
+     "hours": 0.382,
+     "false_per_hour": 52.37,
+     "median_seconds_to_alert": 0.6
+    },
+    {
+     "threshold": 0.7,
+     "people": 29,
+     "found": 21,
+     "found_share": 0.724,
+     "false_alerts": 14,
+     "hours": 0.382,
+     "false_per_hour": 36.66,
+     "median_seconds_to_alert": 1.2
+    },
+    {
+     "threshold": 0.75,
+     "people": 29,
+     "found": 13,
+     "found_share": 0.448,
+     "false_alerts": 9,
+     "hours": 0.382,
+     "false_per_hour": 23.57,
+     "median_seconds_to_alert": 2.0
+    },
+    {
+     "threshold": 0.8,
+     "people": 29,
+     "found": 4,
+     "found_share": 0.138,
+     "false_alerts": 5,
+     "hours": 0.382,
+     "false_per_hour": 13.09,
+     "median_seconds_to_alert": 3.4
+    },
+    {
+     "threshold": 0.85,
+     "people": 29,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.382,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    },
+    {
+     "threshold": 0.9,
+     "people": 29,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.382,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    },
+    {
+     "threshold": 0.95,
+     "people": 29,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.382,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    }
+   ],
+   "deployable": {
+    "rule": "lowest threshold with <= 5.0 false alerts/hour on validation",
+    "threshold": 0.85,
+    "people": 29,
+    "found": 0,
+    "found_share": 0.0,
+    "false_alerts": 0,
+    "hours": 0.382,
+    "false_per_hour": 0.0,
+    "median_seconds_to_alert": null
+   }
+  },
+  "Baker": {
+   "val": [
+    {
+     "threshold": 0.05,
+     "people": 41,
+     "found": 37,
+     "found_share": 0.902,
+     "false_alerts": 64,
+     "hours": 0.184,
+     "false_per_hour": 348.67,
+     "median_seconds_to_alert": 0.3
+    },
+    {
+     "threshold": 0.1,
+     "people": 41,
+     "found": 36,
+     "found_share": 0.878,
+     "false_alerts": 32,
+     "hours": 0.184,
+     "false_per_hour": 174.34,
+     "median_seconds_to_alert": 0.3
+    },
+    {
+     "threshold": 0.15,
+     "people": 41,
+     "found": 36,
+     "found_share": 0.878,
+     "false_alerts": 26,
+     "hours": 0.184,
+     "false_per_hour": 141.65,
+     "median_seconds_to_alert": 0.3
+    },
+    {
+     "threshold": 0.2,
+     "people": 41,
+     "found": 34,
+     "found_share": 0.829,
+     "false_alerts": 18,
+     "hours": 0.184,
+     "false_per_hour": 98.06,
+     "median_seconds_to_alert": 0.3
+    },
+    {
+     "threshold": 0.25,
+     "people": 41,
+     "found": 34,
+     "found_share": 0.829,
+     "false_alerts": 17,
+     "hours": 0.184,
+     "false_per_hour": 92.62,
+     "median_seconds_to_alert": 0.3
+    },
+    {
+     "threshold": 0.3,
+     "people": 41,
+     "found": 34,
+     "found_share": 0.829,
+     "false_alerts": 14,
+     "hours": 0.184,
+     "false_per_hour": 76.27,
+     "median_seconds_to_alert": 0.3
+    },
+    {
+     "threshold": 0.35,
+     "people": 41,
+     "found": 34,
+     "found_share": 0.829,
+     "false_alerts": 11,
+     "hours": 0.184,
+     "false_per_hour": 59.93,
+     "median_seconds_to_alert": 0.3
+    },
+    {
+     "threshold": 0.4,
+     "people": 41,
+     "found": 33,
+     "found_share": 0.805,
+     "false_alerts": 8,
+     "hours": 0.184,
+     "false_per_hour": 43.58,
+     "median_seconds_to_alert": 0.3
+    },
+    {
+     "threshold": 0.45,
+     "people": 41,
+     "found": 31,
+     "found_share": 0.756,
+     "false_alerts": 6,
+     "hours": 0.184,
+     "false_per_hour": 32.69,
+     "median_seconds_to_alert": 0.3
+    },
+    {
+     "threshold": 0.5,
+     "people": 41,
+     "found": 31,
+     "found_share": 0.756,
+     "false_alerts": 0,
+     "hours": 0.184,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.55,
+     "people": 41,
+     "found": 30,
+     "found_share": 0.732,
+     "false_alerts": 0,
+     "hours": 0.184,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.6,
+     "people": 41,
+     "found": 27,
+     "found_share": 0.659,
+     "false_alerts": 0,
+     "hours": 0.184,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.65,
+     "people": 41,
+     "found": 23,
+     "found_share": 0.561,
+     "false_alerts": 0,
+     "hours": 0.184,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.7,
+     "people": 41,
+     "found": 17,
+     "found_share": 0.415,
+     "false_alerts": 0,
+     "hours": 0.184,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 0.5
+    },
+    {
+     "threshold": 0.75,
+     "people": 41,
+     "found": 10,
+     "found_share": 0.244,
+     "false_alerts": 0,
+     "hours": 0.184,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 1.0
+    },
+    {
+     "threshold": 0.8,
+     "people": 41,
+     "found": 3,
+     "found_share": 0.073,
+     "false_alerts": 0,
+     "hours": 0.184,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 3.2
+    },
+    {
+     "threshold": 0.85,
+     "people": 41,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.184,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    },
+    {
+     "threshold": 0.9,
+     "people": 41,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.184,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    },
+    {
+     "threshold": 0.95,
+     "people": 41,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.184,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    }
+   ],
+   "test": [
+    {
+     "threshold": 0.05,
+     "people": 30,
+     "found": 24,
+     "found_share": 0.8,
+     "false_alerts": 164,
+     "hours": 0.328,
+     "false_per_hour": 500.3,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.1,
+     "people": 30,
+     "found": 25,
+     "found_share": 0.833,
+     "false_alerts": 113,
+     "hours": 0.328,
+     "false_per_hour": 344.72,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.15,
+     "people": 30,
+     "found": 27,
+     "found_share": 0.9,
+     "false_alerts": 92,
+     "hours": 0.328,
+     "false_per_hour": 280.66,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.2,
+     "people": 30,
+     "found": 27,
+     "found_share": 0.9,
+     "false_alerts": 85,
+     "hours": 0.328,
+     "false_per_hour": 259.3,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.25,
+     "people": 30,
+     "found": 26,
+     "found_share": 0.867,
+     "false_alerts": 76,
+     "hours": 0.328,
+     "false_per_hour": 231.85,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.3,
+     "people": 30,
+     "found": 25,
+     "found_share": 0.833,
+     "false_alerts": 70,
+     "hours": 0.328,
+     "false_per_hour": 213.54,
+     "median_seconds_to_alert": 0.6
+    },
+    {
+     "threshold": 0.35,
+     "people": 30,
+     "found": 23,
+     "found_share": 0.767,
+     "false_alerts": 60,
+     "hours": 0.328,
+     "false_per_hour": 183.04,
+     "median_seconds_to_alert": 0.6
+    },
+    {
+     "threshold": 0.4,
+     "people": 30,
+     "found": 25,
+     "found_share": 0.833,
+     "false_alerts": 48,
+     "hours": 0.328,
+     "false_per_hour": 146.43,
+     "median_seconds_to_alert": 0.6
+    },
+    {
+     "threshold": 0.45,
+     "people": 30,
+     "found": 23,
+     "found_share": 0.767,
+     "false_alerts": 44,
+     "hours": 0.328,
+     "false_per_hour": 134.23,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.5,
+     "people": 30,
+     "found": 22,
+     "found_share": 0.733,
+     "false_alerts": 39,
+     "hours": 0.328,
+     "false_per_hour": 118.97,
+     "median_seconds_to_alert": 0.6
+    },
+    {
+     "threshold": 0.55,
+     "people": 30,
+     "found": 22,
+     "found_share": 0.733,
+     "false_alerts": 37,
+     "hours": 0.328,
+     "false_per_hour": 112.87,
+     "median_seconds_to_alert": 1.3
+    },
+    {
+     "threshold": 0.6,
+     "people": 30,
+     "found": 20,
+     "found_share": 0.667,
+     "false_alerts": 28,
+     "hours": 0.328,
+     "false_per_hour": 85.42,
+     "median_seconds_to_alert": 1.0
+    },
+    {
+     "threshold": 0.65,
+     "people": 30,
+     "found": 19,
+     "found_share": 0.633,
+     "false_alerts": 28,
+     "hours": 0.328,
+     "false_per_hour": 85.42,
+     "median_seconds_to_alert": 2.9
+    },
+    {
+     "threshold": 0.7,
+     "people": 30,
+     "found": 17,
+     "found_share": 0.567,
+     "false_alerts": 23,
+     "hours": 0.328,
+     "false_per_hour": 70.16,
+     "median_seconds_to_alert": 3.7
+    },
+    {
+     "threshold": 0.75,
+     "people": 30,
+     "found": 12,
+     "found_share": 0.4,
+     "false_alerts": 12,
+     "hours": 0.328,
+     "false_per_hour": 36.61,
+     "median_seconds_to_alert": 4.5
+    },
+    {
+     "threshold": 0.8,
+     "people": 30,
+     "found": 10,
+     "found_share": 0.333,
+     "false_alerts": 5,
+     "hours": 0.328,
+     "false_per_hour": 15.25,
+     "median_seconds_to_alert": 5.2
+    },
+    {
+     "threshold": 0.85,
+     "people": 30,
+     "found": 5,
+     "found_share": 0.167,
+     "false_alerts": 1,
+     "hours": 0.328,
+     "false_per_hour": 3.05,
+     "median_seconds_to_alert": 6.2
+    },
+    {
+     "threshold": 0.9,
+     "people": 30,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.328,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    },
+    {
+     "threshold": 0.95,
+     "people": 30,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.328,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    }
+   ],
+   "deployable": {
+    "rule": "lowest threshold with <= 5.0 false alerts/hour on validation",
+    "threshold": 0.5,
+    "people": 30,
+    "found": 22,
+    "found_share": 0.733,
+    "false_alerts": 39,
+    "hours": 0.328,
+    "false_per_hour": 118.97,
+    "median_seconds_to_alert": 0.6
+   }
+  },
+  "Carnation": {
+   "val": [
+    {
+     "threshold": 0.05,
+     "people": 132,
+     "found": 96,
+     "found_share": 0.727,
+     "false_alerts": 306,
+     "hours": 0.396,
+     "false_per_hour": 772.18,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.1,
+     "people": 132,
+     "found": 93,
+     "found_share": 0.705,
+     "false_alerts": 178,
+     "hours": 0.396,
+     "false_per_hour": 449.18,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.15,
+     "people": 132,
+     "found": 93,
+     "found_share": 0.705,
+     "false_alerts": 121,
+     "hours": 0.396,
+     "false_per_hour": 305.34,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.2,
+     "people": 132,
+     "found": 88,
+     "found_share": 0.667,
+     "false_alerts": 95,
+     "hours": 0.396,
+     "false_per_hour": 239.73,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.25,
+     "people": 132,
+     "found": 87,
+     "found_share": 0.659,
+     "false_alerts": 75,
+     "hours": 0.396,
+     "false_per_hour": 189.26,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.3,
+     "people": 132,
+     "found": 88,
+     "found_share": 0.667,
+     "false_alerts": 56,
+     "hours": 0.396,
+     "false_per_hour": 141.31,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.35,
+     "people": 132,
+     "found": 83,
+     "found_share": 0.629,
+     "false_alerts": 46,
+     "hours": 0.396,
+     "false_per_hour": 116.08,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.4,
+     "people": 132,
+     "found": 81,
+     "found_share": 0.614,
+     "false_alerts": 30,
+     "hours": 0.396,
+     "false_per_hour": 75.7,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.45,
+     "people": 132,
+     "found": 79,
+     "found_share": 0.598,
+     "false_alerts": 16,
+     "hours": 0.396,
+     "false_per_hour": 40.38,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.5,
+     "people": 132,
+     "found": 75,
+     "found_share": 0.568,
+     "false_alerts": 8,
+     "hours": 0.396,
+     "false_per_hour": 20.19,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.55,
+     "people": 132,
+     "found": 72,
+     "found_share": 0.545,
+     "false_alerts": 4,
+     "hours": 0.396,
+     "false_per_hour": 10.09,
+     "median_seconds_to_alert": 0.9
+    },
+    {
+     "threshold": 0.6,
+     "people": 132,
+     "found": 64,
+     "found_share": 0.485,
+     "false_alerts": 2,
+     "hours": 0.396,
+     "false_per_hour": 5.05,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.65,
+     "people": 132,
+     "found": 60,
+     "found_share": 0.455,
+     "false_alerts": 1,
+     "hours": 0.396,
+     "false_per_hour": 2.52,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.7,
+     "people": 132,
+     "found": 55,
+     "found_share": 0.417,
+     "false_alerts": 1,
+     "hours": 0.396,
+     "false_per_hour": 2.52,
+     "median_seconds_to_alert": 1.4
+    },
+    {
+     "threshold": 0.75,
+     "people": 132,
+     "found": 42,
+     "found_share": 0.318,
+     "false_alerts": 0,
+     "hours": 0.396,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 2.2
+    },
+    {
+     "threshold": 0.8,
+     "people": 132,
+     "found": 19,
+     "found_share": 0.144,
+     "false_alerts": 0,
+     "hours": 0.396,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 7.2
+    },
+    {
+     "threshold": 0.85,
+     "people": 132,
+     "found": 3,
+     "found_share": 0.023,
+     "false_alerts": 0,
+     "hours": 0.396,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 4.5
+    },
+    {
+     "threshold": 0.9,
+     "people": 132,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.396,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    },
+    {
+     "threshold": 0.95,
+     "people": 132,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.396,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    }
+   ],
+   "test": [
+    {
+     "threshold": 0.05,
+     "people": 41,
+     "found": 36,
+     "found_share": 0.878,
+     "false_alerts": 84,
+     "hours": 0.184,
+     "false_per_hour": 457.64,
+     "median_seconds_to_alert": 0.3
+    },
+    {
+     "threshold": 0.1,
+     "people": 41,
+     "found": 34,
+     "found_share": 0.829,
+     "false_alerts": 41,
+     "hours": 0.184,
+     "false_per_hour": 223.37,
+     "median_seconds_to_alert": 0.3
+    },
+    {
+     "threshold": 0.15,
+     "people": 41,
+     "found": 34,
+     "found_share": 0.829,
+     "false_alerts": 24,
+     "hours": 0.184,
+     "false_per_hour": 130.75,
+     "median_seconds_to_alert": 0.3
+    },
+    {
+     "threshold": 0.2,
+     "people": 41,
+     "found": 34,
+     "found_share": 0.829,
+     "false_alerts": 13,
+     "hours": 0.184,
+     "false_per_hour": 70.82,
+     "median_seconds_to_alert": 0.3
+    },
+    {
+     "threshold": 0.25,
+     "people": 41,
+     "found": 34,
+     "found_share": 0.829,
+     "false_alerts": 10,
+     "hours": 0.184,
+     "false_per_hour": 54.48,
+     "median_seconds_to_alert": 0.3
+    },
+    {
+     "threshold": 0.3,
+     "people": 41,
+     "found": 34,
+     "found_share": 0.829,
+     "false_alerts": 7,
+     "hours": 0.184,
+     "false_per_hour": 38.14,
+     "median_seconds_to_alert": 0.3
+    },
+    {
+     "threshold": 0.35,
+     "people": 41,
+     "found": 32,
+     "found_share": 0.78,
+     "false_alerts": 5,
+     "hours": 0.184,
+     "false_per_hour": 27.24,
+     "median_seconds_to_alert": 0.3
+    },
+    {
+     "threshold": 0.4,
+     "people": 41,
+     "found": 31,
+     "found_share": 0.756,
+     "false_alerts": 3,
+     "hours": 0.184,
+     "false_per_hour": 16.34,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.45,
+     "people": 41,
+     "found": 30,
+     "found_share": 0.732,
+     "false_alerts": 2,
+     "hours": 0.184,
+     "false_per_hour": 10.9,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.5,
+     "people": 41,
+     "found": 30,
+     "found_share": 0.732,
+     "false_alerts": 2,
+     "hours": 0.184,
+     "false_per_hour": 10.9,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.55,
+     "people": 41,
+     "found": 27,
+     "found_share": 0.659,
+     "false_alerts": 0,
+     "hours": 0.184,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.6,
+     "people": 41,
+     "found": 25,
+     "found_share": 0.61,
+     "false_alerts": 0,
+     "hours": 0.184,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 0.5
+    },
+    {
+     "threshold": 0.65,
+     "people": 41,
+     "found": 19,
+     "found_share": 0.463,
+     "false_alerts": 0,
+     "hours": 0.184,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 0.5
+    },
+    {
+     "threshold": 0.7,
+     "people": 41,
+     "found": 13,
+     "found_share": 0.317,
+     "false_alerts": 0,
+     "hours": 0.184,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 0.5
+    },
+    {
+     "threshold": 0.75,
+     "people": 41,
+     "found": 8,
+     "found_share": 0.195,
+     "false_alerts": 0,
+     "hours": 0.184,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 0.6
+    },
+    {
+     "threshold": 0.8,
+     "people": 41,
+     "found": 5,
+     "found_share": 0.122,
+     "false_alerts": 0,
+     "hours": 0.184,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 2.7
+    },
+    {
+     "threshold": 0.85,
+     "people": 41,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.184,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    },
+    {
+     "threshold": 0.9,
+     "people": 41,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.184,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    },
+    {
+     "threshold": 0.95,
+     "people": 41,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.184,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    }
+   ],
+   "deployable": {
+    "rule": "lowest threshold with <= 5.0 false alerts/hour on validation",
+    "threshold": 0.65,
+    "people": 41,
+    "found": 19,
+    "found_share": 0.463,
+    "false_alerts": 0,
+    "hours": 0.184,
+    "false_per_hour": 0.0,
+    "median_seconds_to_alert": 0.5
+   }
+  },
+  "FHL": {
+   "val": [
+    {
+     "threshold": 0.05,
+     "people": 14,
+     "found": 13,
+     "found_share": 0.929,
+     "false_alerts": 47,
+     "hours": 0.1,
+     "false_per_hour": 469.13,
+     "median_seconds_to_alert": 2.0
+    },
+    {
+     "threshold": 0.1,
+     "people": 14,
+     "found": 12,
+     "found_share": 0.857,
+     "false_alerts": 24,
+     "hours": 0.1,
+     "false_per_hour": 239.56,
+     "median_seconds_to_alert": 0.5
+    },
+    {
+     "threshold": 0.15,
+     "people": 14,
+     "found": 12,
+     "found_share": 0.857,
+     "false_alerts": 13,
+     "hours": 0.1,
+     "false_per_hour": 129.76,
+     "median_seconds_to_alert": 0.9
+    },
+    {
+     "threshold": 0.2,
+     "people": 14,
+     "found": 12,
+     "found_share": 0.857,
+     "false_alerts": 9,
+     "hours": 0.1,
+     "false_per_hour": 89.83,
+     "median_seconds_to_alert": 2.3
+    },
+    {
+     "threshold": 0.25,
+     "people": 14,
+     "found": 12,
+     "found_share": 0.857,
+     "false_alerts": 9,
+     "hours": 0.1,
+     "false_per_hour": 89.83,
+     "median_seconds_to_alert": 2.3
+    },
+    {
+     "threshold": 0.3,
+     "people": 14,
+     "found": 12,
+     "found_share": 0.857,
+     "false_alerts": 9,
+     "hours": 0.1,
+     "false_per_hour": 89.83,
+     "median_seconds_to_alert": 2.6
+    },
+    {
+     "threshold": 0.35,
+     "people": 14,
+     "found": 13,
+     "found_share": 0.929,
+     "false_alerts": 7,
+     "hours": 0.1,
+     "false_per_hour": 69.87,
+     "median_seconds_to_alert": 2.3
+    },
+    {
+     "threshold": 0.4,
+     "people": 14,
+     "found": 12,
+     "found_share": 0.857,
+     "false_alerts": 7,
+     "hours": 0.1,
+     "false_per_hour": 69.87,
+     "median_seconds_to_alert": 3.3
+    },
+    {
+     "threshold": 0.45,
+     "people": 14,
+     "found": 12,
+     "found_share": 0.857,
+     "false_alerts": 6,
+     "hours": 0.1,
+     "false_per_hour": 59.89,
+     "median_seconds_to_alert": 4.8
+    },
+    {
+     "threshold": 0.5,
+     "people": 14,
+     "found": 12,
+     "found_share": 0.857,
+     "false_alerts": 5,
+     "hours": 0.1,
+     "false_per_hour": 49.91,
+     "median_seconds_to_alert": 4.8
+    },
+    {
+     "threshold": 0.55,
+     "people": 14,
+     "found": 12,
+     "found_share": 0.857,
+     "false_alerts": 5,
+     "hours": 0.1,
+     "false_per_hour": 49.91,
+     "median_seconds_to_alert": 5.5
+    },
+    {
+     "threshold": 0.6,
+     "people": 14,
+     "found": 11,
+     "found_share": 0.786,
+     "false_alerts": 2,
+     "hours": 0.1,
+     "false_per_hour": 19.96,
+     "median_seconds_to_alert": 9.1
+    },
+    {
+     "threshold": 0.65,
+     "people": 14,
+     "found": 10,
+     "found_share": 0.714,
+     "false_alerts": 0,
+     "hours": 0.1,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 10.0
+    },
+    {
+     "threshold": 0.7,
+     "people": 14,
+     "found": 9,
+     "found_share": 0.643,
+     "false_alerts": 0,
+     "hours": 0.1,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 13.7
+    },
+    {
+     "threshold": 0.75,
+     "people": 14,
+     "found": 3,
+     "found_share": 0.214,
+     "false_alerts": 0,
+     "hours": 0.1,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 21.9
+    },
+    {
+     "threshold": 0.8,
+     "people": 14,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.1,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    },
+    {
+     "threshold": 0.85,
+     "people": 14,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.1,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    },
+    {
+     "threshold": 0.9,
+     "people": 14,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.1,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    },
+    {
+     "threshold": 0.95,
+     "people": 14,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.1,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    }
+   ],
+   "test": [
+    {
+     "threshold": 0.05,
+     "people": 132,
+     "found": 94,
+     "found_share": 0.712,
+     "false_alerts": 139,
+     "hours": 0.396,
+     "false_per_hour": 350.76,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.1,
+     "people": 132,
+     "found": 88,
+     "found_share": 0.667,
+     "false_alerts": 89,
+     "hours": 0.396,
+     "false_per_hour": 224.59,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.15,
+     "people": 132,
+     "found": 83,
+     "found_share": 0.629,
+     "false_alerts": 62,
+     "hours": 0.396,
+     "false_per_hour": 156.45,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.2,
+     "people": 132,
+     "found": 80,
+     "found_share": 0.606,
+     "false_alerts": 47,
+     "hours": 0.396,
+     "false_per_hour": 118.6,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.25,
+     "people": 132,
+     "found": 80,
+     "found_share": 0.606,
+     "false_alerts": 39,
+     "hours": 0.396,
+     "false_per_hour": 98.42,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.3,
+     "people": 132,
+     "found": 79,
+     "found_share": 0.598,
+     "false_alerts": 30,
+     "hours": 0.396,
+     "false_per_hour": 75.7,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.35,
+     "people": 132,
+     "found": 73,
+     "found_share": 0.553,
+     "false_alerts": 23,
+     "hours": 0.396,
+     "false_per_hour": 58.04,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.4,
+     "people": 132,
+     "found": 72,
+     "found_share": 0.545,
+     "false_alerts": 14,
+     "hours": 0.396,
+     "false_per_hour": 35.33,
+     "median_seconds_to_alert": 0.9
+    },
+    {
+     "threshold": 0.45,
+     "people": 132,
+     "found": 73,
+     "found_share": 0.553,
+     "false_alerts": 10,
+     "hours": 0.396,
+     "false_per_hour": 25.23,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.5,
+     "people": 132,
+     "found": 70,
+     "found_share": 0.53,
+     "false_alerts": 10,
+     "hours": 0.396,
+     "false_per_hour": 25.23,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.55,
+     "people": 132,
+     "found": 68,
+     "found_share": 0.515,
+     "false_alerts": 8,
+     "hours": 0.396,
+     "false_per_hour": 20.19,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.6,
+     "people": 132,
+     "found": 64,
+     "found_share": 0.485,
+     "false_alerts": 2,
+     "hours": 0.396,
+     "false_per_hour": 5.05,
+     "median_seconds_to_alert": 1.7
+    },
+    {
+     "threshold": 0.65,
+     "people": 132,
+     "found": 63,
+     "found_share": 0.477,
+     "false_alerts": 1,
+     "hours": 0.396,
+     "false_per_hour": 2.52,
+     "median_seconds_to_alert": 1.4
+    },
+    {
+     "threshold": 0.7,
+     "people": 132,
+     "found": 53,
+     "found_share": 0.402,
+     "false_alerts": 0,
+     "hours": 0.396,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 1.0
+    },
+    {
+     "threshold": 0.75,
+     "people": 132,
+     "found": 45,
+     "found_share": 0.341,
+     "false_alerts": 0,
+     "hours": 0.396,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 3.2
+    },
+    {
+     "threshold": 0.8,
+     "people": 132,
+     "found": 21,
+     "found_share": 0.159,
+     "false_alerts": 0,
+     "hours": 0.396,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 10.0
+    },
+    {
+     "threshold": 0.85,
+     "people": 132,
+     "found": 5,
+     "found_share": 0.038,
+     "false_alerts": 0,
+     "hours": 0.396,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 23.7
+    },
+    {
+     "threshold": 0.9,
+     "people": 132,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.396,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    },
+    {
+     "threshold": 0.95,
+     "people": 132,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.396,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    }
+   ],
+   "deployable": {
+    "rule": "lowest threshold with <= 5.0 false alerts/hour on validation",
+    "threshold": 0.65,
+    "people": 132,
+    "found": 63,
+    "found_share": 0.477,
+    "false_alerts": 1,
+    "hours": 0.396,
+    "false_per_hour": 2.52,
+    "median_seconds_to_alert": 1.4
+   }
+  },
+  "Karen": {
+   "val": [
+    {
+     "threshold": 0.05,
+     "people": 29,
+     "found": 28,
+     "found_share": 0.966,
+     "false_alerts": 63,
+     "hours": 0.072,
+     "false_per_hour": 874.53,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.1,
+     "people": 29,
+     "found": 26,
+     "found_share": 0.897,
+     "false_alerts": 36,
+     "hours": 0.072,
+     "false_per_hour": 499.73,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.15,
+     "people": 29,
+     "found": 25,
+     "found_share": 0.862,
+     "false_alerts": 34,
+     "hours": 0.072,
+     "false_per_hour": 471.97,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.2,
+     "people": 29,
+     "found": 29,
+     "found_share": 1.0,
+     "false_alerts": 25,
+     "hours": 0.072,
+     "false_per_hour": 347.03,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.25,
+     "people": 29,
+     "found": 29,
+     "found_share": 1.0,
+     "false_alerts": 17,
+     "hours": 0.072,
+     "false_per_hour": 235.98,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.3,
+     "people": 29,
+     "found": 27,
+     "found_share": 0.931,
+     "false_alerts": 13,
+     "hours": 0.072,
+     "false_per_hour": 180.46,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.35,
+     "people": 29,
+     "found": 27,
+     "found_share": 0.931,
+     "false_alerts": 9,
+     "hours": 0.072,
+     "false_per_hour": 124.93,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.4,
+     "people": 29,
+     "found": 27,
+     "found_share": 0.931,
+     "false_alerts": 5,
+     "hours": 0.072,
+     "false_per_hour": 69.41,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.45,
+     "people": 29,
+     "found": 28,
+     "found_share": 0.966,
+     "false_alerts": 6,
+     "hours": 0.072,
+     "false_per_hour": 83.29,
+     "median_seconds_to_alert": 1.1
+    },
+    {
+     "threshold": 0.5,
+     "people": 29,
+     "found": 27,
+     "found_share": 0.931,
+     "false_alerts": 4,
+     "hours": 0.072,
+     "false_per_hour": 55.53,
+     "median_seconds_to_alert": 1.1
+    },
+    {
+     "threshold": 0.55,
+     "people": 29,
+     "found": 27,
+     "found_share": 0.931,
+     "false_alerts": 4,
+     "hours": 0.072,
+     "false_per_hour": 55.53,
+     "median_seconds_to_alert": 0.9
+    },
+    {
+     "threshold": 0.6,
+     "people": 29,
+     "found": 25,
+     "found_share": 0.862,
+     "false_alerts": 2,
+     "hours": 0.072,
+     "false_per_hour": 27.76,
+     "median_seconds_to_alert": 0.9
+    },
+    {
+     "threshold": 0.65,
+     "people": 29,
+     "found": 22,
+     "found_share": 0.759,
+     "false_alerts": 2,
+     "hours": 0.072,
+     "false_per_hour": 27.76,
+     "median_seconds_to_alert": 1.1
+    },
+    {
+     "threshold": 0.7,
+     "people": 29,
+     "found": 20,
+     "found_share": 0.69,
+     "false_alerts": 2,
+     "hours": 0.072,
+     "false_per_hour": 27.76,
+     "median_seconds_to_alert": 1.6
+    },
+    {
+     "threshold": 0.75,
+     "people": 29,
+     "found": 15,
+     "found_share": 0.517,
+     "false_alerts": 2,
+     "hours": 0.072,
+     "false_per_hour": 27.76,
+     "median_seconds_to_alert": 1.8
+    },
+    {
+     "threshold": 0.8,
+     "people": 29,
+     "found": 10,
+     "found_share": 0.345,
+     "false_alerts": 1,
+     "hours": 0.072,
+     "false_per_hour": 13.88,
+     "median_seconds_to_alert": 9.2
+    },
+    {
+     "threshold": 0.85,
+     "people": 29,
+     "found": 4,
+     "found_share": 0.138,
+     "false_alerts": 0,
+     "hours": 0.072,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 13.0
+    },
+    {
+     "threshold": 0.9,
+     "people": 29,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.072,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    },
+    {
+     "threshold": 0.95,
+     "people": 29,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.072,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    }
+   ],
+   "test": [
+    {
+     "threshold": 0.05,
+     "people": 14,
+     "found": 13,
+     "found_share": 0.929,
+     "false_alerts": 41,
+     "hours": 0.1,
+     "false_per_hour": 409.24,
+     "median_seconds_to_alert": 1.5
+    },
+    {
+     "threshold": 0.1,
+     "people": 14,
+     "found": 13,
+     "found_share": 0.929,
+     "false_alerts": 24,
+     "hours": 0.1,
+     "false_per_hour": 239.56,
+     "median_seconds_to_alert": 1.5
+    },
+    {
+     "threshold": 0.15,
+     "people": 14,
+     "found": 13,
+     "found_share": 0.929,
+     "false_alerts": 22,
+     "hours": 0.1,
+     "false_per_hour": 219.59,
+     "median_seconds_to_alert": 1.7
+    },
+    {
+     "threshold": 0.2,
+     "people": 14,
+     "found": 13,
+     "found_share": 0.929,
+     "false_alerts": 17,
+     "hours": 0.1,
+     "false_per_hour": 169.69,
+     "median_seconds_to_alert": 2.0
+    },
+    {
+     "threshold": 0.25,
+     "people": 14,
+     "found": 13,
+     "found_share": 0.929,
+     "false_alerts": 16,
+     "hours": 0.1,
+     "false_per_hour": 159.7,
+     "median_seconds_to_alert": 2.3
+    },
+    {
+     "threshold": 0.3,
+     "people": 14,
+     "found": 13,
+     "found_share": 0.929,
+     "false_alerts": 13,
+     "hours": 0.1,
+     "false_per_hour": 129.76,
+     "median_seconds_to_alert": 2.3
+    },
+    {
+     "threshold": 0.35,
+     "people": 14,
+     "found": 13,
+     "found_share": 0.929,
+     "false_alerts": 9,
+     "hours": 0.1,
+     "false_per_hour": 89.83,
+     "median_seconds_to_alert": 2.9
+    },
+    {
+     "threshold": 0.4,
+     "people": 14,
+     "found": 13,
+     "found_share": 0.929,
+     "false_alerts": 10,
+     "hours": 0.1,
+     "false_per_hour": 99.82,
+     "median_seconds_to_alert": 3.1
+    },
+    {
+     "threshold": 0.45,
+     "people": 14,
+     "found": 13,
+     "found_share": 0.929,
+     "false_alerts": 9,
+     "hours": 0.1,
+     "false_per_hour": 89.83,
+     "median_seconds_to_alert": 3.1
+    },
+    {
+     "threshold": 0.5,
+     "people": 14,
+     "found": 12,
+     "found_share": 0.857,
+     "false_alerts": 6,
+     "hours": 0.1,
+     "false_per_hour": 59.89,
+     "median_seconds_to_alert": 3.7
+    },
+    {
+     "threshold": 0.55,
+     "people": 14,
+     "found": 12,
+     "found_share": 0.857,
+     "false_alerts": 6,
+     "hours": 0.1,
+     "false_per_hour": 59.89,
+     "median_seconds_to_alert": 3.9
+    },
+    {
+     "threshold": 0.6,
+     "people": 14,
+     "found": 12,
+     "found_share": 0.857,
+     "false_alerts": 3,
+     "hours": 0.1,
+     "false_per_hour": 29.94,
+     "median_seconds_to_alert": 5.3
+    },
+    {
+     "threshold": 0.65,
+     "people": 14,
+     "found": 11,
+     "found_share": 0.786,
+     "false_alerts": 2,
+     "hours": 0.1,
+     "false_per_hour": 19.96,
+     "median_seconds_to_alert": 9.7
+    },
+    {
+     "threshold": 0.7,
+     "people": 14,
+     "found": 10,
+     "found_share": 0.714,
+     "false_alerts": 1,
+     "hours": 0.1,
+     "false_per_hour": 9.98,
+     "median_seconds_to_alert": 12.3
+    },
+    {
+     "threshold": 0.75,
+     "people": 14,
+     "found": 9,
+     "found_share": 0.643,
+     "false_alerts": 0,
+     "hours": 0.1,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 10.0
+    },
+    {
+     "threshold": 0.8,
+     "people": 14,
+     "found": 3,
+     "found_share": 0.214,
+     "false_alerts": 0,
+     "hours": 0.1,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 3.6
+    },
+    {
+     "threshold": 0.85,
+     "people": 14,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.1,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    },
+    {
+     "threshold": 0.9,
+     "people": 14,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.1,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    },
+    {
+     "threshold": 0.95,
+     "people": 14,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.1,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    }
+   ],
+   "deployable": {
+    "rule": "lowest threshold with <= 5.0 false alerts/hour on validation",
+    "threshold": 0.85,
+    "people": 14,
+    "found": 0,
+    "found_share": 0.0,
+    "false_alerts": 0,
+    "hours": 0.1,
+    "false_per_hour": 0.0,
+    "median_seconds_to_alert": null
+   }
+  },
+  "MtErie": {
+   "val": [
+    {
+     "threshold": 0.05,
+     "people": 29,
+     "found": 26,
+     "found_share": 0.897,
+     "false_alerts": 405,
+     "hours": 0.382,
+     "false_per_hour": 1060.52,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.1,
+     "people": 29,
+     "found": 26,
+     "found_share": 0.897,
+     "false_alerts": 247,
+     "hours": 0.382,
+     "false_per_hour": 646.78,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.15,
+     "people": 29,
+     "found": 26,
+     "found_share": 0.897,
+     "false_alerts": 180,
+     "hours": 0.382,
+     "false_per_hour": 471.34,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.2,
+     "people": 29,
+     "found": 26,
+     "found_share": 0.897,
+     "false_alerts": 139,
+     "hours": 0.382,
+     "false_per_hour": 363.98,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.25,
+     "people": 29,
+     "found": 26,
+     "found_share": 0.897,
+     "false_alerts": 118,
+     "hours": 0.382,
+     "false_per_hour": 308.99,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.3,
+     "people": 29,
+     "found": 26,
+     "found_share": 0.897,
+     "false_alerts": 98,
+     "hours": 0.382,
+     "false_per_hour": 256.62,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.35,
+     "people": 29,
+     "found": 25,
+     "found_share": 0.862,
+     "false_alerts": 80,
+     "hours": 0.382,
+     "false_per_hour": 209.49,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.4,
+     "people": 29,
+     "found": 25,
+     "found_share": 0.862,
+     "false_alerts": 70,
+     "hours": 0.382,
+     "false_per_hour": 183.3,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.45,
+     "people": 29,
+     "found": 25,
+     "found_share": 0.862,
+     "false_alerts": 51,
+     "hours": 0.382,
+     "false_per_hour": 133.55,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.5,
+     "people": 29,
+     "found": 24,
+     "found_share": 0.828,
+     "false_alerts": 44,
+     "hours": 0.382,
+     "false_per_hour": 115.22,
+     "median_seconds_to_alert": 0.4
+    },
+    {
+     "threshold": 0.55,
+     "people": 29,
+     "found": 24,
+     "found_share": 0.828,
+     "false_alerts": 32,
+     "hours": 0.382,
+     "false_per_hour": 83.79,
+     "median_seconds_to_alert": 0.6
+    },
+    {
+     "threshold": 0.6,
+     "people": 29,
+     "found": 24,
+     "found_share": 0.828,
+     "false_alerts": 22,
+     "hours": 0.382,
+     "false_per_hour": 57.61,
+     "median_seconds_to_alert": 0.6
+    },
+    {
+     "threshold": 0.65,
+     "people": 29,
+     "found": 24,
+     "found_share": 0.828,
+     "false_alerts": 19,
+     "hours": 0.382,
+     "false_per_hour": 49.75,
+     "median_seconds_to_alert": 0.6
+    },
+    {
+     "threshold": 0.7,
+     "people": 29,
+     "found": 22,
+     "found_share": 0.759,
+     "false_alerts": 14,
+     "hours": 0.382,
+     "false_per_hour": 36.66,
+     "median_seconds_to_alert": 0.6
+    },
+    {
+     "threshold": 0.75,
+     "people": 29,
+     "found": 17,
+     "found_share": 0.586,
+     "false_alerts": 9,
+     "hours": 0.382,
+     "false_per_hour": 23.57,
+     "median_seconds_to_alert": 1.0
+    },
+    {
+     "threshold": 0.8,
+     "people": 29,
+     "found": 6,
+     "found_share": 0.207,
+     "false_alerts": 6,
+     "hours": 0.382,
+     "false_per_hour": 15.71,
+     "median_seconds_to_alert": 1.0
+    },
+    {
+     "threshold": 0.85,
+     "people": 29,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.382,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    },
+    {
+     "threshold": 0.9,
+     "people": 29,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.382,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    },
+    {
+     "threshold": 0.95,
+     "people": 29,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.382,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    }
+   ],
+   "test": [
+    {
+     "threshold": 0.05,
+     "people": 29,
+     "found": 27,
+     "found_share": 0.931,
+     "false_alerts": 65,
+     "hours": 0.072,
+     "false_per_hour": 902.29,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.1,
+     "people": 29,
+     "found": 27,
+     "found_share": 0.931,
+     "false_alerts": 44,
+     "hours": 0.072,
+     "false_per_hour": 610.78,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.15,
+     "people": 29,
+     "found": 27,
+     "found_share": 0.931,
+     "false_alerts": 31,
+     "hours": 0.072,
+     "false_per_hour": 430.32,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.2,
+     "people": 29,
+     "found": 29,
+     "found_share": 1.0,
+     "false_alerts": 23,
+     "hours": 0.072,
+     "false_per_hour": 319.27,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.25,
+     "people": 29,
+     "found": 27,
+     "found_share": 0.931,
+     "false_alerts": 21,
+     "hours": 0.072,
+     "false_per_hour": 291.51,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.3,
+     "people": 29,
+     "found": 28,
+     "found_share": 0.966,
+     "false_alerts": 11,
+     "hours": 0.072,
+     "false_per_hour": 152.69,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.35,
+     "people": 29,
+     "found": 27,
+     "found_share": 0.931,
+     "false_alerts": 10,
+     "hours": 0.072,
+     "false_per_hour": 138.81,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.4,
+     "people": 29,
+     "found": 27,
+     "found_share": 0.931,
+     "false_alerts": 5,
+     "hours": 0.072,
+     "false_per_hour": 69.41,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.45,
+     "people": 29,
+     "found": 27,
+     "found_share": 0.931,
+     "false_alerts": 5,
+     "hours": 0.072,
+     "false_per_hour": 69.41,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.5,
+     "people": 29,
+     "found": 27,
+     "found_share": 0.931,
+     "false_alerts": 4,
+     "hours": 0.072,
+     "false_per_hour": 55.53,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.55,
+     "people": 29,
+     "found": 26,
+     "found_share": 0.897,
+     "false_alerts": 2,
+     "hours": 0.072,
+     "false_per_hour": 27.76,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.6,
+     "people": 29,
+     "found": 27,
+     "found_share": 0.931,
+     "false_alerts": 3,
+     "hours": 0.072,
+     "false_per_hour": 41.64,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.65,
+     "people": 29,
+     "found": 27,
+     "found_share": 0.931,
+     "false_alerts": 2,
+     "hours": 0.072,
+     "false_per_hour": 27.76,
+     "median_seconds_to_alert": 0.7
+    },
+    {
+     "threshold": 0.7,
+     "people": 29,
+     "found": 23,
+     "found_share": 0.793,
+     "false_alerts": 2,
+     "hours": 0.072,
+     "false_per_hour": 27.76,
+     "median_seconds_to_alert": 0.9
+    },
+    {
+     "threshold": 0.75,
+     "people": 29,
+     "found": 21,
+     "found_share": 0.724,
+     "false_alerts": 2,
+     "hours": 0.072,
+     "false_per_hour": 27.76,
+     "median_seconds_to_alert": 1.5
+    },
+    {
+     "threshold": 0.8,
+     "people": 29,
+     "found": 12,
+     "found_share": 0.414,
+     "false_alerts": 0,
+     "hours": 0.072,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 3.7
+    },
+    {
+     "threshold": 0.85,
+     "people": 29,
+     "found": 4,
+     "found_share": 0.138,
+     "false_alerts": 0,
+     "hours": 0.072,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": 10.1
+    },
+    {
+     "threshold": 0.9,
+     "people": 29,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.072,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    },
+    {
+     "threshold": 0.95,
+     "people": 29,
+     "found": 0,
+     "found_share": 0.0,
+     "false_alerts": 0,
+     "hours": 0.072,
+     "false_per_hour": 0.0,
+     "median_seconds_to_alert": null
+    }
+   ],
+   "deployable": {
+    "rule": "lowest threshold with <= 5.0 false alerts/hour on validation",
+    "threshold": 0.85,
+    "people": 29,
+    "found": 4,
+    "found_share": 0.138,
+    "false_alerts": 0,
+    "hours": 0.072,
+    "false_per_hour": 0.0,
+    "median_seconds_to_alert": 10.1
+   }
+  }
+ }
+}

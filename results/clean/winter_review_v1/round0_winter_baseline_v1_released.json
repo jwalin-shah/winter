@@ -1,0 +1,423 @@
+{
+ "run_dir": "/mnt/scratch/winter_baseline_v1",
+ "folds": {
+  "Airfield": {
+   "test_site": [
+    "Airfield"
+   ],
+   "val_site": [
+    "Carnation"
+   ],
+   "frames": 6874,
+   "empty_frames": 5487,
+   "flights": 8,
+   "ap50": 0.526,
+   "ap50_95ci_flights": [
+    0.339,
+    0.695
+   ],
+   "ap50_people_frames": 0.675,
+   "ap30": 0.565,
+   "ap30_people_frames": 0.729,
+   "capability_half_found": {
+    "threshold": 0.6533,
+    "box_recall": 0.5,
+    "precision": 0.705,
+    "tracks": 29,
+    "found_once": 25,
+    "found_3plus_frames": 24,
+    "median_seconds_to_first": 0.2,
+    "empty_frames": 5487,
+    "empty_frames_alerting": 221,
+    "false_boxes_per_frame": 0.049,
+    "empty_alert_share": 0.04,
+    "false_boxes_per_hour": 888
+   },
+   "deployable_half_found_on_val": {
+    "threshold": 0.4854,
+    "box_recall": 0.627,
+    "precision": 0.61,
+    "tracks": 29,
+    "found_once": 25,
+    "found_3plus_frames": 24,
+    "median_seconds_to_first": 0.2,
+    "empty_frames": 5487,
+    "empty_frames_alerting": 421,
+    "false_boxes_per_frame": 0.094,
+    "empty_alert_share": 0.077,
+    "false_boxes_per_hour": 1699
+   },
+   "baseline_rule_1pct_val_empty": {
+    "threshold": 0.1204,
+    "box_recall": 0.748,
+    "precision": 0.314,
+    "tracks": 29,
+    "found_once": 25,
+    "found_3plus_frames": 25,
+    "median_seconds_to_first": 0.0,
+    "empty_frames": 5487,
+    "empty_frames_alerting": 1389,
+    "false_boxes_per_frame": 0.386,
+    "empty_alert_share": 0.253,
+    "false_boxes_per_hour": 6947
+   },
+   "warnings": []
+  },
+  "Baker": {
+   "test_site": [
+    "Baker"
+   ],
+   "val_site": [
+    "Carnation"
+   ],
+   "frames": 4781,
+   "empty_frames": 897,
+   "flights": 4,
+   "ap50": 0.495,
+   "ap50_95ci_flights": [
+    0.148,
+    0.566
+   ],
+   "ap50_people_frames": 0.546,
+   "ap30": 0.558,
+   "ap30_people_frames": 0.617,
+   "capability_half_found": {
+    "threshold": 0.4678,
+    "box_recall": 0.501,
+    "precision": 0.596,
+    "tracks": 30,
+    "found_once": 21,
+    "found_3plus_frames": 21,
+    "median_seconds_to_first": 0.3,
+    "empty_frames": 897,
+    "empty_frames_alerting": 662,
+    "false_boxes_per_frame": 0.588,
+    "empty_alert_share": 0.738,
+    "false_boxes_per_hour": 10244
+   },
+   "deployable_half_found_on_val": {
+    "threshold": 0.4358,
+    "box_recall": 0.527,
+    "precision": 0.588,
+    "tracks": 30,
+    "found_once": 22,
+    "found_3plus_frames": 21,
+    "median_seconds_to_first": 0.2,
+    "empty_frames": 897,
+    "empty_frames_alerting": 672,
+    "false_boxes_per_frame": 0.64,
+    "empty_alert_share": 0.749,
+    "false_boxes_per_hour": 11159
+   },
+   "baseline_rule_1pct_val_empty": {
+    "threshold": 0.3008,
+    "box_recall": 0.615,
+    "precision": 0.539,
+    "tracks": 30,
+    "found_once": 24,
+    "found_3plus_frames": 22,
+    "median_seconds_to_first": 0.2,
+    "empty_frames": 897,
+    "empty_frames_alerting": 709,
+    "false_boxes_per_frame": 0.911,
+    "empty_alert_share": 0.79,
+    "false_boxes_per_hour": 15871
+   },
+   "warnings": []
+  },
+  "Carnation": {
+   "test_site": [
+    "Carnation"
+   ],
+   "val_site": [
+    "Baker"
+   ],
+   "frames": 3585,
+   "empty_frames": 1635,
+   "flights": 8,
+   "ap50": 0.48,
+   "ap50_95ci_flights": [
+    0.134,
+    0.899
+   ],
+   "ap50_people_frames": 0.483,
+   "ap30": 0.519,
+   "ap30_people_frames": 0.523,
+   "capability_half_found": {
+    "threshold": 0.0363,
+    "box_recall": 0.5,
+    "precision": 0.817,
+    "tracks": 41,
+    "found_once": 31,
+    "found_3plus_frames": 30,
+    "median_seconds_to_first": 0.0,
+    "empty_frames": 1635,
+    "empty_frames_alerting": 22,
+    "false_boxes_per_frame": 0.122,
+    "empty_alert_share": 0.013,
+    "false_boxes_per_hour": 2381
+   },
+   "deployable_half_found_on_val": {
+    "threshold": 0.5767,
+    "box_recall": 0.351,
+    "precision": 0.974,
+    "tracks": 41,
+    "found_once": 25,
+    "found_3plus_frames": 23,
+    "median_seconds_to_first": 0.3,
+    "empty_frames": 1635,
+    "empty_frames_alerting": 0,
+    "false_boxes_per_frame": 0.01,
+    "empty_alert_share": 0.0,
+    "false_boxes_per_hour": 196
+   },
+   "baseline_rule_1pct_val_empty": {
+    "threshold": 0.8438,
+    "box_recall": 0.0,
+    "precision": 0.0,
+    "tracks": 41,
+    "found_once": 0,
+    "found_3plus_frames": 0,
+    "median_seconds_to_first": null,
+    "empty_frames": 1635,
+    "empty_frames_alerting": 0,
+    "false_boxes_per_frame": 0.0,
+    "empty_alert_share": 0.0,
+    "false_boxes_per_hour": 0
+   },
+   "warnings": []
+  },
+  "FHL": {
+   "test_site": [
+    "FHL"
+   ],
+   "val_site": [
+    "Carnation"
+   ],
+   "frames": 4082,
+   "empty_frames": 738,
+   "flights": 6,
+   "ap50": 0.639,
+   "ap50_95ci_flights": [
+    0.577,
+    0.684
+   ],
+   "ap50_people_frames": 0.648,
+   "ap30": 0.664,
+   "ap30_people_frames": 0.674,
+   "capability_half_found": {
+    "threshold": 0.5146,
+    "box_recall": 0.5,
+    "precision": 0.872,
+    "tracks": 132,
+    "found_once": 97,
+    "found_3plus_frames": 85,
+    "median_seconds_to_first": 0.3,
+    "empty_frames": 738,
+    "empty_frames_alerting": 52,
+    "false_boxes_per_frame": 0.145,
+    "empty_alert_share": 0.07,
+    "false_boxes_per_hour": 1491
+   },
+   "deployable_half_found_on_val": {
+    "threshold": 0.502,
+    "box_recall": 0.51,
+    "precision": 0.866,
+    "tracks": 132,
+    "found_once": 97,
+    "found_3plus_frames": 87,
+    "median_seconds_to_first": 0.3,
+    "empty_frames": 738,
+    "empty_frames_alerting": 55,
+    "false_boxes_per_frame": 0.156,
+    "empty_alert_share": 0.075,
+    "false_boxes_per_hour": 1610
+   },
+   "baseline_rule_1pct_val_empty": {
+    "threshold": 0.2351,
+    "box_recall": 0.639,
+    "precision": 0.669,
+    "tracks": 132,
+    "found_once": 110,
+    "found_3plus_frames": 101,
+    "median_seconds_to_first": 0.0,
+    "empty_frames": 738,
+    "empty_frames_alerting": 217,
+    "false_boxes_per_frame": 0.626,
+    "empty_alert_share": 0.294,
+    "false_boxes_per_hour": 6445
+   },
+   "warnings": []
+  },
+  "Karen": {
+   "test_site": [
+    "Karen"
+   ],
+   "val_site": [
+    "Carnation"
+   ],
+   "frames": 2705,
+   "empty_frames": 184,
+   "flights": 6,
+   "ap50": 0.377,
+   "ap50_95ci_flights": [
+    0.183,
+    0.659
+   ],
+   "ap50_people_frames": 0.382,
+   "ap30": 0.632,
+   "ap30_people_frames": 0.639,
+   "capability_half_found": {
+    "threshold": 0.3701,
+    "box_recall": 0.501,
+    "precision": 0.884,
+    "tracks": 14,
+    "found_once": 12,
+    "found_3plus_frames": 12,
+    "median_seconds_to_first": 1.9,
+    "empty_frames": 184,
+    "empty_frames_alerting": 27,
+    "false_boxes_per_frame": 0.093,
+    "empty_alert_share": 0.147,
+    "false_boxes_per_hour": 2515
+   },
+   "deployable_half_found_on_val": {
+    "threshold": 0.5439,
+    "box_recall": 0.386,
+    "precision": 0.978,
+    "tracks": 14,
+    "found_once": 12,
+    "found_3plus_frames": 12,
+    "median_seconds_to_first": 3.2,
+    "empty_frames": 184,
+    "empty_frames_alerting": 3,
+    "false_boxes_per_frame": 0.013,
+    "empty_alert_share": 0.016,
+    "false_boxes_per_hour": 339
+   },
+   "baseline_rule_1pct_val_empty": {
+    "threshold": 0.2394,
+    "box_recall": 0.568,
+    "precision": 0.747,
+    "tracks": 14,
+    "found_once": 13,
+    "found_3plus_frames": 12,
+    "median_seconds_to_first": 1.2,
+    "empty_frames": 184,
+    "empty_frames_alerting": 60,
+    "false_boxes_per_frame": 0.273,
+    "empty_alert_share": 0.326,
+    "false_boxes_per_hour": 7376
+   },
+   "warnings": [
+    "only 14 person tracks: scores swing on one or two people"
+   ]
+  },
+  "MtErie": {
+   "test_site": [
+    "MtErie"
+   ],
+   "val_site": [
+    "Carnation"
+   ],
+   "frames": 708,
+   "empty_frames": 3,
+   "flights": 3,
+   "ap50": 0.629,
+   "ap50_95ci_flights": [
+    0.383,
+    0.675
+   ],
+   "ap50_people_frames": 0.629,
+   "ap30": 0.731,
+   "ap30_people_frames": 0.731,
+   "capability_half_found": {
+    "threshold": 0.6494,
+    "box_recall": 0.501,
+    "precision": 0.919,
+    "tracks": 29,
+    "found_once": 26,
+    "found_3plus_frames": 22,
+    "median_seconds_to_first": null,
+    "empty_frames": 3,
+    "empty_frames_alerting": 0,
+    "false_boxes_per_frame": 0.114,
+    "empty_alert_share": 0.0,
+    "false_boxes_per_hour": null
+   },
+   "deployable_half_found_on_val": {
+    "threshold": 0.5391,
+    "box_recall": 0.601,
+    "precision": 0.868,
+    "tracks": 29,
+    "found_once": 27,
+    "found_3plus_frames": 23,
+    "median_seconds_to_first": null,
+    "empty_frames": 3,
+    "empty_frames_alerting": 0,
+    "false_boxes_per_frame": 0.236,
+    "empty_alert_share": 0.0,
+    "false_boxes_per_hour": null
+   },
+   "baseline_rule_1pct_val_empty": {
+    "threshold": 0.1376,
+    "box_recall": 0.744,
+    "precision": 0.634,
+    "tracks": 29,
+    "found_once": 28,
+    "found_3plus_frames": 26,
+    "median_seconds_to_first": null,
+    "empty_frames": 3,
+    "empty_frames_alerting": 0,
+    "false_boxes_per_frame": 1.109,
+    "empty_alert_share": 0.0,
+    "false_boxes_per_hour": null
+   },
+   "warnings": [
+    "only 3 empty frames: false-alarm shares are not measurable"
+   ]
+  }
+ },
+ "summary": {
+  "ap50": {
+   "mean": 0.524,
+   "worst": [
+    "Karen",
+    0.377
+   ],
+   "sites": 6
+  },
+  "ap50_people_frames": {
+   "mean": 0.561,
+   "worst": [
+    "Karen",
+    0.382
+   ],
+   "sites": 6
+  },
+  "capability_empty_alert_share": {
+   "mean": 0.202,
+   "worst": [
+    "Baker",
+    0.738
+   ],
+   "sites": 5
+  },
+  "deployable_box_recall": {
+   "mean": 0.5,
+   "worst": [
+    "Carnation",
+    0.351
+   ],
+   "sites": 6
+  },
+  "deployable_empty_alert_share": {
+   "mean": 0.183,
+   "worst": [
+    "Baker",
+    0.749
+   ],
+   "sites": 5
+  }
+ }
+}

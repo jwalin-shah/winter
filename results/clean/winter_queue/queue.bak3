@@ -1,0 +1,25 @@
+# name                 settings (defaults: yolo11s.pt, 1280 px, 12 epochs, batch 16, seed 0, 1a data, rotated validation)
+# q01/q02 showed seed noise of ~2 points on the mean and up to 12 on one site, so every setting runs with 2 seeds.
+q01_s1280_e12
+q02_s1280_e12_seed1     SEED=1
+q03_s1280_e12_hituav    EXTRA=hituav
+q03b_s1280_e12_hituav_seed1 EXTRA=hituav SEED=1
+q04_s1280_e12_invert    INVERT=1
+q04b_s1280_e12_invert_seed1 INVERT=1 SEED=1
+q05_m1280_e12           MODEL=yolo11m.pt BATCH=8
+q05b_m1280_e12_seed1    MODEL=yolo11m.pt BATCH=8 SEED=1
+# RF-DETR (DINOv2 backbone), same folds and scorer; batch 4 x 4 accumulation = 16
+q09_rfdetrM1280_e12        MODEL=rfdetr-medium BATCH=4
+q09b_rfdetrM1280_e12_seed1 MODEL=rfdetr-medium BATCH=4 SEED=1
+# 2027-01-01 09:10: RF-DETR-M seed 0 scored 0.684 (YOLO best 0.59). Remaining budget goes to RF-DETR variants; YOLO tweaks last.
+q10_rfdetrL1280_e12         MODEL=rfdetr-large BATCH=2
+q10b_rfdetrL1280_e12_seed1  MODEL=rfdetr-large BATCH=2 SEED=1
+q11_rfdetrM1280_e12_hituav  MODEL=rfdetr-medium BATCH=4 EXTRA=hituav
+q11b_rfdetrM1280_e12_hituav_seed1 MODEL=rfdetr-medium BATCH=4 EXTRA=hituav SEED=1
+q12_rfdetrM1600_e12         MODEL=rfdetr-medium BATCH=2 IMGSZ=1600
+q12b_rfdetrM1600_e12_seed1  MODEL=rfdetr-medium BATCH=2 IMGSZ=1600 SEED=1
+q13_rfdetrM1280_e20         MODEL=rfdetr-medium BATCH=4 EPOCHS=20
+q13b_rfdetrM1280_e20_seed1  MODEL=rfdetr-medium BATCH=4 EPOCHS=20 SEED=1
+# YOLO variants, lowest priority
+q06_s1600_e12           IMGSZ=1600 BATCH=8
+q06b_s1600_e12_seed1    IMGSZ=1600 BATCH=8 SEED=1

@@ -1,0 +1,41 @@
+{
+ "train": {
+  "sites": [
+   "Airfield",
+   "Baker",
+   "Karen",
+   "MtErie"
+  ],
+  "available": 14459,
+  "person": 3509,
+  "empty": 1186,
+  "tracks": 174
+ },
+ "val": {
+  "sites": [
+   "FHL"
+  ],
+  "available": 4082,
+  "person": 2638,
+  "empty": 147,
+  "tracks": 275
+ },
+ "fpir_images": 2466,
+ "fpir_boxes": 3726,
+ "hituav_images": 2319,
+ "hituav_with_people": 1336,
+ "model": "rfdetr-medium",
+ "imgsz": 1280,
+ "extra": [
+  "hituav",
+  "fpir"
+ ],
+ "variant": "a",
+ "val_site": "FHL",
+ "rfdetr_layout": {
+  "train": 9480,
+  "train_missing_label_files": 0,
+  "valid": 2785,
+  "valid_missing_label_files": 0
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "false_alarms_at_deployable": 294,
+ "by_site": {
+  "Airfield": 0,
+  "Baker": 225,
+  "Carnation": 10,
+  "FHL": 10,
+  "Karen": 0,
+  "MtErie": 49
+ },
+ "false_alarm_paths_top": [
+  [
+   0.932,
+   "210417_MtErie_Enterprise_IR_0006/210417_MtErie_Enterprise_IR_0006_00005.jpeg"
+  ],
+  [
+   0.924,
+   "210417_MtErie_Enterprise_IR_0006/210417_MtErie_Enterprise_IR_0006_00153.jpeg"
+  ],
+  [
+   0.923,
+   "210924_FHL_Enterprise_IR_0567/DJI_0567_00000477.jpeg"
+  ],
+  [
+   0.923,
+   "210417_MtErie_Enterprise_IR_0006/210417_MtErie_Enterprise_IR_0006_00018.jpeg"
+  ],
+  [
+   0.923,
+   "210417_MtErie_Enterprise_IR_0006/210417_MtErie_Enterprise_IR_0006_00152.jpeg"
+  ],
+  [
+   0.919,
+   "220109_Baker_Enterprise_IR_1/DJI_0583 (1-10-2022 2-51-48 PM).mp4_00324.jpg"
+  ],
+  [
+   0.919,
+   "220109_Baker_Enterprise_IR_1/DJI_0583 (1-10-2022 2-51-48 PM).mp4_02138.jpg"
+  ],
+  [
+   0.917,
+   "220109_Baker_Enterprise_IR_1/DJI_0583 (1-10-2022 2-51-48 PM).mp4_02130.jpg"
+  ],
+  [
+   0.917,
+   "210417_MtErie_Enterprise_IR_0006/210417_MtErie_Enterprise_IR_0006_00159.jpeg"
+  ],
+  [
+   0.915,
+   "210417_MtErie_Enterprise_IR_0006/210417_MtErie_Enterprise_IR_0006_00156.jpeg"
+  ],
+  [
+   0.915,
+   "220109_Baker_Enterprise_IR_1/DJI_0583 (1-10-2022 2-51-48 PM).mp4_02131.jpg"
+  ],
+  [
+   0.915,
+   "210417_MtErie_Enterprise_IR_0006/210417_MtErie_Enterprise_IR_0006_00006.jpeg"
+  ],
+  [
+   0.913,
+   "210417_MtErie_Enterprise_IR_0006/210417_MtErie_Enterprise_IR_0006_00007.jpeg"
+  ],
+  [
+   0.913,
+   "210417_MtErie_Enterprise_IR_0006/210417_MtErie_Enterprise_IR_0006_00135.jpeg"
+  ],
+  [
+   0.912,
+   "210417_MtErie_Enterprise_IR_0006/210417_MtErie_Enterprise_IR_0006_00158.jpeg"
+  ],
+  [
+   0.912,
+   "210417_MtErie_Enterprise_IR_0006/210417_MtErie_Enterprise_IR_0006_00155.jpeg"
+  ],
+  [
+   0.912,
+   "210417_MtErie_Enterprise_IR_0006/210417_MtErie_Enterprise_IR_0006_00018.jpeg"
+  ],
+  [
+   0.911,
+   "210417_MtErie_Enterprise_IR_0006/210417_MtErie_Enterprise_IR_0006_00151.jpeg"
+  ],
+  [
+   0.911,
+   "210417_MtErie_Enterprise_IR_0006/210417_MtErie_Enterprise_IR_0006_00150.jpeg"
+  ],
+  [
+   0.91,
+   "220109_Baker_Enterprise_IR_1/DJI_0583 (1-10-2022 2-51-48 PM).mp4_02178.jpg"
+  ],
+  [
+   0.909,
+   "210417_MtErie_Enterprise_IR_0006/210417_MtErie_Enterprise_IR_0006_00157.jpeg"
+  ],
+  [
+   0.907,
+   "210417_MtErie_Enterprise_IR_0006/210417_MtErie_Enterprise_IR_0006_00146.jpeg"
+  ],
+  [
+   0.906,
+   "220109_Baker_Enterprise_IR_1/DJI_0583 (1-10-2022 2-51-48 PM).mp4_02100.jpg"
+  ],
+  [
+   0.905,
+   "220109_Baker_Enterprise_IR_1/DJI_0583 (1-10-2022 2-51-48 PM).mp4_02157.jpg"
+  ],
+  [
+   0.905,
+   "220109_Baker_Enterprise_IR_1/DJI_0583 (1-10-2022 2-51-48 PM).mp4_02155.jpg"
+  ],
+  [
+   0.904,
+   "210417_MtErie_Enterprise_IR_0006/210417_MtErie_Enterprise_IR_0006_00022.jpeg"
+  ],
+  [
+   0.902,
+   "220109_Baker_Enterprise_IR_1/DJI_0583 (1-10-2022 2-51-48 PM).mp4_02179.jpg"
+  ],
+  [
+   0.901,
+   "220109_Baker_Enterprise_IR_1/DJI_0583 (1-10-2022 2-51-48 PM).mp4_02153.jpg"
+  ],
+  [
+   0.901,
+   "210417_MtErie_Enterprise_IR_0004/210417_MtErie_Enterprise_IR_0004_00000035.jpeg"
+  ],
+  [
+   0.9,
+   "210417_MtErie_Enterprise_IR_0006/210417_MtErie_Enterprise_IR_0006_00154.jpeg"
+  ]
+ ],
+ "missed_people_boxes": 15851,
+ "missed_box_size_px_median": 25.0
+}

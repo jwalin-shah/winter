@@ -1,0 +1,118 @@
+{
+ "run": "q11_rfdetrM1280_e12_hituav",
+ "note": "HIT-UAV test is same-domain for runs trained with EXTRA=hituav; ForestPersonsIR test is unseen unless EXTRA has fpir",
+ "folds": {
+  "Airfield": {
+   "hituav_test": {
+    "ap30": 0.9796,
+    "ap50": 0.9632,
+    "frames": 579,
+    "people_boxes": 2611,
+    "empty_frames": 224,
+    "empty_frames_with_det_over_0.5": 9
+   },
+   "fpir_test": {
+    "ap30": 0.6621,
+    "ap50": 0.5604,
+    "frames": 1989,
+    "people_boxes": 2128,
+    "empty_frames": 0
+   }
+  },
+  "Baker": {
+   "hituav_test": {
+    "ap30": 0.9797,
+    "ap50": 0.9603,
+    "frames": 579,
+    "people_boxes": 2611,
+    "empty_frames": 224,
+    "empty_frames_with_det_over_0.5": 10
+   },
+   "fpir_test": {
+    "ap30": 0.5881,
+    "ap50": 0.4893,
+    "frames": 1989,
+    "people_boxes": 2128,
+    "empty_frames": 0
+   }
+  },
+  "Carnation": {
+   "hituav_test": {
+    "ap30": 0.9789,
+    "ap50": 0.9578,
+    "frames": 579,
+    "people_boxes": 2611,
+    "empty_frames": 224,
+    "empty_frames_with_det_over_0.5": 9
+   },
+   "fpir_test": {
+    "ap30": 0.5875,
+    "ap50": 0.5081,
+    "frames": 1989,
+    "people_boxes": 2128,
+    "empty_frames": 0
+   }
+  },
+  "FHL": {
+   "hituav_test": {
+    "ap30": 0.9795,
+    "ap50": 0.9595,
+    "frames": 579,
+    "people_boxes": 2611,
+    "empty_frames": 224,
+    "empty_frames_with_det_over_0.5": 10
+   },
+   "fpir_test": {
+    "ap30": 0.638,
+    "ap50": 0.5211,
+    "frames": 1989,
+    "people_boxes": 2128,
+    "empty_frames": 0
+   }
+  },
+  "Karen": {
+   "hituav_test": {
+    "ap30": 0.9764,
+    "ap50": 0.9571,
+    "frames": 579,
+    "people_boxes": 2611,
+    "empty_frames": 224,
+    "empty_frames_with_det_over_0.5": 9
+   },
+   "fpir_test": {
+    "ap30": 0.5993,
+    "ap50": 0.4833,
+    "frames": 1989,
+    "people_boxes": 2128,
+    "empty_frames": 0
+   }
+  },
+  "MtErie": {
+   "hituav_test": {
+    "ap30": 0.9797,
+    "ap50": 0.9601,
+    "frames": 579,
+    "people_boxes": 2611,
+    "empty_frames": 224,
+    "empty_frames_with_det_over_0.5": 8
+   },
+   "fpir_test": {
+    "ap30": 0.6964,
+    "ap50": 0.5703,
+    "frames": 1989,
+    "people_boxes": 2128,
+    "empty_frames": 0
+   }
+  }
+ },
+ "mean": {
+  "hituav_test": {
+   "ap30": 0.979,
+   "ap50": 0.9597
+  },
+  "fpir_test": {
+   "ap30": 0.6286,
+   "ap50": 0.5221
+  }
+ }
+}

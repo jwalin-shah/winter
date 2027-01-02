@@ -1,0 +1,28 @@
+{
+ "train": {
+  "sites": [
+   "Airfield",
+   "Baker",
+   "Karen",
+   "MtErie"
+  ],
+  "available": 14459,
+  "person": 3509,
+  "empty": 1186,
+  "tracks": 174
+ },
+ "val": {
+  "sites": [
+   "FHL"
+  ],
+  "available": 4082,
+  "person": 2638,
+  "empty": 147,
+  "tracks": 275
+ },
+ "model": "yolo11s.pt",
+ "imgsz": 1280,
+ "extra": [],
+ "variant": "a",
+ "val_site": "FHL"
+}

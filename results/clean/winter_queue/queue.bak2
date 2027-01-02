@@ -1,0 +1,19 @@
+# name                 settings (defaults: yolo11s.pt, 1280 px, 12 epochs, batch 16, seed 0, 1a data, rotated validation)
+# q01/q02 showed seed noise of ~2 points on the mean and up to 12 on one site, so every setting runs with 2 seeds.
+q01_s1280_e12
+q02_s1280_e12_seed1     SEED=1
+q03_s1280_e12_hituav    EXTRA=hituav
+q03b_s1280_e12_hituav_seed1 EXTRA=hituav SEED=1
+q04_s1280_e12_invert    INVERT=1
+q04b_s1280_e12_invert_seed1 INVERT=1 SEED=1
+q05_m1280_e12           MODEL=yolo11m.pt BATCH=8
+q05b_m1280_e12_seed1    MODEL=yolo11m.pt BATCH=8 SEED=1
+# RF-DETR (DINOv2 backbone), same folds and scorer; batch 4 x 4 accumulation = 16
+q09_rfdetrM1280_e12        MODEL=rfdetr-medium BATCH=4
+q09b_rfdetrM1280_e12_seed1 MODEL=rfdetr-medium BATCH=4 SEED=1
+q06_s1600_e12           IMGSZ=1600 BATCH=8
+q06b_s1600_e12_seed1    IMGSZ=1600 BATCH=8 SEED=1
+q07_s1280_e20           EPOCHS=20
+q07b_s1280_e20_seed1    EPOCHS=20 SEED=1
+q08_l1280_e12           MODEL=yolo11l.pt BATCH=6
+q08b_l1280_e12_seed1    MODEL=yolo11l.pt BATCH=6 SEED=1

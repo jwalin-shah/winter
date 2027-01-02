@@ -1,0 +1,32 @@
+{
+ "train": {
+  "sites": [
+   "Airfield",
+   "Baker",
+   "Carnation",
+   "MtErie"
+  ],
+  "available": 15339,
+  "person": 4170,
+  "empty": 1474,
+  "tracks": 219
+ },
+ "val": {
+  "sites": [
+   "Karen"
+  ],
+  "available": 2705,
+  "person": 743,
+  "empty": 35,
+  "tracks": 15
+ },
+ "model": "rfdetr-large",
+ "imgsz": 1280,
+ "extra": [],
+ "variant": "a",
+ "val_site": "Karen",
+ "rfdetr_layout": {
+  "train": 5644,
+  "valid": 778
+ }
+}

@@ -1,0 +1,17 @@
+q01_s1280_e12
+q02_s1280_e12_seed1
+q03_s1280_e12_hituav
+q03b_s1280_e12_hituav_seed1
+q04_s1280_e12_invert
+q04b_s1280_e12_invert_seed1
+q05_m1280_e12
+q05b_m1280_e12_seed1
+q09_rfdetrM1280_e12
+q09b_rfdetrM1280_e12_seed1
+q10_rfdetrL1280_e12
+q10b_rfdetrL1280_e12_seed1
+q11_rfdetrM1280_e12_hituav
+q11b_rfdetrM1280_e12_hituav_seed1
+q12_rfdetrM1600_e12
+q12b_rfdetrM1600_e12_seed1
+q14_rfdetrM1280_hituav_fpir

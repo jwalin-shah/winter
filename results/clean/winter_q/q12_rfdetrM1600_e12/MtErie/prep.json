@@ -1,0 +1,32 @@
+{
+ "train": {
+  "sites": [
+   "Baker",
+   "Carnation",
+   "FHL",
+   "Karen"
+  ],
+  "available": 14544,
+  "person": 5874,
+  "empty": 559,
+  "tracks": 384
+ },
+ "val": {
+  "sites": [
+   "Airfield"
+  ],
+  "available": 6874,
+  "person": 1132,
+  "empty": 1096,
+  "tracks": 60
+ },
+ "model": "rfdetr-medium",
+ "imgsz": 1600,
+ "extra": [],
+ "variant": "a",
+ "val_site": "Airfield",
+ "rfdetr_layout": {
+  "train": 6433,
+  "valid": 2228
+ }
+}

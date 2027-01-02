@@ -1,0 +1,32 @@
+{
+ "train": {
+  "sites": [
+   "Baker",
+   "Carnation",
+   "FHL",
+   "Karen"
+  ],
+  "available": 14544,
+  "person": 5874,
+  "empty": 559,
+  "tracks": 384
+ },
+ "val": {
+  "sites": [
+   "Airfield"
+  ],
+  "available": 6874,
+  "person": 1132,
+  "empty": 1096,
+  "tracks": 60
+ },
+ "hituav_images": 2319,
+ "hituav_with_people": 1336,
+ "model": "yolo11s.pt",
+ "imgsz": 1280,
+ "extra": [
+  "hituav"
+ ],
+ "variant": "a",
+ "val_site": "Airfield"
+}
