@@ -1,0 +1,678 @@
+{
+ "rule": "leave one site out; both sensors of a site move together",
+ "locked_final_test": {
+  "sites": [
+   "Hannegan"
+  ],
+  "images": 2274,
+  "sha256_of_list": "7e86488f0c14c122d91123b318636659e260aa07b1dadb3701d0fd0ee74c3237"
+ },
+ "folds": {
+  "Airfield": {
+   "sites": {
+    "test": [
+     "Airfield"
+    ],
+    "val": [
+     "Carnation"
+    ],
+    "train": [
+     "Baker",
+     "Bellingham",
+     "Everson",
+     "FHL",
+     "Karen",
+     "Mission",
+     "MtErie",
+     "SkookumCreek",
+     "SuddenValley"
+    ]
+   },
+   "flights": {
+    "test": [
+     "210327_Airfield_FLIR_IR_1",
+     "210327_Airfield_FLIR_IR_2",
+     "210327_Airfield_FLIR_IR_3",
+     "210327_Airfield_FLIR_IR_4",
+     "210327_Airfield_FLIR_IR_5",
+     "210327_Airfield_FLIR_IR_6",
+     "210327_Airfield_FLIR_IR_7",
+     "210327_Airfield_FLIR_IR_8",
+     "210327_Airfield_FLIR_VIS_1",
+     "210327_Airfield_FLIR_VIS_2",
+     "210327_Airfield_FLIR_VIS_3",
+     "210327_Airfield_FLIR_VIS_4"
+    ],
+    "val": [
+     "200402_Carnation_Inspire_VIS",
+     "200910_Carnation_FLIR_IR_1",
+     "200910_Carnation_FLIR_IR_2",
+     "200910_Carnation_FLIR_IR_3",
+     "200910_Carnation_FLIR_IR_4",
+     "200910_Carnation_FLIR_IR_5",
+     "200910_Carnation_FLIR_IR_6",
+     "200910_Carnation_FLIR_IR_7",
+     "210529_Carnation_Enterprise_IR_0024",
+     "210529_Carnation_Enterprise_VIS_0023",
+     "210529_Carnation_Enterprise_VIS_0025"
+    ],
+    "train": [
+     "200321_Baker_Phantom_VIS",
+     "200402_Karen_Inspire_VIS",
+     "200426_SkookumCreek_Mavic_Mini_VIS_0006",
+     "200426_SkookumCreek_Mavic_Mini_VIS_0007",
+     "200426_SkookumCreek_Mavic_Mini_VIS_0008",
+     "200505_Bellingham_Mavic_Mini_VIS_0015",
+     "200505_Bellingham_Mavic_Mini_VIS_0016",
+     "200528_Everson_Mavic_Mini_VIS_0021",
+     "200528_Everson_Mavic_Mini_VIS_0028",
+     "200528_Everson_Mavic_Mini_VIS_0029",
+     "200528_Everson_Mavic_Mini_VIS_0031",
+     "200614_SuddenValley_Phantom_VIS_0005",
+     "200614_SuddenValley_Phantom_VIS_0006",
+     "200614_SuddenValley_Phantom_VIS_0012",
+     "200614_SuddenValley_Phantom_VIS_0013",
+     "200614_SuddenValley_Phantom_VIS_0014",
+     "200704_Baker_FLIR_IR_1",
+     "200704_Baker_FLIR_IR_2",
+     "200717_Mission_FLIR_VIS",
+     "200929_Karen_FLIR_IR_1",
+     "200929_Karen_FLIR_IR_2",
+     "200929_Karen_FLIR_IR_3",
+     "200929_Karen_FLIR_IR_4",
+     "200929_Karen_FLIR_IR_5",
+     "200929_Karen_FLIR_IR_6",
+     "210417_MtErie_Enterprise_IR_0004",
+     "210417_MtErie_Enterprise_IR_0006",
+     "210417_MtErie_Enterprise_IR_0008",
+     "210417_MtErie_Enterprise_VIS_0003",
+     "210417_MtErie_Enterprise_VIS_0005",
+     "210417_MtErie_Enterprise_VIS_0007",
+     "210924_FHL_Enterprise_IR_0135",
+     "210924_FHL_Enterprise_IR_0402",
+     "210924_FHL_Enterprise_IR_0404",
+     "210924_FHL_Enterprise_IR_0406",
+     "210924_FHL_Enterprise_IR_0565",
+     "210924_FHL_Enterprise_IR_0567",
+     "210924_FHL_Enterprise_VIS_0126",
+     "210924_FHL_Enterprise_VIS_0134",
+     "210924_FHL_Enterprise_VIS_0401",
+     "210924_FHL_Enterprise_VIS_0405",
+     "210924_FHL_Enterprise_VIS_0407",
+     "220109_Baker_Enterprise_IR_1",
+     "220109_Baker_Enterprise_IR_2",
+     "220109_Baker_Enterprise_VIS_1"
+    ]
+   },
+   "thermal": {
+    "test": {
+     "empty": 5487,
+     "person": 1387
+    },
+    "val": {
+     "empty": 1635,
+     "person": 1950
+    },
+    "train": {
+     "person": 10454,
+     "empty": 1822
+    }
+   }
+  },
+  "Baker": {
+   "sites": {
+    "test": [
+     "Baker"
+    ],
+    "val": [
+     "Carnation"
+    ],
+    "train": [
+     "Airfield",
+     "Bellingham",
+     "Everson",
+     "FHL",
+     "Karen",
+     "Mission",
+     "MtErie",
+     "SkookumCreek",
+     "SuddenValley"
+    ]
+   },
+   "flights": {
+    "test": [
+     "200321_Baker_Phantom_VIS",
+     "200704_Baker_FLIR_IR_1",
+     "200704_Baker_FLIR_IR_2",
+     "220109_Baker_Enterprise_IR_1",
+     "220109_Baker_Enterprise_IR_2",
+     "220109_Baker_Enterprise_VIS_1"
+    ],
+    "val": [
+     "200402_Carnation_Inspire_VIS",
+     "200910_Carnation_FLIR_IR_1",
+     "200910_Carnation_FLIR_IR_2",
+     "200910_Carnation_FLIR_IR_3",
+     "200910_Carnation_FLIR_IR_4",
+     "200910_Carnation_FLIR_IR_5",
+     "200910_Carnation_FLIR_IR_6",
+     "200910_Carnation_FLIR_IR_7",
+     "210529_Carnation_Enterprise_IR_0024",
+     "210529_Carnation_Enterprise_VIS_0023",
+     "210529_Carnation_Enterprise_VIS_0025"
+    ],
+    "train": [
+     "200402_Karen_Inspire_VIS",
+     "200426_SkookumCreek_Mavic_Mini_VIS_0006",
+     "200426_SkookumCreek_Mavic_Mini_VIS_0007",
+     "200426_SkookumCreek_Mavic_Mini_VIS_0008",
+     "200505_Bellingham_Mavic_Mini_VIS_0015",
+     "200505_Bellingham_Mavic_Mini_VIS_0016",
+     "200528_Everson_Mavic_Mini_VIS_0021",
+     "200528_Everson_Mavic_Mini_VIS_0028",
+     "200528_Everson_Mavic_Mini_VIS_0029",
+     "200528_Everson_Mavic_Mini_VIS_0031",
+     "200614_SuddenValley_Phantom_VIS_0005",
+     "200614_SuddenValley_Phantom_VIS_0006",
+     "200614_SuddenValley_Phantom_VIS_0012",
+     "200614_SuddenValley_Phantom_VIS_0013",
+     "200614_SuddenValley_Phantom_VIS_0014",
+     "200717_Mission_FLIR_VIS",
+     "200929_Karen_FLIR_IR_1",
+     "200929_Karen_FLIR_IR_2",
+     "200929_Karen_FLIR_IR_3",
+     "200929_Karen_FLIR_IR_4",
+     "200929_Karen_FLIR_IR_5",
+     "200929_Karen_FLIR_IR_6",
+     "210327_Airfield_FLIR_IR_1",
+     "210327_Airfield_FLIR_IR_2",
+     "210327_Airfield_FLIR_IR_3",
+     "210327_Airfield_FLIR_IR_4",
+     "210327_Airfield_FLIR_IR_5",
+     "210327_Airfield_FLIR_IR_6",
+     "210327_Airfield_FLIR_IR_7",
+     "210327_Airfield_FLIR_IR_8",
+     "210327_Airfield_FLIR_VIS_1",
+     "210327_Airfield_FLIR_VIS_2",
+     "210327_Airfield_FLIR_VIS_3",
+     "210327_Airfield_FLIR_VIS_4",
+     "210417_MtErie_Enterprise_IR_0004",
+     "210417_MtErie_Enterprise_IR_0006",
+     "210417_MtErie_Enterprise_IR_0008",
+     "210417_MtErie_Enterprise_VIS_0003",
+     "210417_MtErie_Enterprise_VIS_0005",
+     "210417_MtErie_Enterprise_VIS_0007",
+     "210924_FHL_Enterprise_IR_0135",
+     "210924_FHL_Enterprise_IR_0402",
+     "210924_FHL_Enterprise_IR_0404",
+     "210924_FHL_Enterprise_IR_0406",
+     "210924_FHL_Enterprise_IR_0565",
+     "210924_FHL_Enterprise_IR_0567",
+     "210924_FHL_Enterprise_VIS_0126",
+     "210924_FHL_Enterprise_VIS_0134",
+     "210924_FHL_Enterprise_VIS_0401",
+     "210924_FHL_Enterprise_VIS_0405",
+     "210924_FHL_Enterprise_VIS_0407"
+    ]
+   },
+   "thermal": {
+    "test": {
+     "person": 3884,
+     "empty": 897
+    },
+    "val": {
+     "empty": 1635,
+     "person": 1950
+    },
+    "train": {
+     "person": 7957,
+     "empty": 6412
+    }
+   }
+  },
+  "Carnation": {
+   "sites": {
+    "test": [
+     "Carnation"
+    ],
+    "val": [
+     "Baker"
+    ],
+    "train": [
+     "Airfield",
+     "Bellingham",
+     "Everson",
+     "FHL",
+     "Karen",
+     "Mission",
+     "MtErie",
+     "SkookumCreek",
+     "SuddenValley"
+    ]
+   },
+   "flights": {
+    "test": [
+     "200402_Carnation_Inspire_VIS",
+     "200910_Carnation_FLIR_IR_1",
+     "200910_Carnation_FLIR_IR_2",
+     "200910_Carnation_FLIR_IR_3",
+     "200910_Carnation_FLIR_IR_4",
+     "200910_Carnation_FLIR_IR_5",
+     "200910_Carnation_FLIR_IR_6",
+     "200910_Carnation_FLIR_IR_7",
+     "210529_Carnation_Enterprise_IR_0024",
+     "210529_Carnation_Enterprise_VIS_0023",
+     "210529_Carnation_Enterprise_VIS_0025"
+    ],
+    "val": [
+     "200321_Baker_Phantom_VIS",
+     "200704_Baker_FLIR_IR_1",
+     "200704_Baker_FLIR_IR_2",
+     "220109_Baker_Enterprise_IR_1",
+     "220109_Baker_Enterprise_IR_2",
+     "220109_Baker_Enterprise_VIS_1"
+    ],
+    "train": [
+     "200402_Karen_Inspire_VIS",
+     "200426_SkookumCreek_Mavic_Mini_VIS_0006",
+     "200426_SkookumCreek_Mavic_Mini_VIS_0007",
+     "200426_SkookumCreek_Mavic_Mini_VIS_0008",
+     "200505_Bellingham_Mavic_Mini_VIS_0015",
+     "200505_Bellingham_Mavic_Mini_VIS_0016",
+     "200528_Everson_Mavic_Mini_VIS_0021",
+     "200528_Everson_Mavic_Mini_VIS_0028",
+     "200528_Everson_Mavic_Mini_VIS_0029",
+     "200528_Everson_Mavic_Mini_VIS_0031",
+     "200614_SuddenValley_Phantom_VIS_0005",
+     "200614_SuddenValley_Phantom_VIS_0006",
+     "200614_SuddenValley_Phantom_VIS_0012",
+     "200614_SuddenValley_Phantom_VIS_0013",
+     "200614_SuddenValley_Phantom_VIS_0014",
+     "200717_Mission_FLIR_VIS",
+     "200929_Karen_FLIR_IR_1",
+     "200929_Karen_FLIR_IR_2",
+     "200929_Karen_FLIR_IR_3",
+     "200929_Karen_FLIR_IR_4",
+     "200929_Karen_FLIR_IR_5",
+     "200929_Karen_FLIR_IR_6",
+     "210327_Airfield_FLIR_IR_1",
+     "210327_Airfield_FLIR_IR_2",
+     "210327_Airfield_FLIR_IR_3",
+     "210327_Airfield_FLIR_IR_4",
+     "210327_Airfield_FLIR_IR_5",
+     "210327_Airfield_FLIR_IR_6",
+     "210327_Airfield_FLIR_IR_7",
+     "210327_Airfield_FLIR_IR_8",
+     "210327_Airfield_FLIR_VIS_1",
+     "210327_Airfield_FLIR_VIS_2",
+     "210327_Airfield_FLIR_VIS_3",
+     "210327_Airfield_FLIR_VIS_4",
+     "210417_MtErie_Enterprise_IR_0004",
+     "210417_MtErie_Enterprise_IR_0006",
+     "210417_MtErie_Enterprise_IR_0008",
+     "210417_MtErie_Enterprise_VIS_0003",
+     "210417_MtErie_Enterprise_VIS_0005",
+     "210417_MtErie_Enterprise_VIS_0007",
+     "210924_FHL_Enterprise_IR_0135",
+     "210924_FHL_Enterprise_IR_0402",
+     "210924_FHL_Enterprise_IR_0404",
+     "210924_FHL_Enterprise_IR_0406",
+     "210924_FHL_Enterprise_IR_0565",
+     "210924_FHL_Enterprise_IR_0567",
+     "210924_FHL_Enterprise_VIS_0126",
+     "210924_FHL_Enterprise_VIS_0134",
+     "210924_FHL_Enterprise_VIS_0401",
+     "210924_FHL_Enterprise_VIS_0405",
+     "210924_FHL_Enterprise_VIS_0407"
+    ]
+   },
+   "thermal": {
+    "test": {
+     "empty": 1635,
+     "person": 1950
+    },
+    "val": {
+     "person": 3884,
+     "empty": 897
+    },
+    "train": {
+     "person": 7957,
+     "empty": 6412
+    }
+   }
+  },
+  "FHL": {
+   "sites": {
+    "test": [
+     "FHL"
+    ],
+    "val": [
+     "Carnation"
+    ],
+    "train": [
+     "Airfield",
+     "Baker",
+     "Bellingham",
+     "Everson",
+     "Karen",
+     "Mission",
+     "MtErie",
+     "SkookumCreek",
+     "SuddenValley"
+    ]
+   },
+   "flights": {
+    "test": [
+     "210924_FHL_Enterprise_IR_0135",
+     "210924_FHL_Enterprise_IR_0402",
+     "210924_FHL_Enterprise_IR_0404",
+     "210924_FHL_Enterprise_IR_0406",
+     "210924_FHL_Enterprise_IR_0565",
+     "210924_FHL_Enterprise_IR_0567",
+     "210924_FHL_Enterprise_VIS_0126",
+     "210924_FHL_Enterprise_VIS_0134",
+     "210924_FHL_Enterprise_VIS_0401",
+     "210924_FHL_Enterprise_VIS_0405",
+     "210924_FHL_Enterprise_VIS_0407"
+    ],
+    "val": [
+     "200402_Carnation_Inspire_VIS",
+     "200910_Carnation_FLIR_IR_1",
+     "200910_Carnation_FLIR_IR_2",
+     "200910_Carnation_FLIR_IR_3",
+     "200910_Carnation_FLIR_IR_4",
+     "200910_Carnation_FLIR_IR_5",
+     "200910_Carnation_FLIR_IR_6",
+     "200910_Carnation_FLIR_IR_7",
+     "210529_Carnation_Enterprise_IR_0024",
+     "210529_Carnation_Enterprise_VIS_0023",
+     "210529_Carnation_Enterprise_VIS_0025"
+    ],
+    "train": [
+     "200321_Baker_Phantom_VIS",
+     "200402_Karen_Inspire_VIS",
+     "200426_SkookumCreek_Mavic_Mini_VIS_0006",
+     "200426_SkookumCreek_Mavic_Mini_VIS_0007",
+     "200426_SkookumCreek_Mavic_Mini_VIS_0008",
+     "200505_Bellingham_Mavic_Mini_VIS_0015",
+     "200505_Bellingham_Mavic_Mini_VIS_0016",
+     "200528_Everson_Mavic_Mini_VIS_0021",
+     "200528_Everson_Mavic_Mini_VIS_0028",
+     "200528_Everson_Mavic_Mini_VIS_0029",
+     "200528_Everson_Mavic_Mini_VIS_0031",
+     "200614_SuddenValley_Phantom_VIS_0005",
+     "200614_SuddenValley_Phantom_VIS_0006",
+     "200614_SuddenValley_Phantom_VIS_0012",
+     "200614_SuddenValley_Phantom_VIS_0013",
+     "200614_SuddenValley_Phantom_VIS_0014",
+     "200704_Baker_FLIR_IR_1",
+     "200704_Baker_FLIR_IR_2",
+     "200717_Mission_FLIR_VIS",
+     "200929_Karen_FLIR_IR_1",
+     "200929_Karen_FLIR_IR_2",
+     "200929_Karen_FLIR_IR_3",
+     "200929_Karen_FLIR_IR_4",
+     "200929_Karen_FLIR_IR_5",
+     "200929_Karen_FLIR_IR_6",
+     "210327_Airfield_FLIR_IR_1",
+     "210327_Airfield_FLIR_IR_2",
+     "210327_Airfield_FLIR_IR_3",
+     "210327_Airfield_FLIR_IR_4",
+     "210327_Airfield_FLIR_IR_5",
+     "210327_Airfield_FLIR_IR_6",
+     "210327_Airfield_FLIR_IR_7",
+     "210327_Airfield_FLIR_IR_8",
+     "210327_Airfield_FLIR_VIS_1",
+     "210327_Airfield_FLIR_VIS_2",
+     "210327_Airfield_FLIR_VIS_3",
+     "210327_Airfield_FLIR_VIS_4",
+     "210417_MtErie_Enterprise_IR_0004",
+     "210417_MtErie_Enterprise_IR_0006",
+     "210417_MtErie_Enterprise_IR_0008",
+     "210417_MtErie_Enterprise_VIS_0003",
+     "210417_MtErie_Enterprise_VIS_0005",
+     "210417_MtErie_Enterprise_VIS_0007",
+     "220109_Baker_Enterprise_IR_1",
+     "220109_Baker_Enterprise_IR_2",
+     "220109_Baker_Enterprise_VIS_1"
+    ]
+   },
+   "thermal": {
+    "test": {
+     "person": 3344,
+     "empty": 738
+    },
+    "val": {
+     "empty": 1635,
+     "person": 1950
+    },
+    "train": {
+     "person": 8497,
+     "empty": 6571
+    }
+   }
+  },
+  "Karen": {
+   "sites": {
+    "test": [
+     "Karen"
+    ],
+    "val": [
+     "Carnation"
+    ],
+    "train": [
+     "Airfield",
+     "Baker",
+     "Bellingham",
+     "Everson",
+     "FHL",
+     "Mission",
+     "MtErie",
+     "SkookumCreek",
+     "SuddenValley"
+    ]
+   },
+   "flights": {
+    "test": [
+     "200402_Karen_Inspire_VIS",
+     "200929_Karen_FLIR_IR_1",
+     "200929_Karen_FLIR_IR_2",
+     "200929_Karen_FLIR_IR_3",
+     "200929_Karen_FLIR_IR_4",
+     "200929_Karen_FLIR_IR_5",
+     "200929_Karen_FLIR_IR_6"
+    ],
+    "val": [
+     "200402_Carnation_Inspire_VIS",
+     "200910_Carnation_FLIR_IR_1",
+     "200910_Carnation_FLIR_IR_2",
+     "200910_Carnation_FLIR_IR_3",
+     "200910_Carnation_FLIR_IR_4",
+     "200910_Carnation_FLIR_IR_5",
+     "200910_Carnation_FLIR_IR_6",
+     "200910_Carnation_FLIR_IR_7",
+     "210529_Carnation_Enterprise_IR_0024",
+     "210529_Carnation_Enterprise_VIS_0023",
+     "210529_Carnation_Enterprise_VIS_0025"
+    ],
+    "train": [
+     "200321_Baker_Phantom_VIS",
+     "200426_SkookumCreek_Mavic_Mini_VIS_0006",
+     "200426_SkookumCreek_Mavic_Mini_VIS_0007",
+     "200426_SkookumCreek_Mavic_Mini_VIS_0008",
+     "200505_Bellingham_Mavic_Mini_VIS_0015",
+     "200505_Bellingham_Mavic_Mini_VIS_0016",
+     "200528_Everson_Mavic_Mini_VIS_0021",
+     "200528_Everson_Mavic_Mini_VIS_0028",
+     "200528_Everson_Mavic_Mini_VIS_0029",
+     "200528_Everson_Mavic_Mini_VIS_0031",
+     "200614_SuddenValley_Phantom_VIS_0005",
+     "200614_SuddenValley_Phantom_VIS_0006",
+     "200614_SuddenValley_Phantom_VIS_0012",
+     "200614_SuddenValley_Phantom_VIS_0013",
+     "200614_SuddenValley_Phantom_VIS_0014",
+     "200704_Baker_FLIR_IR_1",
+     "200704_Baker_FLIR_IR_2",
+     "200717_Mission_FLIR_VIS",
+     "210327_Airfield_FLIR_IR_1",
+     "210327_Airfield_FLIR_IR_2",
+     "210327_Airfield_FLIR_IR_3",
+     "210327_Airfield_FLIR_IR_4",
+     "210327_Airfield_FLIR_IR_5",
+     "210327_Airfield_FLIR_IR_6",
+     "210327_Airfield_FLIR_IR_7",
+     "210327_Airfield_FLIR_IR_8",
+     "210327_Airfield_FLIR_VIS_1",
+     "210327_Airfield_FLIR_VIS_2",
+     "210327_Airfield_FLIR_VIS_3",
+     "210327_Airfield_FLIR_VIS_4",
+     "210417_MtErie_Enterprise_IR_0004",
+     "210417_MtErie_Enterprise_IR_0006",
+     "210417_MtErie_Enterprise_IR_0008",
+     "210417_MtErie_Enterprise_VIS_0003",
+     "210417_MtErie_Enterprise_VIS_0005",
+     "210417_MtErie_Enterprise_VIS_0007",
+     "210924_FHL_Enterprise_IR_0135",
+     "210924_FHL_Enterprise_IR_0402",
+     "210924_FHL_Enterprise_IR_0404",
+     "210924_FHL_Enterprise_IR_0406",
+     "210924_FHL_Enterprise_IR_0565",
+     "210924_FHL_Enterprise_IR_0567",
+     "210924_FHL_Enterprise_VIS_0126",
+     "210924_FHL_Enterprise_VIS_0134",
+     "210924_FHL_Enterprise_VIS_0401",
+     "210924_FHL_Enterprise_VIS_0405",
+     "210924_FHL_Enterprise_VIS_0407",
+     "220109_Baker_Enterprise_IR_1",
+     "220109_Baker_Enterprise_IR_2",
+     "220109_Baker_Enterprise_VIS_1"
+    ]
+   },
+   "thermal": {
+    "test": {
+     "person": 2521,
+     "empty": 184
+    },
+    "val": {
+     "empty": 1635,
+     "person": 1950
+    },
+    "train": {
+     "person": 9320,
+     "empty": 7125
+    }
+   }
+  },
+  "MtErie": {
+   "sites": {
+    "test": [
+     "MtErie"
+    ],
+    "val": [
+     "Carnation"
+    ],
+    "train": [
+     "Airfield",
+     "Baker",
+     "Bellingham",
+     "Everson",
+     "FHL",
+     "Karen",
+     "Mission",
+     "SkookumCreek",
+     "SuddenValley"
+    ]
+   },
+   "flights": {
+    "test": [
+     "210417_MtErie_Enterprise_IR_0004",
+     "210417_MtErie_Enterprise_IR_0006",
+     "210417_MtErie_Enterprise_IR_0008",
+     "210417_MtErie_Enterprise_VIS_0003",
+     "210417_MtErie_Enterprise_VIS_0005",
+     "210417_MtErie_Enterprise_VIS_0007"
+    ],
+    "val": [
+     "200402_Carnation_Inspire_VIS",
+     "200910_Carnation_FLIR_IR_1",
+     "200910_Carnation_FLIR_IR_2",
+     "200910_Carnation_FLIR_IR_3",
+     "200910_Carnation_FLIR_IR_4",
+     "200910_Carnation_FLIR_IR_5",
+     "200910_Carnation_FLIR_IR_6",
+     "200910_Carnation_FLIR_IR_7",
+     "210529_Carnation_Enterprise_IR_0024",
+     "210529_Carnation_Enterprise_VIS_0023",
+     "210529_Carnation_Enterprise_VIS_0025"
+    ],
+    "train": [
+     "200321_Baker_Phantom_VIS",
+     "200402_Karen_Inspire_VIS",
+     "200426_SkookumCreek_Mavic_Mini_VIS_0006",
+     "200426_SkookumCreek_Mavic_Mini_VIS_0007",
+     "200426_SkookumCreek_Mavic_Mini_VIS_0008",
+     "200505_Bellingham_Mavic_Mini_VIS_0015",
+     "200505_Bellingham_Mavic_Mini_VIS_0016",
+     "200528_Everson_Mavic_Mini_VIS_0021",
+     "200528_Everson_Mavic_Mini_VIS_0028",
+     "200528_Everson_Mavic_Mini_VIS_0029",
+     "200528_Everson_Mavic_Mini_VIS_0031",
+     "200614_SuddenValley_Phantom_VIS_0005",
+     "200614_SuddenValley_Phantom_VIS_0006",
+     "200614_SuddenValley_Phantom_VIS_0012",
+     "200614_SuddenValley_Phantom_VIS_0013",
+     "200614_SuddenValley_Phantom_VIS_0014",
+     "200704_Baker_FLIR_IR_1",
+     "200704_Baker_FLIR_IR_2",
+     "200717_Mission_FLIR_VIS",
+     "200929_Karen_FLIR_IR_1",
+     "200929_Karen_FLIR_IR_2",
+     "200929_Karen_FLIR_IR_3",
+     "200929_Karen_FLIR_IR_4",
+     "200929_Karen_FLIR_IR_5",
+     "200929_Karen_FLIR_IR_6",
+     "210327_Airfield_FLIR_IR_1",
+     "210327_Airfield_FLIR_IR_2",
+     "210327_Airfield_FLIR_IR_3",
+     "210327_Airfield_FLIR_IR_4",
+     "210327_Airfield_FLIR_IR_5",
+     "210327_Airfield_FLIR_IR_6",
+     "210327_Airfield_FLIR_IR_7",
+     "210327_Airfield_FLIR_IR_8",
+     "210327_Airfield_FLIR_VIS_1",
+     "210327_Airfield_FLIR_VIS_2",
+     "210327_Airfield_FLIR_VIS_3",
+     "210327_Airfield_FLIR_VIS_4",
+     "210924_FHL_Enterprise_IR_0135",
+     "210924_FHL_Enterprise_IR_0402",
+     "210924_FHL_Enterprise_IR_0404",
+     "210924_FHL_Enterprise_IR_0406",
+     "210924_FHL_Enterprise_IR_0565",
+     "210924_FHL_Enterprise_IR_0567",
+     "210924_FHL_Enterprise_VIS_0126",
+     "210924_FHL_Enterprise_VIS_0134",
+     "210924_FHL_Enterprise_VIS_0401",
+     "210924_FHL_Enterprise_VIS_0405",
+     "210924_FHL_Enterprise_VIS_0407",
+     "220109_Baker_Enterprise_IR_1",
+     "220109_Baker_Enterprise_IR_2",
+     "220109_Baker_Enterprise_VIS_1"
+    ]
+   },
+   "thermal": {
+    "test": {
+     "person": 705,
+     "empty": 3
+    },
+    "val": {
+     "empty": 1635,
+     "person": 1950
+    },
+    "train": {
+     "person": 11136,
+     "empty": 7306
+    }
+   }
+  }
+ }
+}

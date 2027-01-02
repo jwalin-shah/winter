@@ -1,0 +1,32 @@
+{
+ "train": {
+  "sites": [
+   "Airfield",
+   "Baker",
+   "Carnation",
+   "FHL"
+  ],
+  "available": 18713,
+  "person": 6263,
+  "empty": 1620,
+  "tracks": 429
+ },
+ "val": {
+  "sites": [
+   "MtErie"
+  ],
+  "available": 708,
+  "person": 545,
+  "empty": 1,
+  "tracks": 65
+ },
+ "model": "rfdetr-medium",
+ "imgsz": 1600,
+ "extra": [],
+ "variant": "a",
+ "val_site": "MtErie",
+ "rfdetr_layout": {
+  "train": 7883,
+  "valid": 546
+ }
+}

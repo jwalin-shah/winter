@@ -1,0 +1,102 @@
+{
+ "mapping": [
+  [
+   1.522,
+   0.0,
+   -175.188
+  ],
+  [
+   0.0,
+   1.085,
+   -31.489
+  ]
+ ],
+ "fitted_on": [
+  "210417_MtErie_Enterprise_VIS_0003",
+  "210417_MtErie_Enterprise_VIS_0005",
+  "210417_MtErie_Enterprise_VIS_0007",
+  "210924_FHL_Enterprise_VIS_0401",
+  "210924_FHL_Enterprise_VIS_0405",
+  "220109_Baker_Enterprise_VIS_1"
+ ],
+ "proposed_frames": 2902,
+ "flights": {
+  "210417_MtErie_Enterprise_IR_0004": {
+   "labelled_already": true,
+   "boxes": 1002,
+   "median_contrast": 4.19,
+   "median_contrast_elsewhere": 2.07,
+   "share_above_90pct_of_elsewhere": 0.51
+  },
+  "210417_MtErie_Enterprise_IR_0006": {
+   "labelled_already": true,
+   "boxes": 423,
+   "median_contrast": 3.14,
+   "median_contrast_elsewhere": 2.94,
+   "share_above_90pct_of_elsewhere": 0.19
+  },
+  "210417_MtErie_Enterprise_IR_0008": {
+   "labelled_already": true,
+   "boxes": 292,
+   "median_contrast": 2.97,
+   "median_contrast_elsewhere": 3.16,
+   "share_above_90pct_of_elsewhere": 0.04
+  },
+  "210529_Carnation_Enterprise_IR_0024": {
+   "labelled_already": true,
+   "boxes": 1868,
+   "median_contrast": 1.49,
+   "median_contrast_elsewhere": 1.48,
+   "share_above_90pct_of_elsewhere": 0.18
+  },
+  "210529_Carnation_Enterprise_IR_0026": {
+   "labelled_already": false,
+   "boxes": 4838,
+   "median_contrast": 2.99,
+   "median_contrast_elsewhere": 2.33,
+   "share_above_90pct_of_elsewhere": 0.42
+  },
+  "210924_FHL_Enterprise_IR_0127": {
+   "labelled_already": false,
+   "boxes": 1214,
+   "median_contrast": 2.08,
+   "median_contrast_elsewhere": 2.0,
+   "share_above_90pct_of_elsewhere": 0.13
+  },
+  "210924_FHL_Enterprise_IR_0135": {
+   "labelled_already": true,
+   "boxes": 143,
+   "median_contrast": 4.4,
+   "median_contrast_elsewhere": 1.74,
+   "share_above_90pct_of_elsewhere": 0.97
+  },
+  "210924_FHL_Enterprise_IR_0402": {
+   "labelled_already": true,
+   "boxes": 3042,
+   "median_contrast": 3.74,
+   "median_contrast_elsewhere": 2.31,
+   "share_above_90pct_of_elsewhere": 0.53
+  },
+  "210924_FHL_Enterprise_IR_0406": {
+   "labelled_already": true,
+   "boxes": 540,
+   "median_contrast": 5.73,
+   "median_contrast_elsewhere": 0.98,
+   "share_above_90pct_of_elsewhere": 0.98
+  },
+  "210924_FHL_Enterprise_IR_0408": {
+   "labelled_already": false,
+   "boxes": 1685,
+   "median_contrast": 2.69,
+   "median_contrast_elsewhere": 2.27,
+   "share_above_90pct_of_elsewhere": 0.11
+  },
+  "220109_Baker_Enterprise_IR_1": {
+   "labelled_already": true,
+   "boxes": 5273,
+   "median_contrast": 5.08,
+   "median_contrast_elsewhere": 3.17,
+   "share_above_90pct_of_elsewhere": 0.13
+  }
+ }
+}

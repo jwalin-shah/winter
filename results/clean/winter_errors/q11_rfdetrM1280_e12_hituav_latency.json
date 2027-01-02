@@ -1,0 +1,10 @@
+{
+ "gpu": "NVIDIA H200",
+ "imgsz": 1280,
+ "frame_size": [
+  640,
+  512
+ ],
+ "ms_per_frame_batch1": 52.4,
+ "ms_per_frame_batch32": 16.0
+}

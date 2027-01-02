@@ -1,0 +1,35 @@
+2027-01-01T02:30:55Z start q01_s1280_e12 
+2027-01-01T02:56:06Z done q01_s1280_e12
+2027-01-01T02:56:06Z start q02_s1280_e12_seed1 SEED=1
+2027-01-01T03:21:05Z done q02_s1280_e12_seed1
+2027-01-01T03:21:05Z start q03_s1280_e12_hituav EXTRA=hituav
+2027-01-01T03:54:23Z done q03_s1280_e12_hituav
+2027-01-01T03:54:23Z start q03b_s1280_e12_hituav_seed1 EXTRA=hituav SEED=1
+2027-01-01T04:27:42Z done q03b_s1280_e12_hituav_seed1
+2027-01-01T04:27:42Z start q04_s1280_e12_invert INVERT=1
+2027-01-01T05:00:04Z done q04_s1280_e12_invert
+2027-01-01T05:00:04Z start q04b_s1280_e12_invert_seed1 INVERT=1 SEED=1
+2027-01-01T05:32:24Z done q04b_s1280_e12_invert_seed1
+2027-01-01T05:32:24Z start q05_m1280_e12 MODEL=yolo11m.pt BATCH=8
+2027-01-01T06:23:23Z done q05_m1280_e12
+2027-01-01T06:23:23Z start q05b_m1280_e12_seed1 MODEL=yolo11m.pt BATCH=8 SEED=1
+2027-01-01T07:13:32Z done q05b_m1280_e12_seed1
+2027-01-01T07:13:32Z start q09_rfdetrM1280_e12 MODEL=rfdetr-medium BATCH=4
+2027-01-01T09:09:26Z done q09_rfdetrM1280_e12
+2027-01-01T09:09:26Z start q09b_rfdetrM1280_e12_seed1 MODEL=rfdetr-medium BATCH=4 SEED=1
+2027-01-01T11:05:23Z done q09b_rfdetrM1280_e12_seed1
+2027-01-01T11:05:23Z start q10_rfdetrL1280_e12 MODEL=rfdetr-large BATCH=2
+2027-01-01T13:16:06Z done q10_rfdetrL1280_e12
+2027-01-01T13:16:06Z start q10b_rfdetrL1280_e12_seed1 MODEL=rfdetr-large BATCH=2 SEED=1
+2027-01-01T15:27:09Z done q10b_rfdetrL1280_e12_seed1
+2027-01-01T15:27:09Z start q11_rfdetrM1280_e12_hituav MODEL=rfdetr-medium BATCH=4 EXTRA=hituav
+2027-01-01T17:58:14Z done q11_rfdetrM1280_e12_hituav
+2027-01-01T17:58:14Z start q11b_rfdetrM1280_e12_hituav_seed1 MODEL=rfdetr-medium BATCH=4 EXTRA=hituav SEED=1
+2027-01-01T20:30:56Z done q11b_rfdetrM1280_e12_hituav_seed1
+2027-01-01T20:30:56Z start q12_rfdetrM1600_e12 MODEL=rfdetr-medium BATCH=2 IMGSZ=1600
+2027-01-02T00:05:39Z done q12_rfdetrM1600_e12
+2027-01-02T00:05:39Z start q12b_rfdetrM1600_e12_seed1 MODEL=rfdetr-medium BATCH=2 IMGSZ=1600 SEED=1
+2027-01-02T03:26:43Z done q12b_rfdetrM1600_e12_seed1
+2027-01-02T03:26:43Z start q14_rfdetrM1280_hituav_fpir MODEL=rfdetr-medium BATCH=4 EXTRA=hituav,fpir
+2027-01-02T06:34:37Z done q14_rfdetrM1280_hituav_fpir
+2027-01-02T06:34:37Z start q14b_rfdetrM1280_hituav_fpir_seed1 MODEL=rfdetr-medium BATCH=4 EXTRA=hituav,fpir SEED=1

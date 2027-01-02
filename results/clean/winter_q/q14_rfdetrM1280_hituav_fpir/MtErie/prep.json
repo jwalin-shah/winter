@@ -1,0 +1,41 @@
+{
+ "train": {
+  "sites": [
+   "Baker",
+   "Carnation",
+   "FHL",
+   "Karen"
+  ],
+  "available": 14544,
+  "person": 5874,
+  "empty": 559,
+  "tracks": 384
+ },
+ "val": {
+  "sites": [
+   "Airfield"
+  ],
+  "available": 6874,
+  "person": 1132,
+  "empty": 1096,
+  "tracks": 60
+ },
+ "fpir_images": 2466,
+ "fpir_boxes": 3726,
+ "hituav_images": 2319,
+ "hituav_with_people": 1336,
+ "model": "rfdetr-medium",
+ "imgsz": 1280,
+ "extra": [
+  "hituav",
+  "fpir"
+ ],
+ "variant": "a",
+ "val_site": "Airfield",
+ "rfdetr_layout": {
+  "train": 11218,
+  "train_missing_label_files": 0,
+  "valid": 2228,
+  "valid_missing_label_files": 0
+ }
+}

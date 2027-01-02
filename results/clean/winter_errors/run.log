@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/scratch/winter_review_v1/code/winter/review/errors.py", line 218, in <module>
+    {"pr": pr, "gallery": gallery, "birdsai": birdsai, "latency": latency}[sys.argv[1]](sys.argv[2])
+  File "/mnt/scratch/winter_review_v1/code/winter/review/errors.py", line 47, in pr
+    rows = list(test_items(run))
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/scratch/winter_review_v1/code/winter/review/errors.py", line 41, in test_items
+    yield s, r, preds[r["path"]]
+                ~~~~~^^^^^^^^^^^
+KeyError: '220109_Baker_Enterprise_IR_2/DJI_0585 (1-10-2022 2-52-01 PM).mp4_00000.jpg'
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/scratch/winter_review_v1/code/winter/review/errors.py", line 218, in <module>
+    {"pr": pr, "gallery": gallery, "birdsai": birdsai, "latency": latency}[sys.argv[1]](sys.argv[2])
+  File "/mnt/scratch/winter_review_v1/code/winter/review/errors.py", line 100, in gallery
+    for s, r, p in test_items(run):
+  File "/mnt/scratch/winter_review_v1/code/winter/review/errors.py", line 41, in test_items
+    yield s, r, preds[r["path"]]
+                ~~~~~^^^^^^^^^^^
+KeyError: '220109_Baker_Enterprise_IR_2/DJI_0585 (1-10-2022 2-52-01 PM).mp4_00000.jpg'
+[2027-01-02 00:37:26] [WARNING] rf-detr - Checkpoint has 1 classes but model is configured for 90. Using checkpoint class count (1). Pass num_classes=1 to suppress this warning.
+[2027-01-02 00:37:27] [WARNING] rf-detr - Model is not optimized for inference. Latency may be higher than expected. Create predictor = native_model.inference(...) and use predictor.predict(...). For a checkpoint, first load native_model = RFDETR.from_checkpoint(...).
+{"gpu": "NVIDIA H200", "imgsz": 1280, "frame_size": [640, 512], "ms_per_frame_batch1": 52.4, "ms_per_frame_batch32": 16.0}
+[2027-01-02 00:37:37] [WARNING] rf-detr - Checkpoint has 1 classes but model is configured for 90. Using checkpoint class count (1). Pass num_classes=1 to suppress this warning.
+[2027-01-02 00:37:37] [WARNING] rf-detr - Model is not optimized for inference. Latency may be higher than expected. Create predictor = native_model.inference(...) and use predictor.predict(...). For a checkpoint, first load native_model = RFDETR.from_checkpoint(...).
+{"run": "q11_rfdetrM1280_e12_hituav", "fold_model": "Airfield", "frames": 2140, "labelled_people": 2172, "labelled_animals": 5682, "detections": {"0.5": {"on_person": 1279, "on_animal": 2794, "on_nothing": 202, "animal_species": {"lion": 11, "elephant": 2513, "unknown": 2, "giraffe": 145, "dog": 123}}, "0.7": {"on_person": 1118, "on_animal": 1558, "on_nothing": 63, "animal_species": {"lion": 1, "elephant": 1403, "giraffe": 54, "dog": 100}}, "0.9": {"on_person": 0, "on_animal": 0, "on_nothing": 0, "animal_species": {}}}, "people_found_share": {"0.5": 0.528, "0.7": 0.48, "0.9": 0.0}}

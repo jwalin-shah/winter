@@ -1,0 +1,32 @@
+{
+ "train": {
+  "sites": [
+   "Airfield",
+   "Baker",
+   "Carnation",
+   "FHL"
+  ],
+  "available": 18713,
+  "person": 6263,
+  "empty": 1620,
+  "tracks": 429
+ },
+ "val": {
+  "sites": [
+   "MtErie"
+  ],
+  "available": 708,
+  "person": 545,
+  "empty": 1,
+  "tracks": 65
+ },
+ "hituav_images": 2319,
+ "hituav_with_people": 1336,
+ "model": "yolo11s.pt",
+ "imgsz": 1280,
+ "extra": [
+  "hituav"
+ ],
+ "variant": "a",
+ "val_site": "MtErie"
+}

@@ -1,0 +1,9 @@
+{
+ "false_empty": {
+  "220109_Baker_Enterprise_IR_2": {
+   "from_frame": 0,
+   "evidence": "all 609 frames released as empty; the held-out model finds a steady person in 605; Claude viewed 12 frames on 2026-12-31: a crouching hooded person in each",
+   "status": "owner could not tell from the sheet (2026-12-31); kept out of training and scoring until boxes are drawn and confirmed"
+  }
+ }
+}

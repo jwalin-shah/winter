@@ -1,0 +1,34 @@
+{
+ "train": {
+  "sites": [
+   "Airfield",
+   "FHL",
+   "Karen",
+   "MtErie"
+  ],
+  "available": 14369,
+  "person": 5058,
+  "empty": 1279,
+  "tracks": 415
+ },
+ "val": {
+  "sites": [
+   "Carnation"
+  ],
+  "available": 3585,
+  "person": 1404,
+  "empty": 323,
+  "tracks": 60
+ },
+ "model": "rfdetr-medium",
+ "imgsz": 1600,
+ "extra": [],
+ "variant": "a",
+ "val_site": "Carnation",
+ "rfdetr_layout": {
+  "train": 6337,
+  "train_missing_label_files": 0,
+  "valid": 1727,
+  "valid_missing_label_files": 0
+ }
+}

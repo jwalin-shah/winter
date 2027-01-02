@@ -1,0 +1,29 @@
+{
+ "train": {
+  "sites": [
+   "Airfield",
+   "FHL",
+   "Karen",
+   "MtErie"
+  ],
+  "available": 14369,
+  "person": 5058,
+  "empty": 1279,
+  "tracks": 415
+ },
+ "val": {
+  "sites": [
+   "Carnation"
+  ],
+  "available": 3585,
+  "person": 1404,
+  "empty": 323,
+  "tracks": 60
+ },
+ "inverted_copies": 2112,
+ "model": "yolo11s.pt",
+ "imgsz": 1280,
+ "extra": [],
+ "variant": "a",
+ "val_site": "Carnation"
+}

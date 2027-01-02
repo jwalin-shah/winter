@@ -1,0 +1,41 @@
+{
+ "train": {
+  "sites": [
+   "Airfield",
+   "Baker",
+   "Carnation",
+   "MtErie"
+  ],
+  "available": 15339,
+  "person": 4170,
+  "empty": 1474,
+  "tracks": 219
+ },
+ "val": {
+  "sites": [
+   "Karen"
+  ],
+  "available": 2705,
+  "person": 743,
+  "empty": 35,
+  "tracks": 15
+ },
+ "fpir_images": 2466,
+ "fpir_boxes": 3726,
+ "hituav_images": 2319,
+ "hituav_with_people": 1336,
+ "model": "rfdetr-medium",
+ "imgsz": 1280,
+ "extra": [
+  "hituav",
+  "fpir"
+ ],
+ "variant": "a",
+ "val_site": "Karen",
+ "rfdetr_layout": {
+  "train": 10429,
+  "train_missing_label_files": 0,
+  "valid": 778,
+  "valid_missing_label_files": 0
+ }
+}

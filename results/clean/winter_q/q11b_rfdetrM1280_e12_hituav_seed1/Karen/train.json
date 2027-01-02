@@ -1,0 +1,13 @@
+{
+ "minutes": 148.5,
+ "epochs_run": 12,
+ "model": "rfdetr-medium",
+ "imgsz": 1280,
+ "seed": 1,
+ "scored_weights": "last_ema.pth",
+ "checkpoints": [
+  "checkpoint_best_ema.pth",
+  "checkpoint_best_total.pth",
+  "last_ema.pth"
+ ]
+}
